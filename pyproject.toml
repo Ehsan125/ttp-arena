@@ -65,6 +65,7 @@ include = ["ttp_arena*"]
 ttp_arena = [
   "targets/*.json",
   "lean/lakefile.toml",
+  "lean/lake-manifest.json",
   "lean/lean-toolchain",
   "lean/*.lean",
   "lean/TtpArena/*.lean",
