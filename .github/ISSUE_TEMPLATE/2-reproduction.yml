@@ -1,0 +1,29 @@
+name: Reproduction report
+description: You re-ran someone's candidate with `ttp-arena reproduce`.
+title: "Reproduction: <candidate_id>"
+labels: [reproduction]
+body:
+  - type: input
+    id: claim
+    attributes:
+      label: Submission folder or claim issue
+    validations:
+      required: true
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Verdict
+      options: [REPRODUCED, NOT_REPRODUCED]
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Full JSON output of `ttp-arena reproduce`
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: GPU / CPU, OS, ttp-arena version, model package version

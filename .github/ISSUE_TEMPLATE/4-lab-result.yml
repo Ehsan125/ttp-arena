@@ -1,0 +1,29 @@
+name: Lab result
+description: A synthesis and electrochemistry result for a committed candidate. Failures are welcome.
+title: "LAB: <candidate_id>"
+labels: [lab]
+body:
+  - type: input
+    id: claim
+    attributes:
+      label: Submission folder or claim issue
+    validations:
+      required: true
+  - type: textarea
+    id: synthesis
+    attributes:
+      label: Synthesis route and XRD (with refinement); is it phase-pure?
+    validations:
+      required: true
+  - type: textarea
+    id: echem
+    attributes:
+      label: Protocol (cell, electrolyte, rate, window) and average discharge voltage and capacity over cycles 2 to 10+
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Raw data (DOI, preprint, or public lab notebook)
+    validations:
+      required: true

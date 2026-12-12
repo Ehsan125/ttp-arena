@@ -1,0 +1,2 @@
+candidate_id,template_battery_id,is_control,mp_voltage_V,formula,reduced_formula,elements,oxidation_ok,framework,x_discharged,x_charged,voltage_V,capacity_mAh_g,specific_energy_Wh_kg,delta_volume,e_dis_fu,e_chg_fu,vol_dis_fu,vol_chg_fu,framework_json,mu_ion,ok,converged,e_above_hull,model,error
+example-olivine:Mn->Fe,example-olivine,False,,NaFePO4,NaFePO4,Fe-Na-O-P,True,FePO4,1.0,0.0,3.000000000000002,154.20430942723166,462.61292828169536,0.0714285714285714,-52.31,-48.0,75.0,70.0,"{""Fe"": 1.0, ""O"": 4.0, ""P"": 1.0}",-1.31,True,True,0.012,mace:medium-mpa-0,

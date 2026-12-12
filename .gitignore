@@ -1,0 +1,19 @@
+# Python
+.venv*/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Runs
+.cache/
+results/demo/
+results/screen/
+commitments/private/
+*.reveal.json
+ttp_arena_bundle*.zip
+
+# Lean
+.lake/
+lean-claims/

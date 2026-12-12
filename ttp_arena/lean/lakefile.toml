@@ -1,0 +1,8 @@
+name = "ttp_arena_lean"
+defaultTargets = ["TtpArena", "Claims"]
+
+[[lean_lib]]
+name = "TtpArena"
+
+[[lean_lib]]
+name = "Claims"

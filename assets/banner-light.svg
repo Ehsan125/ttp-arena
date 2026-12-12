@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="TTP Arena: AI proposes battery materials, anyone can verify the claim">
+  <title>TTP Arena</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EEF4FF"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="0.18" cy="0.45" r="0.45">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="0.92" cy="0.1" r="0.5">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.55" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="34.64" patternUnits="userSpaceOnUse">
+      <circle cx="0" cy="0" r="1.6" fill="#6366F1"/>
+      <circle cx="40" cy="0" r="1.6" fill="#6366F1"/>
+      <circle cx="20" cy="17.32" r="1.6" fill="#6366F1"/>
+      <circle cx="0" cy="34.64" r="1.6" fill="#6366F1"/>
+      <circle cx="40" cy="34.64" r="1.6" fill="#6366F1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)" opacity="0.10"/>
+  <rect width="1280" height="640" fill="url(#g1)"/>
+  <rect width="1280" height="640" fill="url(#g2)"/>
+
+  <g transform="translate(70,130) scale(0.74)">
+  <defs>
+    <linearGradient id="Lrim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="Lbody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#131C38"/>
+      <stop offset="1" stop-color="#0A1020"/>
+    </linearGradient>
+    <radialGradient id="Lna" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#FFF3C4"/>
+      <stop offset="0.45" stop-color="#FFC531"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </radialGradient>
+    <radialGradient id="Lglow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFC531" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFC531" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="Llattice" width="34" height="29.4" patternUnits="userSpaceOnUse">
+      <circle cx="0" cy="0" r="2.6" fill="#7DD3FC"/>
+      <circle cx="34" cy="0" r="2.6" fill="#7DD3FC"/>
+      <circle cx="17" cy="14.7" r="2.6" fill="#7DD3FC"/>
+      <circle cx="0" cy="29.4" r="2.6" fill="#7DD3FC"/>
+      <circle cx="34" cy="29.4" r="2.6" fill="#7DD3FC"/>
+    </pattern>
+    <clipPath id="Lhexclip">
+      <polygon points="446,282 351,446.5 161,446.5 66,282 161,117.5 351,117.5"/>
+    </clipPath>
+  </defs>
+
+  <!-- battery terminal -->
+  <rect x="206" y="66" width="100" height="44" rx="12" fill="url(#Lrim)"/>
+  <!-- hexagonal cell (crystal + battery) -->
+  <polygon points="446,282 351,446.5 161,446.5 66,282 161,117.5 351,117.5"
+           fill="url(#Lbody)" stroke="url(#Lrim)" stroke-width="20" stroke-linejoin="round"/>
+  <rect x="40" y="100" width="432" height="360" fill="url(#Llattice)" opacity="0.22" clip-path="url(#Lhexclip)"/>
+
+  <!-- verified check made of bonds and atoms -->
+  <circle cx="232" cy="352" r="70" fill="url(#Lglow)"/>
+  <polyline points="158,286 232,352 362,214" fill="none" stroke="url(#Lrim)" stroke-width="26"
+            stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="158" cy="286" r="22" fill="#22D3EE" stroke="#0A1020" stroke-width="6"/>
+  <circle cx="362" cy="214" r="22" fill="#8B5CF6" stroke="#0A1020" stroke-width="6"/>
+  <circle cx="232" cy="352" r="32" fill="url(#Lna)" stroke="#0A1020" stroke-width="6"/>
+</g>
+
+  <text x="520" y="150" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="4" fill="url(#accent)">OPEN SCIENCE  ·  MIT LICENSED  ·  PIP INSTALLABLE</text>
+  <text x="514" y="250" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="104" font-weight="800" letter-spacing="-2" fill="#0B1120">TTP Arena</text>
+  <text x="520" y="310" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="500" fill="#334155">AI proposes battery materials.</text>
+  <text x="520" y="356" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="700" fill="url(#accent)">Anyone can verify the claim.</text>
+  <g transform="translate(520,392)"><rect width="330" height="46" rx="23" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><circle cx="26" cy="23" r="7" fill="#22D3EE"/><text x="46" y="30.5" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#334155">Multi-model ML screening</text></g><g transform="translate(870,392)"><rect width="330" height="46" rx="23" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><circle cx="26" cy="23" r="7" fill="#8B5CF6"/><text x="46" y="30.5" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#334155">Hash-committed predictions</text></g><g transform="translate(520,454)"><rect width="330" height="46" rx="23" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><circle cx="26" cy="23" r="7" fill="#FFC531"/><text x="46" y="30.5" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#334155">Lean-checked claims</text></g><g transform="translate(870,454)"><rect width="330" height="46" rx="23" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><circle cx="26" cy="23" r="7" fill="#34D399"/><text x="46" y="30.5" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#334155">Runs on one consumer GPU</text></g>
+  <g transform="translate(520,540)">
+    <rect width="330" height="48" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="22" y="32" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="21" fill="#64748B">$</text>
+    <text x="44" y="32" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="21" font-weight="600" fill="#0B1120">pip install ttp-arena</text>
+  </g>
+  <text x="870" y="571" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="20" fill="#64748B">First target: sodium-ion cathodes</text>
+</svg>

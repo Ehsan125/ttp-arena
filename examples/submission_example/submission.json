@@ -1,0 +1,13 @@
+{
+  "title": "ILLUSTRATIVE EXAMPLE - not a real claim",
+  "author_github": "example",
+  "target": "na_cathode_v1",
+  "commitment_sha256": "e13c64d39bfa0ee85340603921c67359f85cdc7fa9f734afc6b86eb56832b958",
+  "commitment_url": "https://github.com/Ehsan125/ttp-arena/issues/1",
+  "candidates": [
+    "example-olivine:Mn->Fe"
+  ],
+  "lab_reports": {
+    "example-olivine:Mn->Fe": "lab/example.json"
+  }
+}

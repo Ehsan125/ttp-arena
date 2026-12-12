@@ -1,0 +1,69 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+
+  submissions-and-lean:
+    runs-on: ubuntu-24.04
+    needs: tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Check every submission (hash, numbers, gates) and write Lean certificates
+        run: |
+          shopt -s nullglob
+          ttp-arena check-submission examples/submission_example submissions/*/ --lean-dir build/lean
+      - name: Re-check every certificate with the independent Python rules
+        run: ttp-arena check build/lean/Claims/*.lean
+      - name: No unproved steps, compiler shortcuts or new axioms in Lean code
+        run: |
+          if grep -rnwE "sorry|admit|native_decide|axiom|implemented_by|extern" --include=*.lean ttp_arena/lean build/lean; then
+            echo "::error::Lean code must not use sorry/admit/native_decide/axiom/implemented_by/extern"; exit 1
+          fi
+      - name: Lean kernel checks every certificate
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: build/lean
+          test: false
+          lint: false
+
+  bench-scores:
+    runs-on: ubuntu-24.04
+    needs: tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Re-score every submitted bench result
+        run: |
+          shopt -s nullglob
+          for f in results/bench/*.csv; do echo "== $f"; ttp-arena score "$f"; done

@@ -1,0 +1,14 @@
+{
+  "sha256": "e13c64d39bfa0ee85340603921c67359f85cdc7fa9f734afc6b86eb56832b958",
+  "created_utc": "20261212T075808Z",
+  "files": [
+    "mace-medium-mpa-0.csv",
+    "orb-orb_v3_conservative_inf_mpa.csv"
+  ],
+  "n_rows": {
+    "mace-medium-mpa-0.csv": 1,
+    "orb-orb_v3_conservative_inf_mpa.csv": 1
+  },
+  "scheme": "sha256(salt + '\\n' + canonical_json(files))",
+  "tool": "ttp-arena"
+}

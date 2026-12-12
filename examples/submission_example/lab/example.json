@@ -1,0 +1,7 @@
+{
+  "source": "https://example.org/illustrative-only",
+  "phase_pure": true,
+  "avg_voltage_V": 2.95,
+  "capacity_mAh_g": 140.0,
+  "cycles": 20
+}

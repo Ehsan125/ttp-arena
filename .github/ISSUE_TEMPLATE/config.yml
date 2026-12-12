@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How to verify a claim
+    url: https://github.com/Ehsan125/ttp-arena/blob/main/docs/VERIFY.md
+    about: The verification ladder, step by step.

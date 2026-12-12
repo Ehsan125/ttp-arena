@@ -1,0 +1,29 @@
+name: DFT validation
+description: Independent DFT check of a committed candidate.
+title: "DFT: <candidate_id> (<sha256[:12]>)"
+labels: [dft]
+body:
+  - type: input
+    id: claim
+    attributes:
+      label: Submission folder or claim issue
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Code and version, functional, U values, cutoff, k-points, magnetic setup
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Total energies (both electrode states and Na metal), relaxed volumes, voltage, hull energy
+    validations:
+      required: true
+  - type: input
+    id: files
+    attributes:
+      label: Link to inputs and outputs (Zenodo, OSF, GitHub release, ...)
+    validations:
+      required: true
