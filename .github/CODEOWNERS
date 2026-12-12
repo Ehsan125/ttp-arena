@@ -1,0 +1,7 @@
+# Every PR needs a review from a code owner (see MAINTAINERS.md, branch ruleset).
+*                          @Ehsan125
+# The rules of the arena: changes here need extra care.
+/ttp_arena/lean/TtpArena/  @Ehsan125
+/ttp_arena/targets/        @Ehsan125
+/ttp_arena/chemistry.py    @Ehsan125
+/.github/                  @Ehsan125

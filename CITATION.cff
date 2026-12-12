@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use TTP Arena, please cite it as below, together with the Materials Project and the ML potentials you used."
+title: "TTP Arena: an open, verifiable arena for AI-discovered battery materials"
+type: software
+authors:
+  - name: "TTP Arena contributors"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-12
+repository-code: "https://github.com/Ehsan125/ttp-arena"
+keywords:
+  - materials discovery
+  - sodium-ion batteries
+  - machine-learning interatomic potentials
+  - pre-registration
+  - Lean 4
+  - reproducibility

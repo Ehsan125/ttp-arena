@@ -1,0 +1,21 @@
+name: Bug report
+description: Something in ttp-arena does not work.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Command and full output
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS, Python, ttp-arena version (`ttp-arena --version`), GPU

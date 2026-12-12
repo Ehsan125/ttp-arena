@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ttp-arena"
+version = "0.1.0"
+description = "Open, verifiable arena for AI-discovered battery materials: multi-model ML screening, hash-committed predictions and Lean-checked claims on one GPU"
+readme = "README.md"
+requires-python = ">=3.11"  # mp-api/emmet need 3.11+; Ubuntu 24.04 ships 3.12
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "TTP Arena contributors" }]
+keywords = [
+  "materials-discovery", "battery", "sodium-ion", "machine-learning-potentials", "MLIP",
+  "reproducibility", "lean4", "formal-verification", "open-science", "materials-project",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Chemistry",
+  "Topic :: Scientific/Engineering :: Physics",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "numpy",
+  "pandas",
+  "scipy",
+  "requests",
+  "tqdm",
+  "ase>=3.23",
+  "pymatgen>=2024.6.10",
+  "mp-api>=0.45",
+]
+
+# Each model family goes in its OWN virtualenv (see scripts/setup_ubuntu.sh):
+# their torch / e3nn pins conflict with each other.
+[project.optional-dependencies]
+mace = ["mace-torch>=0.3.10"]
+orb = ["orb-models>=0.5"]
+sevenn = ["sevenn>=0.11"]
+mattersim = ["mattersim"]
+uma = ["fairchem-core>=2.2"]
+gpu = ["nvidia-ml-py"]
+dev = ["pytest", "build", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/Ehsan125/ttp-arena"
+Documentation = "https://github.com/Ehsan125/ttp-arena#readme"
+Issues = "https://github.com/Ehsan125/ttp-arena/issues"
+Source = "https://github.com/Ehsan125/ttp-arena"
+
+[project.scripts]
+ttp-arena = "ttp_arena.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ttp_arena*"]
+
+[tool.setuptools.package-data]
+ttp_arena = [
+  "targets/*.json",
+  "lean/lakefile.toml",
+  "lean/lean-toolchain",
+  "lean/*.lean",
+  "lean/TtpArena/*.lean",
+  "lean/Claims/*.lean",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

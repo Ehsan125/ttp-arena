@@ -1,0 +1,39 @@
+name: Pre-registration (seal a prediction)
+description: Post ONLY the hash of your predictions, before anyone validates them.
+title: "Pre-registration: <first 12 characters of sha256>"
+labels: [claim, level-0]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Post the hash from `commitments/<time>_<hash>.json`. **Never** post the salt or the CSVs here.
+        This issue's timestamp is your public proof of priority. Reveal later with a PR (see docs/VERIFY.md).
+  - type: input
+    id: sha256
+    attributes:
+      label: sha256
+      placeholder: 64 hex characters
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Target
+      value: na_cathode_v1
+    validations:
+      required: true
+  - type: input
+    id: models
+    attributes:
+      label: Models used (families and variants)
+      placeholder: mace:medium-mpa-0, orb:orb_v3_conservative_inf_mpa
+    validations:
+      required: true
+  - type: input
+    id: ncand
+    attributes:
+      label: Number of candidates that clear the target (no ids yet)
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else (optional; do not reveal formulas)
