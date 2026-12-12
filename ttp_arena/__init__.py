@@ -5,4 +5,4 @@ commitment, check each claim with a Lean proof, and let anyone reproduce it on o
 First target: sodium-ion battery cathodes built from earth-abundant elements.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
