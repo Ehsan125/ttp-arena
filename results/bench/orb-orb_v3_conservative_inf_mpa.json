@@ -1,0 +1,31 @@
+{
+  "model": "orb:orb_v3_conservative_inf_mpa",
+  "relax": true,
+  "max_atoms": 80,
+  "seed": 0,
+  "limit": null,
+  "mu_Na_eV": -1.30765962600708,
+  "metrics": {
+    "vs_mp_dft": {
+      "n": 396,
+      "mae_V": 0.1346,
+      "mae_V_ci95": [
+        0.1066,
+        0.1679
+      ],
+      "rmse_V": 0.3527,
+      "bias_V": -0.0152,
+      "spearman": 0.9699,
+      "pearson_r": 0.966,
+      "frac_within_0.2V": 0.8636,
+      "frac_within_0.5V": 0.9495
+    },
+    "frac_relax_converged": 0.9949
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 142.0,
+    "gpu_kwh": null,
+    "items": 396
+  }
+}
