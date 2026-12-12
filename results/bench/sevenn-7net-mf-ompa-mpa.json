@@ -1,0 +1,31 @@
+{
+  "model": "sevenn:7net-mf-ompa/mpa",
+  "relax": true,
+  "max_atoms": 80,
+  "seed": 0,
+  "limit": null,
+  "mu_Na_eV": -1.305669903755188,
+  "metrics": {
+    "vs_mp_dft": {
+      "n": 396,
+      "mae_V": 0.1367,
+      "mae_V_ci95": [
+        0.1073,
+        0.172
+      ],
+      "rmse_V": 0.3682,
+      "bias_V": -0.0158,
+      "spearman": 0.9658,
+      "pearson_r": 0.9629,
+      "frac_within_0.2V": 0.8485,
+      "frac_within_0.5V": 0.9545
+    },
+    "frac_relax_converged": 0.9848
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 641.4,
+    "gpu_kwh": null,
+    "items": 396
+  }
+}
