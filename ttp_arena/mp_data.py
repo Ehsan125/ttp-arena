@@ -13,7 +13,6 @@ from pathlib import Path
 from pymatgen.core import Structure
 
 ELECTRODE_FIELDS = [
-    "battery_id",
     "framework_formula",
     "formula_charge",
     "formula_discharge",
@@ -63,6 +62,10 @@ def fetch_electrodes(cache_dir: str | Path, ion: str = "Na", refresh: bool = Fal
     with get_mpr() as mpr:
         docs = mpr.materials.insertion_electrodes.search(working_ion=ion, fields=ELECTRODE_FIELDS)
     rows = [{f: _plain(getattr(d, f, None)) for f in ELECTRODE_FIELDS} for d in docs]
+    # Current mp_api no longer serves battery_id; it is the charged material id plus the ion
+    # (the same key mp_api builds internally, e.g. mp-557397_Na).
+    for r in rows:
+        r["battery_id"] = f"{r['id_charge']}_{ion}"
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps(rows, indent=1))
     return rows
