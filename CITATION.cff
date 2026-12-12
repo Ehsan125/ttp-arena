@@ -5,7 +5,7 @@ type: software
 authors:
   - name: "TTP Arena contributors"
 license: MIT
-version: 0.1.0
+version: 0.1.1
 date-released: 2026-12-12
 repository-code: "https://github.com/Ehsan125/ttp-arena"
 keywords:

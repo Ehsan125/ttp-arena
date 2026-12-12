@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ttp-arena"
-version = "0.1.0"
+version = "0.1.1"
 description = "Open, verifiable arena for AI-discovered battery materials: multi-model ML screening, hash-committed predictions and Lean-checked claims on one GPU"
 readme = "README.md"
 requires-python = ">=3.11"  # mp-api/emmet need 3.11+; Ubuntu 24.04 ships 3.12
