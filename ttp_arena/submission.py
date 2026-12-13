@@ -77,6 +77,10 @@ def check_submission(folder: Path, lean_dir: Path) -> dict:
     out["hash_verified"] = True
 
     target = load_target(sub.get("target"))
+    from .generic import is_generic
+
+    if is_generic(target):
+        return _check_generic(folder, sub, target, files, sha, lean_dir, out)
     t_int = target_to_ints(target)
     screens = [f for f in files if "e_dis_fu" in pd.read_csv(f, nrows=0).columns]
     labs = sub.get("lab_reports", {})
@@ -131,3 +135,46 @@ def write_github_summary(results: list[dict]) -> None:
     if path:
         with open(path, "a", encoding="utf-8") as fh:
             fh.write("## TTP Arena: submission check\n\n" + markdown_summary(results))
+
+
+def _check_generic(folder: Path, sub: dict, target: dict, files: list[Path], sha: str, lean_dir: Path, out: dict) -> dict:
+    """Same checks for a superconductor / semiconductor / catalyst / plugin-domain submission."""
+    from . import generic
+    from .domains import get_domain
+    from .pipelines import candidate_file_stem
+
+    ti = generic.target_to_ints(target)
+    screens = [f for f in files if set(target["raw"]) <= set(pd.read_csv(f, nrows=0).columns)]
+    dom = get_domain(target["domain"])
+    labs = sub.get("lab_reports", {})
+    for cid in sub.get("candidates", []):
+        rec: dict = {"candidate": cid, "domain": target["domain"]}
+        try:
+            rows = []
+            for f in screens:
+                df = pd.read_csv(f)
+                rows += df[(df["candidate_id"] == cid) & (df["ok"] == True)].to_dict(orient="records")  # noqa: E712
+            claim = generic.build_claim(rows, cid, sha, target)
+            gates = generic.evaluate_generic(claim, ti, target)
+            rechecks = [e for r in rows for e in (dom.recheck(r) if dom.recheck else [])]
+            if rechecks:
+                raise ValueError("; ".join(rechecks))
+            lab = lab_ok = None
+            if cid in labs:
+                lab = generic.lab_to_ints(json.loads((folder / labs[cid]).read_text()), cid, target)
+                lab_ok = generic.evaluate_generic_lab(lab, claim, ti)
+            stem = candidate_file_stem(cid)
+            write_certificate(lean_dir, stem, generic.render_lean(stem, claim, target, lab, all(gates.values()), bool(lab_ok)))
+            rec.update(
+                clears_target=all(gates.values()),
+                failed_gates=[k for k, v in gates.items() if not v],
+                lab_confirms=lab_ok,
+                n_models=len(claim["models"]),
+                lean=f"Claims/{stem}.lean",
+            )
+        except Exception as exc:
+            rec["error"] = f"{type(exc).__name__}: {exc}"
+            out["errors"].append(f"{cid}: {rec['error']}")
+        out["candidates"].append(rec)
+    out["state"] = "REVEALED" if not out["errors"] else "INVALID"
+    return out

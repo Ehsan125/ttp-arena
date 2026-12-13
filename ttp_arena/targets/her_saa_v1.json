@@ -1,0 +1,132 @@
+{
+  "name": "her-saa-v1",
+  "domain": "catalyst",
+  "kind": "generic",
+  "description": "Hydrogen-evolution catalyst: a single-atom alloy (or pure metal) surface with near-thermoneutral hydrogen binding, a dopant that stays dissolved and at the surface, and tolerance to CO poisoning. dG_H* is re-derived in Lean from the raw slab and H2 energies.",
+  "raw": [
+    "e_slab_eV",
+    "e_slab_H_eV",
+    "e_H2_eV",
+    "e_slab_CO_eV",
+    "e_CO_eV",
+    "substitution_energy_eV",
+    "segregation_energy_eV"
+  ],
+  "quantities": [
+    {
+      "name": "dG_H_eV",
+      "terms": {
+        "e_slab_H_eV": 2,
+        "e_slab_eV": -2,
+        "e_H2_eV": -1
+      },
+      "const": 0.48,
+      "den": 2,
+      "unit": "eV",
+      "why": "dG_H* = E(slab+H) - E(slab) - 1/2 E(H2) + 0.24 eV (Norskov ZPE/entropy correction)"
+    },
+    {
+      "name": "dE_CO_eV",
+      "terms": {
+        "e_slab_CO_eV": 1,
+        "e_slab_eV": -1,
+        "e_CO_eV": -1
+      },
+      "unit": "eV"
+    },
+    {
+      "name": "substitution_energy_eV",
+      "terms": {
+        "substitution_energy_eV": 1
+      },
+      "unit": "eV"
+    },
+    {
+      "name": "segregation_energy_eV",
+      "terms": {
+        "segregation_energy_eV": 1
+      },
+      "unit": "eV"
+    }
+  ],
+  "gates": [
+    {
+      "gate": "activity",
+      "quantity": "dG_H_eV",
+      "min": -0.15,
+      "max": 0.15,
+      "why": "top of the HER volcano (Sabatier principle)"
+    },
+    {
+      "gate": "selectivity_co_tolerance",
+      "quantity": "dE_CO_eV",
+      "min": -1.5,
+      "why": "CO must not bind so strongly that it blocks the H sites"
+    },
+    {
+      "gate": "alloy_stability",
+      "quantity": "substitution_energy_eV",
+      "max": 0.3,
+      "why": "the dopant dissolves in the host instead of clustering"
+    },
+    {
+      "gate": "surface_stability",
+      "quantity": "segregation_energy_eV",
+      "max": 0.3,
+      "why": "the dopant is not driven into the bulk"
+    }
+  ],
+  "spreads": [
+    {
+      "quantity": "dG_H_eV",
+      "max": 0.15,
+      "why": "models must agree on hydrogen binding"
+    }
+  ],
+  "min_models": 2,
+  "forbidden_elements": [
+    "Tc",
+    "Pm",
+    "Po",
+    "At",
+    "Rn",
+    "Fr",
+    "Ra",
+    "Ac",
+    "Th",
+    "Pa",
+    "U",
+    "Np",
+    "Pu"
+  ],
+  "lab_policy": {
+    "values": [
+      "overpotential_mV_at_10mA_cm2",
+      "tafel_slope_mV_per_dec",
+      "faradaic_efficiency_H2",
+      "stability_hours"
+    ],
+    "gates": [
+      {
+        "value": "overpotential_mV_at_10mA_cm2",
+        "max": 100.0,
+        "why": "activity: 10 mA/cm2 below 100 mV"
+      },
+      {
+        "value": "tafel_slope_mV_per_dec",
+        "max": 80.0,
+        "why": "fast kinetics"
+      },
+      {
+        "value": "faradaic_efficiency_H2",
+        "min": 0.95,
+        "why": "selectivity: electrons go to H2"
+      },
+      {
+        "value": "stability_hours",
+        "min": 24.0,
+        "why": "stability: 24 h at 10 mA/cm2 without > 10 % activity loss"
+      }
+    ]
+  }
+}

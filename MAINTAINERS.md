@@ -1,5 +1,8 @@
 # Maintainer guide
 
+Current maintainers: [@Ehsan125](https://github.com/Ehsan125). Contributions from maintainers never count
+towards the L4/L5 maturity criteria that require independent people (see GOVERNANCE.md).
+
 This guide covers how the repository is set up and how to review, approve and merge pull requests (PRs)
 from forks. It also covers how to release to PyPI.
 
@@ -68,7 +71,9 @@ To try a PR locally, run `gh pr checkout 12`. **Read the diff before you run any
 | `submissions/` | The state is `REVEALED` and the Lean build is green. Open `commitment_url` and confirm the issue was created **before** the validation the PR cites, and that the hash in it matches. The CSVs are listed in `commitment.json`. |
 | `data/experimental_reference.csv` | Open the DOI and find the number at `quote_anchor`. Check that it is the same polymorph as `mp_id_discharge`. |
 | `ttp_arena/calculators.py`, a new model | The extra installs cleanly, the training data is stated, and the family id is added in both Python and Lean. |
-| `ttp_arena/lean/TtpArena/*`, `ttp_arena/targets/*` | **These change the rules.** They need an issue first. Released targets are never edited, only versioned. `tests/test_lean.py` must pass. |
+| `ttp_arena/lean/TtpArena/*`, `ttp_arena/targets/*` | **These change the rules.** They need an issue first. Released targets are never edited, only versioned (`ttp-arena governance` fails otherwise). After adding a generic target run `python -m ttp_arena.generic` and `ttp-arena governance --lock-new`. `tests/test_lean.py` and `tests/test_domains.py` must pass. |
+| `evidence/ledger.jsonl` | Append-only. Only new lines at the end; `ttp-arena ledger verify` must pass. Open every `source` link. |
+| `ttp_arena/domains/*`, a new domain | Purpose, task taxonomy, reference data with sources, a target with a lab policy, ≥ 2 model families. Run `ttp-arena stack --domain D`. |
 | `.github/workflows/*` | Highest risk. Read every line. Never add `pull_request_target`, and never give fork PRs secrets or write permissions. |
 
 ## Labels

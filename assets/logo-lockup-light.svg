@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 720" width="380" height="360" role="img" aria-label="TTP Arena: discover anything, prove everything">
+<g transform="translate(124,0)">
+  <defs>
+    <linearGradient id="mring" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#F472B6"/>
+    </linearGradient>
+    <linearGradient id="mtop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#6366F1"/></linearGradient>
+    <linearGradient id="mleft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C1D95"/><stop offset="1" stop-color="#312E81"/></linearGradient>
+    <linearGradient id="mright" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E7490"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient>
+    <linearGradient id="mcheck" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+    <radialGradient id="matom"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#A5F3FC"/></radialGradient>
+    <filter id="mglow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g fill="none" stroke="url(#mring)" stroke-width="7" stroke-linecap="round"><path d="M142.6,74.5 A214,214 0 0 1 369.4,74.5" /><path d="M437.5,142.6 A214,214 0 0 1 437.5,369.4" /><path d="M369.4,437.5 A214,214 0 0 1 142.6,437.5" /><path d="M74.5,369.4 A214,214 0 0 1 74.5,142.6" /></g>
+  <circle cx="104.7" cy="104.7" r="17" fill="#34D399" /><circle cx="104.7" cy="104.7" r="27" fill="none" stroke="#34D399" stroke-opacity=".35" stroke-width="3" /><circle cx="407.3" cy="104.7" r="17" fill="#22D3EE" /><circle cx="407.3" cy="104.7" r="27" fill="none" stroke="#22D3EE" stroke-opacity=".35" stroke-width="3" /><circle cx="407.3" cy="407.3" r="17" fill="#FB923C" /><circle cx="407.3" cy="407.3" r="27" fill="none" stroke="#FB923C" stroke-opacity=".35" stroke-width="3" /><circle cx="104.7" cy="407.3" r="17" fill="#F472B6" /><circle cx="104.7" cy="407.3" r="27" fill="none" stroke="#F472B6" stroke-opacity=".35" stroke-width="3" />
+  <polygon points="256.0,108.0 384.2,182.0 256.0,256.0 127.8,182.0" fill="url(#mtop)"/>
+  <polygon points="127.8,182.0 256.0,256.0 256.0,404.0 127.8,330.0" fill="url(#mleft)"/>
+  <polygon points="384.2,182.0 384.2,330.0 256.0,404.0 256.0,256.0" fill="url(#mright)"/>
+  <g stroke="#E0F2FE" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linejoin="round">
+    <polygon points="256.0,108.0 384.2,182.0 384.2,330.0 256.0,404.0 127.8,330.0 127.8,182.0"/>
+    <polyline points="127.8,182.0 256.0,256.0 384.2,182.0"/><line x1="256" y1="256" x2="256.0" y2="404.0"/>
+  </g>
+  <circle cx="256.0" cy="108.0" r="11" fill="url(#matom)" stroke="#0891B2" stroke-opacity=".55" stroke-width="2" /><circle cx="384.2" cy="182.0" r="11" fill="url(#matom)" stroke="#0891B2" stroke-opacity=".55" stroke-width="2" /><circle cx="384.2" cy="330.0" r="11" fill="url(#matom)" stroke="#0891B2" stroke-opacity=".55" stroke-width="2" /><circle cx="256.0" cy="404.0" r="11" fill="url(#matom)" stroke="#0891B2" stroke-opacity=".55" stroke-width="2" /><circle cx="127.8" cy="330.0" r="11" fill="url(#matom)" stroke="#0891B2" stroke-opacity=".55" stroke-width="2" /><circle cx="127.8" cy="182.0" r="11" fill="url(#matom)" stroke="#0891B2" stroke-opacity=".55" stroke-width="2" /><circle cx="256.0" cy="256.0" r="11" fill="url(#matom)" stroke="#0891B2" stroke-opacity=".55" stroke-width="2" />
+  <polyline points="170,262 232,322 352,186" fill="none" stroke="url(#mcheck)" stroke-width="38"
+            stroke-linecap="round" stroke-linejoin="round" filter="url(#mglow)"/>
+</g>
+<text x="318" y="626" text-anchor="end" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="96" font-weight="800" letter-spacing="-2" fill="#0F172A">TTP</text>
+<text x="342" y="626" text-anchor="start" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="96" font-weight="800" letter-spacing="-2" fill="url(#mring)">Arena</text>
+<text x="380" y="690" text-anchor="middle" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="28" font-weight="600" letter-spacing="2" fill="#475569">DISCOVER ANYTHING · PROVE EVERYTHING</text>
+</svg>

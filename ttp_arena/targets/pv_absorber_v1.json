@@ -1,0 +1,84 @@
+{
+  "name": "pv-absorber-v1",
+  "domain": "semiconductor",
+  "kind": "generic",
+  "description": "Non-toxic, stable photovoltaic absorber. The band-gap window is on the PBE scale the models are trained on (0.7-1.7 eV); PBE underestimates experimental gaps, so the lab gate uses the measured optical gap instead.",
+  "raw": [
+    "band_gap_eV",
+    "e_above_hull_eV_per_atom",
+    "min_phonon_freq_meV"
+  ],
+  "gates": [
+    {
+      "gate": "band_gap_window",
+      "quantity": "band_gap_eV",
+      "min": 0.7,
+      "max": 1.7,
+      "why": "PBE-scale window for a single-junction absorber"
+    },
+    {
+      "gate": "thermodynamic_stability",
+      "quantity": "e_above_hull_eV_per_atom",
+      "max": 0.05,
+      "why": "plausibly synthesizable"
+    },
+    {
+      "gate": "dynamical_stability",
+      "quantity": "min_phonon_freq_meV",
+      "min": -0.5,
+      "why": "no imaginary modes at 0 K"
+    }
+  ],
+  "spreads": [
+    {
+      "quantity": "band_gap_eV",
+      "max": 0.3,
+      "why": "independent gap heads must agree within 0.3 eV"
+    }
+  ],
+  "min_models": 2,
+  "forbidden_elements": [
+    "Pb",
+    "Cd",
+    "Hg",
+    "Tl",
+    "Tc",
+    "Pm",
+    "Po",
+    "At",
+    "Rn",
+    "Fr",
+    "Ra",
+    "Ac",
+    "Th",
+    "Pa",
+    "U",
+    "Np",
+    "Pu"
+  ],
+  "lab_policy": {
+    "values": [
+      "optical_gap_eV",
+      "hall_mobility_cm2_per_Vs",
+      "stability_hours"
+    ],
+    "gates": [
+      {
+        "value": "optical_gap_eV",
+        "min": 1.0,
+        "max": 1.8,
+        "why": "Shockley-Queisser sweet spot"
+      },
+      {
+        "value": "hall_mobility_cm2_per_Vs",
+        "min": 10.0,
+        "why": "mobility: carriers reach the contacts"
+      },
+      {
+        "value": "stability_hours",
+        "min": 100.0,
+        "why": "stability: absorption retained >= 90 % for 100 h in air"
+      }
+    ]
+  }
+}

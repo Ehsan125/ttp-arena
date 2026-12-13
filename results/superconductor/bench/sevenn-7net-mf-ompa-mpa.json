@@ -1,0 +1,28 @@
+{
+  "domain": "superconductor",
+  "model": "sevenn:7net-mf-ompa/mpa",
+  "reference": "Kittel Table 5.1",
+  "metrics": {
+    "theta_D_vs_experiment": {
+      "n": 26,
+      "mae_K": 83.2247,
+      "mae_K_ci95": [
+        44.3826,
+        129.6969
+      ],
+      "rmse_K": 139.0392,
+      "bias_K": -76.8477,
+      "spearman": 0.9331,
+      "pearson_r": 0.9867,
+      "frac_within_50K": 0.5,
+      "frac_within_100K": 0.7308
+    },
+    "frac_dynamically_stable": 0.9231
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 13.6,
+    "gpu_kwh": null,
+    "items": 26
+  }
+}

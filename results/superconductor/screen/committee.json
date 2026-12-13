@@ -1,0 +1,17 @@
+{
+  "target": "sc-phonon-prescreen-v1",
+  "domain": "superconductor",
+  "models": [
+    "mace:medium-mpa-0",
+    "orb:orb_v3_conservative_inf_mpa",
+    "sevenn:7net-mf-ompa/mpa"
+  ],
+  "n_candidates": 77,
+  "n_passing": 9,
+  "gate_failure_counts": {
+    "phonon_energy_scale": 69,
+    "thermodynamic_stability": 66,
+    "dynamical_stability": 50,
+    "omega_log_K_models_agree": 2
+  }
+}

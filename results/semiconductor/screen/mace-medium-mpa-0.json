@@ -1,0 +1,35 @@
+{
+  "domain": "semiconductor",
+  "model": "mace:medium-mpa-0",
+  "n_candidates": 158,
+  "control_gap_mae_eV": 0.2983,
+  "head": {
+    "model": "mace:medium-mpa-0",
+    "property": "band_gap_eV (PBE, Materials Project)",
+    "dataset": "matbench_mp_gap",
+    "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on a seeded subset of the other folds, tested on fold 0",
+    "n_train": 30000,
+    "n_test": 21223,
+    "val_mae_eV": 0.1972,
+    "test_metrics": {
+      "n": 21223,
+      "mae_eV": 0.2005,
+      "mae_eV_ci95": [
+        0.1959,
+        0.2051
+      ],
+      "rmse_eV": 0.4047,
+      "bias_eV": 0.013,
+      "spearman": 0.9197,
+      "pearson_r": 0.9673,
+      "frac_within_0.3eV": 0.776,
+      "frac_within_0.5eV": 0.8764
+    }
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 0.0,
+    "gpu_kwh": null,
+    "items": 158
+  }
+}

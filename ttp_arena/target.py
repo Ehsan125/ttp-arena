@@ -20,7 +20,9 @@ def _targets_dir():
 
 
 def builtin_targets() -> list[str]:
-    return sorted(p.name.removesuffix(".json") for p in _targets_dir().iterdir() if p.name.endswith(".json"))
+    return sorted(
+        p.name.removesuffix(".json") for p in _targets_dir().iterdir() if p.name.endswith(".json") and p.name != "LOCK.json"
+    )
 
 
 def load_target(path_or_name: str | Path | None = None) -> dict:

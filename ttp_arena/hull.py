@@ -22,8 +22,8 @@ def model_phase_diagram(elements: list[str], relaxer, cache_dir, ehull_max: floa
         if len(structure) > 120:  # skip huge cells; they rarely set the hull
             continue
         rec = relaxer.run(structure, relax=True)
-        if rec["ok"]:
-            entries.append(PDEntry(structure.composition, rec["energy"], name=mpid))
+        if rec["ok"]:  # enthalpy = energy at zero pressure; under pressure stability follows H = E + PV
+            entries.append(PDEntry(structure.composition, rec.get("enthalpy", rec["energy"]), name=mpid))
     return PhaseDiagram(entries)
 
 

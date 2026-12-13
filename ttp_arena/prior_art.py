@@ -33,14 +33,19 @@ def openalex_hits(formula: str, context: str = "sodium cathode", timeout: float 
         return None
 
 
-def prior_art_counts(formulas: list[str], cache_dir: str | Path) -> dict[str, int | None]:
+def prior_art_counts(formulas: list[str], cache_dir: str | Path, context: str = "sodium cathode") -> dict[str, int | None]:
+    """Paper counts per formula. Each domain passes its own search context (e.g. "superconductor")."""
     cache = Path(cache_dir) / "openalex_counts.json"
     store = json.loads(cache.read_text()) if cache.exists() else {}
+
+    def key(f: str) -> str:  # the original battery cache keys stay valid
+        return f if context == "sodium cathode" else f"{context}|{f}"
+
     for f in formulas:
-        if f in store and store[f] is not None:
+        if store.get(key(f)) is not None:
             continue
-        store[f] = openalex_hits(f)
+        store[key(f)] = openalex_hits(f, context)
         time.sleep(0.2)  # be polite
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps(store, indent=1))
-    return {f: store.get(f) for f in formulas}
+    return {f: store.get(key(f)) for f in formulas}

@@ -1,0 +1,43 @@
+{
+  "domain": "semiconductor",
+  "model": "orb:orb_v3_conservative_inf_mpa",
+  "head": "orb-orb_v3_conservative_inf_mpa__band_gap.pt",
+  "reference": "Matbench matbench_mp_gap, fold 0 test set (KFold 5, shuffle, seed 18012019)",
+  "metrics": {
+    "gap_vs_mp_pbe": {
+      "n": 21223,
+      "mae_eV": 0.1404,
+      "mae_eV_ci95": [
+        0.1369,
+        0.1439
+      ],
+      "rmse_eV": 0.2952,
+      "bias_eV": 0.0031,
+      "spearman": 0.9408,
+      "pearson_r": 0.9826,
+      "frac_within_0.3eV": 0.8509,
+      "frac_within_0.5eV": 0.9332
+    },
+    "nonmetals_only": {
+      "n": 12109,
+      "mae_eV": 0.2274,
+      "mae_eV_ci95": [
+        0.2227,
+        0.2323
+      ],
+      "rmse_eV": 0.3599,
+      "bias_eV": -0.0131,
+      "spearman": 0.9665,
+      "pearson_r": 0.974,
+      "frac_within_0.3eV": 0.7567,
+      "frac_within_0.5eV": 0.8951
+    },
+    "metal_recall_at_0.1eV": 0.9636
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 0.1,
+    "gpu_kwh": null,
+    "items": 21223
+  }
+}

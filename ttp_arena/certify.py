@@ -364,6 +364,8 @@ def target_by_lean_name(lean_name: str) -> dict:
 def check_lean_file(path: Path) -> dict:
     """Python re-check of a Lean certificate. `agrees` is True when Python reaches the same verdict
     the Lean theorem states; Lean (`lake build`) remains the authority."""
+    if "GClaim" in Path(path).read_text(encoding="utf-8"):
+        return check_generic_lean_file(path)
     parsed = parse_lean_claim(Path(path).read_text(encoding="utf-8"))
     t = target_to_ints(target_by_lean_name(parsed["target"]))
     gates = evaluate_claim(parsed["claim"], t)
@@ -377,6 +379,77 @@ def check_lean_file(path: Path) -> dict:
     agrees = out["clears"] == parsed["expect_clears"]
     if parsed["lab"] is not None:
         out["lab_confirms"] = evaluate_lab(parsed["lab"], parsed["claim"])
+        agrees = agrees and out["lab_confirms"] == parsed["expect_lab"]
+    out["agrees"] = agrees
+    return out
+
+
+# ----------------------------------------------------------------------------- generic domains
+def certify_generic(
+    screen_csvs: list[Path],
+    candidate_id: str,
+    target: dict,
+    commitment: str,
+    lean_dir: Path,
+    lab_json: Path | None = None,
+    build: bool = True,
+) -> dict:
+    """Lean certificate for a superconductor / semiconductor / catalyst / plugin-domain claim."""
+    from . import generic
+    from .domains import get_domain
+    from .pipelines import candidate_file_stem
+
+    rows = []
+    for p in screen_csvs:
+        df = pd.read_csv(p)
+        rows += df[(df["candidate_id"] == candidate_id) & (df["ok"] == True)].to_dict(orient="records")  # noqa: E712
+    claim = generic.build_claim(rows, candidate_id, commitment, target)
+    ti = generic.target_to_ints(target)
+    gates = generic.evaluate_generic(claim, ti, target)
+    d = get_domain(target["domain"])
+    rechecks = [e for r in rows for e in (d.recheck(r) if d.recheck else [])]
+    lab = lab_ok = None
+    if lab_json:
+        lab = generic.lab_to_ints(json.loads(Path(lab_json).read_text()), candidate_id, target)
+        lab_ok = generic.evaluate_generic_lab(lab, claim, ti)
+    stem = candidate_file_stem(candidate_id)
+    src = generic.render_lean(stem, claim, target, lab, all(gates.values()), bool(lab_ok))
+    path = write_certificate(lean_dir, stem, src)
+    (Path(lean_dir) / "Claims" / f"{stem}.json").write_text(json.dumps({"claim": claim, "lab": lab}, indent=1))
+    result = {
+        "candidate": candidate_id,
+        "domain": target["domain"],
+        "lean_file": str(path),
+        "python_gates": gates,
+        "python_clears": all(gates.values()) and not rechecks,
+        "python_rechecks": rechecks,
+        "python_lab_confirms": lab_ok,
+    }
+    if build:
+        ok, log = run_lake(Path(lean_dir))
+        result["lean_build_ok"] = ok
+        result["lean_log_tail"] = log[-1500:]
+    return result
+
+
+def check_generic_lean_file(path: Path) -> dict:
+    from . import generic
+
+    parsed = generic.parse_lean_claim(Path(path).read_text(encoding="utf-8"))
+    t = target_by_lean_name(parsed["target"])
+    ti = generic.target_to_ints(t)
+    gates = generic.evaluate_generic(parsed["claim"], ti, t)
+    out = {
+        "file": str(path),
+        "candidate": parsed["claim"]["candidate"],
+        "domain": parsed["claim"]["domain"],
+        "gates": gates,
+        "clears": all(gates.values()),
+        "theorem_states": parsed["expect_clears"],
+    }
+    agrees = out["clears"] == parsed["expect_clears"]
+    if parsed["lab"] is not None:
+        out["lab_confirms"] = generic.evaluate_generic_lab(parsed["lab"], parsed["claim"], ti)
         agrees = agrees and out["lab_confirms"] == parsed["expect_lab"]
     out["agrees"] = agrees
     return out

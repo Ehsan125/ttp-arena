@@ -1,0 +1,12 @@
+{
+  "domain": "catalyst",
+  "model": "orb:orb_v3_conservative_inf_mpa",
+  "n_candidates": 144,
+  "controls_dG_H_eV": {},
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 0.0,
+    "gpu_kwh": null,
+    "items": 144
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "domain": "superconductor",
+  "model": "sevenn:7net-mf-ompa/mpa",
+  "pressure_GPa": 0.0,
+  "n_candidates": 85,
+  "controls_spearman_omega_log_vs_exp_tc": -0.536,
+  "lambda_evidence_rows": 0,
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 0.0,
+    "gpu_kwh": null,
+    "items": 85
+  }
+}

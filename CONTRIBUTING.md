@@ -34,6 +34,16 @@ ttp-arena bench --model <family:variant>          # full set; or --limit N --see
 Commit `results/bench/<tag>.csv` and its `.json`. CI re-scores the CSV with `ttp-arena score`, so the
 metrics in your PR description must match. Include your GPU and the wall time from the `.json`.
 
+### 1b. Benchmark a model in another domain
+
+```bash
+ttp-arena bench --domain superconductor --model <family:variant>   # Debye temperatures vs experiment
+ttp-arena bench --domain semiconductor  --model <family:variant>   # band-gap head on Matbench fold 0
+ttp-arena bench --domain catalyst       --model <family:variant>   # lattice constants vs experiment
+```
+
+Commit `results/<domain>/bench/<tag>.csv` and `.json`. `ttp-arena leaderboard` ranks them.
+
 ### 2. Submit a claim (`submissions/`)
 
 Follow [docs/VERIFY.md](docs/VERIFY.md). In short:
@@ -95,3 +105,31 @@ Copy `ttp_arena/targets/na_cathode_v1.json` to a new version or chemistry, add t
 * Be kind. See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 By contributing, you agree that your contribution is licensed under the MIT license.
+
+### 6. Contribute evidence (`evidence/ledger.jsonl`)
+
+DFT checks, lab measurements, publications and reproductions go into the hash-chained ledger:
+
+```bash
+ttp-arena ledger add --kind dft --domain catalyst --candidate "Pt1/Cu(111)" \
+    --summary "RPBE dG_H* = -0.05 eV" --source https://doi.org/... --contributor <you>
+```
+
+Tiers keep predictions and discoveries apart: computational (0), reproduction (1), DFT (2),
+experiment or publication (3), independent lab replication (4). Experimental records that confirm a
+claim carry `--payload '{"confirms": true}'`. Never edit earlier lines; `ttp-arena ledger verify` fails.
+
+### 7. Add reference data that a domain is missing
+
+The maturity report (`ttp-arena maturity`) lists what each domain lacks. The most valuable gap right
+now: a **DOI-backed reference for hydrogen adsorption free energies** (catalyst activity), without
+which the catalyst domain cannot reach L1.
+
+### 8. Add a whole domain
+
+```bash
+ttp-arena new-domain thermoelectric      # writes a plugin package with a target template
+```
+
+Fill in purpose, task taxonomy, reference data, target (with a lab policy) and at least two model
+families. Publish it as its own package, or propose it for the core in a PR.

@@ -1,0 +1,29 @@
+{
+  "domain": "superconductor",
+  "model": "mace:medium-mpa-0",
+  "reference": "Kittel Table 5.1",
+  "metrics": {
+    "theta_D_vs_experiment": {
+      "n": 26,
+      "mae_K": 92.1711,
+      "mae_K_ci95": [
+        51.2263,
+        143.1875
+      ],
+      "rmse_K": 152.0457,
+      "bias_K": -85.1544,
+      "spearman": 0.9153,
+      "pearson_r": 0.9822,
+      "frac_within_50K": 0.5,
+      "frac_within_100K": 0.7308
+    },
+    "frac_dynamically_stable": 0.9231
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 25.6,
+    "gpu_kwh": 0.0012868858333333333,
+    "items": 26,
+    "items_per_kwh": 20203.8
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "domain": "superconductor",
+  "model": "orb:orb_v3_conservative_inf_mpa",
+  "reference": "Kittel Table 5.1",
+  "metrics": {
+    "theta_D_vs_experiment": {
+      "n": 26,
+      "mae_K": 96.732,
+      "mae_K_ci95": [
+        55.9866,
+        149.8715
+      ],
+      "rmse_K": 157.2214,
+      "bias_K": -90.9667,
+      "spearman": 0.9389,
+      "pearson_r": 0.9807,
+      "frac_within_50K": 0.4615,
+      "frac_within_100K": 0.6923
+    },
+    "frac_dynamically_stable": 0.8077
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 29.2,
+    "gpu_kwh": null,
+    "items": 26
+  }
+}

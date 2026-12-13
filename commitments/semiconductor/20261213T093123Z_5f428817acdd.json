@@ -1,0 +1,18 @@
+{
+  "sha256": "5f428817acddda7c3e293660b19b57b21306d6222cdaec3277752d212088f071",
+  "created_utc": "20261213T093123Z",
+  "files": [
+    "committee.csv",
+    "mace-medium-mpa-0.csv",
+    "orb-orb_v3_conservative_inf_mpa.csv",
+    "sevenn-7net-mf-ompa-mpa.csv"
+  ],
+  "n_rows": {
+    "committee.csv": 158,
+    "mace-medium-mpa-0.csv": 158,
+    "orb-orb_v3_conservative_inf_mpa.csv": 158,
+    "sevenn-7net-mf-ompa-mpa.csv": 158
+  },
+  "scheme": "sha256(salt + '\\n' + canonical_json(files))",
+  "tool": "ttp-arena"
+}
