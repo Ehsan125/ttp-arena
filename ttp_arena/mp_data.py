@@ -37,10 +37,17 @@ def get_mpr():
     except ImportError as exc:  # pragma: no cover
         raise SystemExit("pip install mp-api") from exc
     key = os.environ.get("MP_API_KEY")
+    if not key:  # pymatgen's own config: `pmg config --add PMG_MAPI_KEY <key>`
+        try:
+            from pymatgen.core import SETTINGS
+
+            key = SETTINGS.get("PMG_MAPI_KEY")
+        except Exception:
+            key = None
     if not key:
         raise SystemExit(
             "MP_API_KEY is not set. Get a free key at https://next-gen.materialsproject.org/api "
-            "and run:  export MP_API_KEY=your_key"
+            "and run:  export MP_API_KEY=your_key   (or once: pmg config --add PMG_MAPI_KEY your_key)"
         )
     return MPRester(key)
 

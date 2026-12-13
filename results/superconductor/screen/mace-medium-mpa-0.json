@@ -1,0 +1,14 @@
+{
+  "domain": "superconductor",
+  "model": "mace:medium-mpa-0",
+  "pressure_GPa": 0.0,
+  "n_candidates": 85,
+  "controls_spearman_omega_log_vs_exp_tc": 0.0,
+  "lambda_evidence_rows": 0,
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 0.0,
+    "gpu_kwh": null,
+    "items": 85
+  }
+}

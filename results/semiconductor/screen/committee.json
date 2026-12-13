@@ -1,0 +1,18 @@
+{
+  "target": "pv-absorber-v1",
+  "domain": "semiconductor",
+  "models": [
+    "mace:medium-mpa-0",
+    "orb:orb_v3_conservative_inf_mpa",
+    "sevenn:7net-mf-ompa/mpa"
+  ],
+  "n_candidates": 143,
+  "n_passing": 0,
+  "gate_failure_counts": {
+    "dynamical_stability": 153,
+    "thermodynamic_stability": 146,
+    "band_gap_window": 135,
+    "band_gap_eV_models_agree": 42,
+    "no_forbidden_elements": 3
+  }
+}

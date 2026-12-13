@@ -1,47 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="TTP Arena logo">
-  <title>TTP Arena</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="TTP Arena">
   <defs>
-    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#22D3EE"/>
-      <stop offset="1" stop-color="#8B5CF6"/>
+    <linearGradient id="mring" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#F472B6"/>
     </linearGradient>
-    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#131C38"/>
-      <stop offset="1" stop-color="#0A1020"/>
-    </linearGradient>
-    <radialGradient id="na" cx="0.4" cy="0.35" r="0.7">
-      <stop offset="0" stop-color="#FFF3C4"/>
-      <stop offset="0.45" stop-color="#FFC531"/>
-      <stop offset="1" stop-color="#F59E0B"/>
-    </radialGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#FFC531" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#FFC531" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="lattice" width="34" height="29.4" patternUnits="userSpaceOnUse">
-      <circle cx="0" cy="0" r="2.6" fill="#7DD3FC"/>
-      <circle cx="34" cy="0" r="2.6" fill="#7DD3FC"/>
-      <circle cx="17" cy="14.7" r="2.6" fill="#7DD3FC"/>
-      <circle cx="0" cy="29.4" r="2.6" fill="#7DD3FC"/>
-      <circle cx="34" cy="29.4" r="2.6" fill="#7DD3FC"/>
-    </pattern>
-    <clipPath id="hexclip">
-      <polygon points="446,282 351,446.5 161,446.5 66,282 161,117.5 351,117.5"/>
-    </clipPath>
+    <linearGradient id="mtop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#6366F1"/></linearGradient>
+    <linearGradient id="mleft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C1D95"/><stop offset="1" stop-color="#312E81"/></linearGradient>
+    <linearGradient id="mright" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E7490"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient>
+    <linearGradient id="mcheck" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+    <radialGradient id="matom"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#A5F3FC"/></radialGradient>
+    <filter id="mglow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
-
-  <!-- battery terminal -->
-  <rect x="206" y="66" width="100" height="44" rx="12" fill="url(#rim)"/>
-  <!-- hexagonal cell (crystal + battery) -->
-  <polygon points="446,282 351,446.5 161,446.5 66,282 161,117.5 351,117.5"
-           fill="url(#body)" stroke="url(#rim)" stroke-width="20" stroke-linejoin="round"/>
-  <rect x="40" y="100" width="432" height="360" fill="url(#lattice)" opacity="0.22" clip-path="url(#hexclip)"/>
-
-  <!-- verified check made of bonds and atoms -->
-  <circle cx="232" cy="352" r="70" fill="url(#glow)"/>
-  <polyline points="158,286 232,352 362,214" fill="none" stroke="url(#rim)" stroke-width="26"
-            stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="158" cy="286" r="22" fill="#22D3EE" stroke="#0A1020" stroke-width="6"/>
-  <circle cx="362" cy="214" r="22" fill="#8B5CF6" stroke="#0A1020" stroke-width="6"/>
-  <circle cx="232" cy="352" r="32" fill="url(#na)" stroke="#0A1020" stroke-width="6"/>
+  <g fill="none" stroke="url(#mring)" stroke-width="7" stroke-linecap="round"><path d="M142.6,74.5 A214,214 0 0 1 369.4,74.5" /><path d="M437.5,142.6 A214,214 0 0 1 437.5,369.4" /><path d="M369.4,437.5 A214,214 0 0 1 142.6,437.5" /><path d="M74.5,369.4 A214,214 0 0 1 74.5,142.6" /></g>
+  <circle cx="104.7" cy="104.7" r="17" fill="#34D399" /><circle cx="104.7" cy="104.7" r="27" fill="none" stroke="#34D399" stroke-opacity=".35" stroke-width="3" /><circle cx="407.3" cy="104.7" r="17" fill="#22D3EE" /><circle cx="407.3" cy="104.7" r="27" fill="none" stroke="#22D3EE" stroke-opacity=".35" stroke-width="3" /><circle cx="407.3" cy="407.3" r="17" fill="#FB923C" /><circle cx="407.3" cy="407.3" r="27" fill="none" stroke="#FB923C" stroke-opacity=".35" stroke-width="3" /><circle cx="104.7" cy="407.3" r="17" fill="#F472B6" /><circle cx="104.7" cy="407.3" r="27" fill="none" stroke="#F472B6" stroke-opacity=".35" stroke-width="3" />
+  <polygon points="256.0,108.0 384.2,182.0 256.0,256.0 127.8,182.0" fill="url(#mtop)"/>
+  <polygon points="127.8,182.0 256.0,256.0 256.0,404.0 127.8,330.0" fill="url(#mleft)"/>
+  <polygon points="384.2,182.0 384.2,330.0 256.0,404.0 256.0,256.0" fill="url(#mright)"/>
+  <g stroke="#E0F2FE" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linejoin="round">
+    <polygon points="256.0,108.0 384.2,182.0 384.2,330.0 256.0,404.0 127.8,330.0 127.8,182.0"/>
+    <polyline points="127.8,182.0 256.0,256.0 384.2,182.0"/><line x1="256" y1="256" x2="256.0" y2="404.0"/>
+  </g>
+  <circle cx="256.0" cy="108.0" r="11" fill="url(#matom)" stroke="#0891B2" stroke-opacity=".55" stroke-width="2" /><circle cx="384.2" cy="182.0" r="11" fill="url(#matom)" stroke="#0891B2" stroke-opacity=".55" stroke-width="2" /><circle cx="384.2" cy="330.0" r="11" fill="url(#matom)" stroke="#0891B2" stroke-opacity=".55" stroke-width="2" /><circle cx="256.0" cy="404.0" r="11" fill="url(#matom)" stroke="#0891B2" stroke-opacity=".55" stroke-width="2" /><circle cx="127.8" cy="330.0" r="11" fill="url(#matom)" stroke="#0891B2" stroke-opacity=".55" stroke-width="2" /><circle cx="127.8" cy="182.0" r="11" fill="url(#matom)" stroke="#0891B2" stroke-opacity=".55" stroke-width="2" /><circle cx="256.0" cy="256.0" r="11" fill="url(#matom)" stroke="#0891B2" stroke-opacity=".55" stroke-width="2" />
+  <polyline points="170,262 232,322 352,186" fill="none" stroke="url(#mcheck)" stroke-width="38"
+            stroke-linecap="round" stroke-linejoin="round" filter="url(#mglow)"/>
 </svg>

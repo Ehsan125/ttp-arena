@@ -7,7 +7,7 @@ import pandas as pd
 from scipy import stats
 
 
-def regression_metrics(y_true, y_pred) -> dict:
+def regression_metrics(y_true, y_pred, unit: str = "V", within: tuple[float, float] = (0.2, 0.5)) -> dict:
     y_true = np.asarray(y_true, dtype=float)
     y_pred = np.asarray(y_pred, dtype=float)
     mask = np.isfinite(y_true) & np.isfinite(y_pred)
@@ -21,14 +21,14 @@ def regression_metrics(y_true, y_pred) -> dict:
     boot = [np.mean(np.abs(rng.choice(err, size=n, replace=True))) for _ in range(2000)]
     return {
         "n": n,
-        "mae_V": round(float(np.mean(np.abs(err))), 4),
-        "mae_V_ci95": [round(float(np.percentile(boot, 2.5)), 4), round(float(np.percentile(boot, 97.5)), 4)],
-        "rmse_V": round(float(np.sqrt(np.mean(err**2))), 4),
-        "bias_V": round(float(np.mean(err)), 4),
+        f"mae_{unit}": round(float(np.mean(np.abs(err))), 4),
+        f"mae_{unit}_ci95": [round(float(np.percentile(boot, 2.5)), 4), round(float(np.percentile(boot, 97.5)), 4)],
+        f"rmse_{unit}": round(float(np.sqrt(np.mean(err**2))), 4),
+        f"bias_{unit}": round(float(np.mean(err)), 4),
         "spearman": round(float(stats.spearmanr(y_true, y_pred).statistic), 4),
         "pearson_r": round(float(stats.pearsonr(y_true, y_pred).statistic), 4),
-        "frac_within_0.2V": round(float(np.mean(np.abs(err) <= 0.2)), 4),
-        "frac_within_0.5V": round(float(np.mean(np.abs(err) <= 0.5)), 4),
+        f"frac_within_{within[0]:g}{unit}": round(float(np.mean(np.abs(err) <= within[0])), 4),
+        f"frac_within_{within[1]:g}{unit}": round(float(np.mean(np.abs(err) <= within[1])), 4),
     }
 
 

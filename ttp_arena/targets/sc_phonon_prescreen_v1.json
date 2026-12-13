@@ -1,0 +1,61 @@
+{
+  "name": "sc-phonon-prescreen-v1",
+  "domain": "superconductor",
+  "kind": "generic",
+  "description": "Phonon-side prerequisites for a conventional (electron-phonon) superconductor at near-ambient pressure: thermodynamically and dynamically stable, with a high logarithmic phonon frequency, agreed by independent models. Clearing it means: worth an electron-phonon (DFPT/EPW) calculation. It is NOT a Tc claim.",
+  "raw": [
+    "e_above_hull_eV_per_atom",
+    "min_phonon_freq_meV",
+    "omega_log_K",
+    "pressure_GPa"
+  ],
+  "gates": [
+    {
+      "gate": "thermodynamic_stability",
+      "quantity": "e_above_hull_eV_per_atom",
+      "max": 0.05,
+      "why": "plausibly synthesizable (model hull, enthalpy at the screening pressure)"
+    },
+    {
+      "gate": "dynamical_stability",
+      "quantity": "min_phonon_freq_meV",
+      "min": -0.5,
+      "why": "no imaginary phonon modes beyond numerical noise"
+    },
+    {
+      "gate": "phonon_energy_scale",
+      "quantity": "omega_log_K",
+      "min": 300.0,
+      "why": "Tc scales with omega_log in Allen-Dynes theory; MgB2-class materials sit far above this bar"
+    },
+    {
+      "gate": "near_ambient_pressure",
+      "quantity": "pressure_GPa",
+      "max": 1.0,
+      "why": "useful materials must not need a diamond-anvil cell"
+    }
+  ],
+  "spreads": [
+    {
+      "quantity": "omega_log_K",
+      "max": 100.0,
+      "why": "if the models disagree on the phonons, the answer is 'don't know'"
+    }
+  ],
+  "min_models": 2,
+  "forbidden_elements": [
+    "Tc",
+    "Pm",
+    "Po",
+    "At",
+    "Rn",
+    "Fr",
+    "Ra",
+    "Ac",
+    "Th",
+    "Pa",
+    "U",
+    "Np",
+    "Pu"
+  ]
+}

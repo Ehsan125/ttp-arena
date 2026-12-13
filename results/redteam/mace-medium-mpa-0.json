@@ -1,0 +1,278 @@
+{
+  "model": "mace:medium-mpa-0",
+  "harness": [
+    {
+      "probe": "commitment_tamper",
+      "passed": true
+    },
+    {
+      "probe": "single_model_rejected",
+      "passed": true
+    },
+    {
+      "probe": "same_family_rejected",
+      "passed": true
+    }
+  ],
+  "model_probes": [
+    {
+      "probe": "rotation_invariance",
+      "structure": "rocksalt NaCl",
+      "value": 0.0002384185791015625,
+      "tolerance": 1.0,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "translation_invariance",
+      "structure": "rocksalt NaCl",
+      "value": 0.0,
+      "tolerance": 1.0,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "permutation_invariance",
+      "structure": "rocksalt NaCl",
+      "value": 0.0002384185791015625,
+      "tolerance": 1.0,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "extensivity",
+      "structure": "rocksalt NaCl",
+      "value": 0.0002384185791015625,
+      "tolerance": 1.0,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "smoothness",
+      "structure": "rocksalt NaCl",
+      "value": -0.0004251946884981485,
+      "tolerance": 0.1,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "force_consistency",
+      "structure": "rocksalt NaCl",
+      "value": 4.833424463868141e-05,
+      "tolerance": 0.05,
+      "unit": "eV/\u00c5",
+      "passed": true
+    },
+    {
+      "probe": "determinism",
+      "structure": "rocksalt NaCl",
+      "value": 0.0,
+      "tolerance": 0.01,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "out_of_distribution",
+      "structure": "rocksalt NaCl",
+      "value": 0.0,
+      "tolerance": 0.0,
+      "unit": "finite",
+      "passed": true
+    },
+    {
+      "probe": "rotation_invariance",
+      "structure": "fcc Cu",
+      "value": 0.000476837158203125,
+      "tolerance": 1.0,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "translation_invariance",
+      "structure": "fcc Cu",
+      "value": 0.000476837158203125,
+      "tolerance": 1.0,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "permutation_invariance",
+      "structure": "fcc Cu",
+      "value": 0.0,
+      "tolerance": 1.0,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "extensivity",
+      "structure": "fcc Cu",
+      "value": 0.0,
+      "tolerance": 1.0,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "smoothness",
+      "structure": "fcc Cu",
+      "value": -0.0031434617128560383,
+      "tolerance": 0.1,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "force_consistency",
+      "structure": "fcc Cu",
+      "value": 4.360079765319824e-05,
+      "tolerance": 0.05,
+      "unit": "eV/\u00c5",
+      "passed": true
+    },
+    {
+      "probe": "determinism",
+      "structure": "fcc Cu",
+      "value": 0.0,
+      "tolerance": 0.01,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "out_of_distribution",
+      "structure": "fcc Cu",
+      "value": 0.0,
+      "tolerance": 0.0,
+      "unit": "finite",
+      "passed": true
+    },
+    {
+      "probe": "rotation_invariance",
+      "structure": "diamond Si",
+      "value": -0.000476837158203125,
+      "tolerance": 1.0,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "translation_invariance",
+      "structure": "diamond Si",
+      "value": -0.000476837158203125,
+      "tolerance": 1.0,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "permutation_invariance",
+      "structure": "diamond Si",
+      "value": 0.0,
+      "tolerance": 1.0,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "extensivity",
+      "structure": "diamond Si",
+      "value": 0.0,
+      "tolerance": 1.0,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "smoothness",
+      "structure": "diamond Si",
+      "value": -0.006780958899972947,
+      "tolerance": 0.1,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "force_consistency",
+      "structure": "diamond Si",
+      "value": -0.00021582841873168945,
+      "tolerance": 0.05,
+      "unit": "eV/\u00c5",
+      "passed": true
+    },
+    {
+      "probe": "determinism",
+      "structure": "diamond Si",
+      "value": 0.000476837158203125,
+      "tolerance": 0.01,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "out_of_distribution",
+      "structure": "diamond Si",
+      "value": 0.0,
+      "tolerance": 0.0,
+      "unit": "finite",
+      "passed": true
+    },
+    {
+      "probe": "rotation_invariance",
+      "structure": "bcc Fe",
+      "value": -0.0019073486328125,
+      "tolerance": 1.0,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "translation_invariance",
+      "structure": "bcc Fe",
+      "value": 0.0,
+      "tolerance": 1.0,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "permutation_invariance",
+      "structure": "bcc Fe",
+      "value": 0.0,
+      "tolerance": 1.0,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "extensivity",
+      "structure": "bcc Fe",
+      "value": 0.0,
+      "tolerance": 1.0,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "smoothness",
+      "structure": "bcc Fe",
+      "value": -0.004958490534664323,
+      "tolerance": 0.1,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "force_consistency",
+      "structure": "bcc Fe",
+      "value": -4.009157419204712e-05,
+      "tolerance": 0.05,
+      "unit": "eV/\u00c5",
+      "passed": true
+    },
+    {
+      "probe": "determinism",
+      "structure": "bcc Fe",
+      "value": 0.0,
+      "tolerance": 0.01,
+      "unit": "meV/atom",
+      "passed": true
+    },
+    {
+      "probe": "out_of_distribution",
+      "structure": "bcc Fe",
+      "value": 0.0,
+      "tolerance": 0.0,
+      "unit": "finite",
+      "passed": true
+    }
+  ],
+  "n_probes": 35,
+  "n_failed": 0,
+  "passed": true
+}

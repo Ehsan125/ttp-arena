@@ -1,0 +1,28 @@
+{
+  "domain": "catalyst",
+  "model": "sevenn:7net-mf-ompa/mpa",
+  "reference": "ASE reference states (experimental lattice constants)",
+  "note": "Activity (dG_H*) has no shipped DFT reference yet; see docs/MATURITY.md.",
+  "metrics": {
+    "fcc_lattice_constant_vs_experiment": {
+      "n": 9,
+      "mae_A": 0.0408,
+      "mae_A_ci95": [
+        0.0206,
+        0.0605
+      ],
+      "rmse_A": 0.0508,
+      "bias_A": 0.0398,
+      "spearman": 0.9833,
+      "pearson_r": 0.9936,
+      "frac_within_0.02A": 0.3333,
+      "frac_within_0.05A": 0.5556
+    }
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 5.9,
+    "gpu_kwh": null,
+    "items": 9
+  }
+}

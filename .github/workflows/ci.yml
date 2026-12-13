@@ -40,7 +40,13 @@ jobs:
           shopt -s nullglob
           ttp-arena check-submission examples/submission_example submissions/*/ --lean-dir build/lean
       - name: Re-check every certificate with the independent Python rules
-        run: ttp-arena check build/lean/Claims/*.lean
+        run: ttp-arena check build/lean/Claims/*.lean ttp_arena/lean/Claims/*.lean
+      - name: Governance (immutable targets, append-only evidence ledger)
+        run: ttp-arena governance
+      - name: Industrial Intelligence Stack and L0-L5 maturity report
+        run: |
+          ttp-arena stack >> "$GITHUB_STEP_SUMMARY"
+          ttp-arena maturity >> "$GITHUB_STEP_SUMMARY"
       - name: No unproved steps, compiler shortcuts or new axioms in Lean code
         run: |
           if grep -rnwE "sorry|admit|native_decide|axiom|implemented_by|extern" --include=*.lean ttp_arena/lean build/lean; then
@@ -67,3 +73,5 @@ jobs:
         run: |
           shopt -s nullglob
           for f in results/bench/*.csv; do echo "== $f"; ttp-arena score "$f"; done
+      - name: Leaderboards of every domain
+        run: ttp-arena leaderboard >> "$GITHUB_STEP_SUMMARY"

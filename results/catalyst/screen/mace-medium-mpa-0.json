@@ -1,0 +1,21 @@
+{
+  "domain": "catalyst",
+  "model": "mace:medium-mpa-0",
+  "n_candidates": 144,
+  "controls_dG_H_eV": {
+    "Cu": -0.083,
+    "Ag": 0.28,
+    "Au": 0.203,
+    "Ni": -0.595,
+    "Pd": -0.454,
+    "Pt": -0.512,
+    "Ir": -0.353,
+    "Rh": -0.341
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 0.0,
+    "gpu_kwh": null,
+    "items": 144
+  }
+}

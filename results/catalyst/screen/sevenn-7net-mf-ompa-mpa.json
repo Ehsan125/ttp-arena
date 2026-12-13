@@ -1,0 +1,21 @@
+{
+  "domain": "catalyst",
+  "model": "sevenn:7net-mf-ompa/mpa",
+  "n_candidates": 144,
+  "controls_dG_H_eV": {
+    "Cu": -0.146,
+    "Ag": 0.281,
+    "Au": 0.18,
+    "Ni": -0.468,
+    "Pd": -0.525,
+    "Pt": -0.507,
+    "Ir": -0.457,
+    "Rh": -0.468
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 0.0,
+    "gpu_kwh": null,
+    "items": 144
+  }
+}

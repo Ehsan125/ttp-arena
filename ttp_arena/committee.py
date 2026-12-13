@@ -65,3 +65,59 @@ def merge_screens(paths: list[str | Path], target: dict) -> tuple[pd.DataFrame, 
     }
     g = g.sort_values(["is_control", "passes_target", "specific_energy_min_Wh_kg"], ascending=[True, False, False])
     return g, calib
+
+
+# ----------------------------------------------------------------------------- generic domains
+def merge_generic(paths: list[str | Path], target: dict) -> tuple[pd.DataFrame, dict]:
+    """Committee for generic-domain screens: per-model gates must ALL pass (worst case),
+    the target's spreads must hold across models, and model families must be distinct."""
+    from .generic import gate_report, quantities_of
+
+    df = pd.concat([pd.read_csv(p) for p in paths], ignore_index=True)
+    df = df[df["ok"] == True]  # noqa: E712
+    if df.empty:
+        raise SystemExit("No successful rows in the given screen files.")
+    qs = quantities_of(target)
+    rows = []
+    for cid, g in df.groupby("candidate_id"):
+        recs = g.to_dict(orient="records")
+        first = recs[0]
+        out = {
+            "candidate_id": cid,
+            "is_control": bool(first.get("is_control", False)),
+            "formula": first.get("formula", ""),
+            "elements": first.get("elements", ""),
+            "n_models": len({family_of(r["model"]) for r in recs}),
+            "models": ";".join(sorted({r["model"] for r in recs})),
+        }
+        for k in ("known_in_mp", "openalex_hits", "exp_tc_K", "mp_gap_eV"):
+            if k in first:
+                out[k] = first[k]
+        from .generic import quantity_value
+
+        for q in qs:
+            vals = [quantity_value(q, r) for r in recs]
+            out[f"{q['name']}_min"] = min(vals)
+            out[f"{q['name']}_max"] = max(vals)
+            out[f"{q['name']}_mean"] = sum(vals) / len(vals)
+        failed = set()
+        for r in recs:
+            failed |= {k for k, v in gate_report(r, target).items() if not v}
+        if out["n_models"] < target["min_models"] or out["n_models"] != len(recs):
+            failed.add("independent_models")
+        for s in target.get("spreads", []):
+            if out[f"{s['quantity']}_max"] - out[f"{s['quantity']}_min"] > s["max"] + 1e-12:
+                failed.add(f"{s['quantity']}_models_agree")
+        out["passes_target"] = not failed
+        out["failed_gates"] = ",".join(sorted(failed))
+        rows.append(out)
+    g = pd.DataFrame(rows).sort_values(["is_control", "passes_target", "candidate_id"], ascending=[True, False, True])
+    calib = {
+        "target": target["name"],
+        "domain": target["domain"],
+        "models": sorted(set(df["model"])),
+        "n_candidates": int((~g["is_control"]).sum()),
+        "n_passing": int(((~g["is_control"]) & g["passes_target"]).sum()),
+        "gate_failure_counts": pd.Series([x for f in g["failed_gates"] for x in f.split(",") if x]).value_counts().to_dict(),
+    }
+    return g, calib

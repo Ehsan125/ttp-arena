@@ -34,12 +34,14 @@ class Relaxer:
         steps: int = 300,
         relax_cell: bool = True,
         cache_path: str | Path | None = None,
+        pressure_GPa: float = 0.0,
     ):
         self.calc = calc
         self.model_spec = model_spec
         self.fmax = fmax
         self.steps = steps
         self.relax_cell = relax_cell
+        self.pressure_GPa = float(pressure_GPa)
         self.cache_path = Path(cache_path) if cache_path else None
         self._cache: dict[str, dict] = {}
         if self.cache_path and self.cache_path.exists():
@@ -50,10 +52,15 @@ class Relaxer:
 
     def _key(self, structure: Structure, relax: bool) -> str:
         settings = f"{self.model_spec}|{relax}|{self.relax_cell}|{self.fmax}|{self.steps}"
+        if self.pressure_GPa:  # appended only when used, so existing caches stay valid
+            settings += f"|P={self.pressure_GPa:g}GPa"
         return hashlib.sha256((settings + structure_fingerprint(structure)).encode()).hexdigest()[:32]
 
     def run(self, structure: Structure, relax: bool = True) -> dict:
-        """Return {'energy', 'energy_per_atom', 'volume', 'converged', 'n_steps', 'seconds', 'structure', 'ok'}."""
+        """Return {'energy', 'energy_per_atom', 'enthalpy', 'volume', 'converged', 'n_steps', 'seconds', 'structure', 'ok'}.
+
+        With ``pressure_GPa`` set, the cell relaxes under that hydrostatic pressure and
+        ``enthalpy`` = E + PV (eV) is what phase stability must be judged on."""
         key = self._key(structure, relax)
         if key in self._cache:
             rec = dict(self._cache[key])
@@ -73,7 +80,12 @@ class Relaxer:
                     from ase.filters import FrechetCellFilter as CellFilter
                 except ImportError:  # ASE < 3.23
                     from ase.constraints import ExpCellFilter as CellFilter
-                target = CellFilter(atoms)
+                if self.pressure_GPa:
+                    from ase.units import GPa
+
+                    target = CellFilter(atoms, scalar_pressure=self.pressure_GPa * GPa)
+                else:
+                    target = CellFilter(atoms)
             opt = FIRE(target, logfile=None)
             converged = bool(opt.run(fmax=self.fmax, steps=self.steps))
             n_steps = int(opt.nsteps)
@@ -81,6 +93,9 @@ class Relaxer:
         seconds = time.perf_counter() - t0
 
         relaxed = AseAtomsAdaptor.get_structure(atoms)
+        from ase.units import GPa as _GPa
+
+        enthalpy = energy + self.pressure_GPa * _GPa * float(atoms.get_volume())
         vol_ratio = relaxed.volume / structure.volume
         ok = math.isfinite(energy) and 0.5 < vol_ratio < 2.0
         rec = {
@@ -88,6 +103,8 @@ class Relaxer:
             "model": self.model_spec,
             "energy": energy,
             "energy_per_atom": energy / len(atoms),
+            "enthalpy": enthalpy,
+            "pressure_GPa": self.pressure_GPa,
             "volume": float(relaxed.volume),
             "converged": converged,
             "n_steps": n_steps,

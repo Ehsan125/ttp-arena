@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ehsan125/ttp-arena/main/assets/banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Ehsan125/ttp-arena/main/assets/banner-light.svg">
-    <img alt="TTP Arena: AI proposes battery materials. Anyone can verify the claim." src="https://raw.githubusercontent.com/Ehsan125/ttp-arena/main/assets/banner-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ehsan125/ttp-arena/main/assets/logo-lockup-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Ehsan125/ttp-arena/main/assets/logo-lockup-light.svg">
+    <img alt="TTP Arena: discover anything, prove everything" src="https://raw.githubusercontent.com/Ehsan125/ttp-arena/main/assets/logo-lockup-light.svg" width="340">
   </picture>
 </p>
 
@@ -14,14 +14,17 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-34D399"></a>
 </p>
 
+<h3 align="center">AI proposes. Independent models agree. Lean proves. The lab confirms.</h3>
+
 <p align="center">
-  <b>Open, verifiable materials discovery on one GPU.</b><br>
-  Screen battery materials with several independent AI models, pre-register the predictions with a hash,<br>
-  and back every claim with a machine-checked proof, so anyone can check it.
+  <b>The open harness for verifiable scientific discovery</b>, for 🔋 batteries · 🧲 superconductors · 💡 semiconductors · ⚗️ catalysts.<br>
+  Screen materials with several independent AI models on one GPU, pre-register every prediction with a hash,<br>
+  and back every claim with a machine-checked proof, so anyone, anywhere, can check it.
 </p>
 
 <p align="center">
   <a href="#-quick-start">Quick start</a> ·
+  <a href="#-domains">Domains</a> ·
   <a href="#-how-it-works">How it works</a> ·
   <a href="#-verify-someone-elses-claim">Verify a claim</a> ·
   <a href="#-leaderboard">Leaderboard</a> ·
@@ -55,6 +58,33 @@ material property. The arena exists to make that time shorter.
 | Unreproducible runs | **Reproducibility bundle.** Exact package versions, GPU, driver and a SHA-256 manifest. `ttp-arena reproduce` re-runs any candidate from scratch. |
 | Hidden calibration | **Built-in controls.** Every screen re-predicts known Materials Project electrodes, so its error bar is always visible. |
 | Hidden cost | **Energy metering.** Every run logs GPU kWh, so you can compare predictions per kWh. |
+
+> *"We don't want to be the people who discover every material. We want to build the infrastructure
+> that allows anyone, anywhere, to discover materials, and prove that those discoveries are real."*
+>
+> TTP Arena follows the Industrial Intelligence Stack and the L0–L5 maturation curve of Alex
+> Wissner-Gross's [*Solve Everything*](https://www.solveeverything.org). Batteries were the first
+> application; the same core now runs four domains, and anyone can add a fifth.
+> See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## 🧩 Domains
+
+| Domain | Question | Models | Benchmark | Target |
+|---|---|---|---|---|
+| 🔋 **Battery** (first application) | voltage, capacity, stability, swelling | MACE, Orb, SevenNet uMLIPs | 396 MP Na electrodes | [`na-cathode-v1`](TARGET.md) |
+| 🧲 **Superconductor** | Tc, pressure, critical field, current | the same uMLIPs as phonon engines (θ_D, ω_log, stability under pressure) + Allen–Dynes | Debye temperatures of 26 elements vs experiment | [`sc-phonon-prescreen-v1`, `sc-conventional-v1`](docs/TARGETS.md) |
+| 💡 **Semiconductor** | band gap, mobility, stability | band-gap heads on frozen MACE / Orb / SevenNet features (shipped) | Matbench `mp_gap` fold 0 (21k crystals) | [`pv-absorber-v1`](docs/TARGETS.md) |
+| ⚗️ **Catalyst** | activity, selectivity, stability | uMLIPs on single-atom-alloy slabs: ΔG_H\*, ΔE_CO\*, substitution, segregation | fcc lattice constants vs experiment | [`her-saa-v1`](docs/TARGETS.md) |
+
+```bash
+ttp-arena domains                                   # every installed domain, including plugins
+ttp-arena run --domain catalyst --quick             # bench → screen → committee → commit → certify → work orders
+ttp-arena stack                                     # the 9-layer Industrial Intelligence Stack, audited per domain
+ttp-arena maturity                                  # L0–L5, computed from evidence in the repository
+ttp-arena new-domain thermoelectric                 # scaffold your own domain plugin
+```
+
+The live reports: [STACK.md](docs/STACK.md) · [MATURITY.md](docs/MATURITY.md) · [LEADERBOARD.md](docs/LEADERBOARD.md) · [GOVERNANCE.md](GOVERNANCE.md).
 
 ## ⚡ Quick start
 
@@ -116,6 +146,12 @@ flowchart LR
 | Check | `ttp-arena check` / `check-submission` | none | the same verdict from an independent Python implementation |
 | Reproduce | `ttp-arena reproduce` | GPU or CPU | a fresh re-run of one candidate compared with the committed numbers |
 | Bundle | `ttp-arena pack` | none | a zip anyone can audit |
+| Act | `ttp-arena actuate` | none | DFT inputs, lab protocol and lab-report template per passing candidate |
+| Record | `ttp-arena ledger add` | a source | append-only, hash-chained evidence: DFT, experiment, publication, lab |
+| Attack | `ttp-arena redteam` | GPU or CPU | invariance, extensivity, force-consistency and tamper probes |
+
+Every command takes `--domain`; other domains' claims are checked by the generic Lean checker
+`TtpArena/Generic.lean`, which re-derives quantities such as ΔG_H\* from raw model energies.
 
 ### The first target: `na-cathode-v1`
 
@@ -161,11 +197,57 @@ a separate Python implementation of the rules. The full guide is in [docs/VERIFY
 
 ## 🏆 Leaderboard
 
+All results below were produced on **one RTX 4090** (Ubuntu 24.04) with three independent ML potential
+families, one virtualenv each. Every number is re-generated by `ttp-arena leaderboard` from committed
+result files; the full tables with confidence intervals are in [docs/LEADERBOARD.md](docs/LEADERBOARD.md).
+
+### Model calibration (lower is better; best per domain in bold)
+
+| Model | 🔋 Battery<br><sub>voltage MAE vs DFT, 396 Na electrodes</sub> | 🧲 Superconductor<br><sub>Debye temperature MAE vs experiment, 26 elements</sub> | 💡 Semiconductor<br><sub>band-gap MAE, Matbench `mp_gap` fold 0 (21,223)</sub> | ⚗️ Catalyst<br><sub>fcc lattice constant MAE vs experiment</sub> |
+|---|---|---|---|---|
+| Orb v3 conservative | **0.135 V** | 96.7 K | **0.140 eV** | 0.041 Å |
+| SevenNet-MF-OMPA | 0.137 V | **83.2 K** | 0.173 eV | **0.041 Å** |
+| MACE-MPA-0 | 0.175 V | 92.2 K | 0.200 eV | 0.041 Å |
+
+Rank correlation with the reference is ≥ 0.92 (Spearman) for every model in every domain. Every model
+passes all 35 red-team probes (rotation, translation, permutation, extensivity, smoothness, force
+consistency, determinism, out-of-distribution, tamper resistance); reports in [`results/redteam/`](results/redteam/).
+
+### Screens: what three independent models agreed on
+
+| Domain | Target | Candidates | Pass every gate for every model | Notes |
+|---|---|---|---|---|
+| 🧲 Superconductor | `sc-phonon-prescreen-v1` | 77 | **9** | AlB₂-type diborides (AlB₂, NbB₂, ScB₂, TiB₂, VB₂, ZrB₂) and rocksalt TiC, TiN, ZrC: hull-stable, dynamically stable, ω_log 345–560 K. All are known compounds; λ from DFPT decides Tc (work orders written). |
+| ⚗️ Catalyst | `her-saa-v1` | 136 | **5** | Au₁/Cu, Ga₁/Cu, Pd₁/Ag, Sn₁/Cu, Zn₁/Cu(111): \|ΔG_H\*\| ≤ 0.15 eV, stable, CO-tolerant, models within 0.15 eV. Lean certificates and DFT/lab work orders written. |
+| 💡 Semiconductor | `pv-absorber-v1` | 143 | **0** | An honest negative: dynamical stability fails for 153 of 158 rows (worst case over models), because cubic halide (double) perovskites are unstable at 0 K (octahedral tilts); the rest miss the gap or hull gates. Only the control CuI passes. |
+
+Each screen was hash-committed (`commitments/<domain>/`) before this README was written.
+
+### Findings the harness surfaced
+
+* **Shared blind spot:** all three models predict bcc **Nb and V dynamically unstable**, though both are
+  stable superconductors. Agreement between these models cannot catch this; it is recorded in the
+  evidence ledger and in the superconductor domain's limitations.
+* **Systematic softening:** every model underestimates Debye temperatures (bias −77 to −91 K), i.e.
+  uMLIP phonons are too soft, as expected from PBE-trained potentials.
+
+### Claims
+
 | Claim | Candidate | Models | Level | Submitted by |
 |---|---|---|---|---|
 | *open* | **Be the first.** Pre-register a claim and climb the ladder. | | | |
 
-Model calibration results (`ttp-arena bench`) are in [`results/bench/`](results/bench/).
+### Maturity (computed from evidence, never self-declared)
+
+| Domain | Level | What is missing for the next level |
+|---|---|---|
+| 🧲 Superconductor | **L3 Automated** | an outside submission, a DOI-backed lab confirmation, 3 independent reproductions |
+| 💡 Semiconductor | **L3 Automated** | the same |
+| 🔋 Battery | **L1 Measurable** | a published, reproducible screen and an end-to-end run on record |
+| ⚗️ Catalyst | **L0 Ill-posed** | a DOI-backed ΔG_H\* reference set (activity cannot be calibrated yet) — [contribute one](CONTRIBUTING.md) |
+
+See [docs/MATURITY.md](docs/MATURITY.md) and [docs/STACK.md](docs/STACK.md). Levels L4 and L5 can only be
+reached by people outside the maintainers: that is the point.
 
 ## 🤝 Contribute
 
@@ -191,15 +273,22 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md). Maintainers review PRs as describ
 * The model-consistent hull is only a screening signal. Molecular references such as O₂ are a weak point.
 * MACE runs in float32 on GeForce cards for speed. Re-check final candidates with `TTP_MACE_DTYPE=float64`.
 * Magnetism, temperature, kinetics, conductivity and cost are not modelled yet. Each is an open issue.
+* **Superconductors:** ML potentials see phonons but not electrons. λ (and so Tc) comes from committed
+  DFPT/EPW evidence, never from the model; ω_log uses the α²F ∝ F(ω) approximation.
+* **Semiconductors:** heads learn PBE gaps, which underestimate optical gaps; mobility needs a lab.
+* **Catalysts:** vacuum slabs, no solvent, field or coverage effects. No activity reference data ships yet,
+  so the catalyst domain stays at L0 until someone contributes a DOI-backed ΔG_H\* set.
 
 ## 🗺️ Roadmap
 
+* **Now:** four domains on one core; every domain's maturity level is computed, not claimed.
 * **2027:** a public leaderboard of ML potentials on sodium voltages against DFT *and* experiment,
   and the first lab-confirmed candidate.
 * **2028 to 2030:** self-driving labs pick up committed candidates automatically, and time to property
   drops from months to days.
-* **2030 to 2035:** the same rails cover every battery chemistry: K-ion, Mg-ion, solid electrolytes and
-  anodes. The scoreboard, not a press release, is how the field learns what works.
+* **2030 to 2035:** the same rails cover every battery chemistry and every domain the community adds:
+  superconductors, semiconductors, catalysts, solid electrolytes, thermoelectrics. The scoreboard, not a
+  press release, is how the field learns what works. The full roadmap is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#9-roadmap-to-2035).
 
 ## Acknowledgements and citation
 

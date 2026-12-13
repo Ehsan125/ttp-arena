@@ -11,9 +11,11 @@ dist/
 results/demo/
 results/screen/
 commitments/private/
+commitments/**/private/
+work_orders/
+lean-claims/
 *.reveal.json
 ttp_arena_bundle*.zip
 
 # Lean
 .lake/
-lean-claims/

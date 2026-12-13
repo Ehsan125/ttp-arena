@@ -181,3 +181,32 @@ ttp-arena lean-init my-lean && cd my-lean && lake build    # builds the checker 
 ```
 
 The toolchain version is pinned in `lean-toolchain`. On first use, `lake` downloads it.
+
+## Claims in other domains (generic certificates)
+
+Superconductor, semiconductor and catalyst claims use the same ladder and the same commands with
+`--domain`. Their certificates are checked by `TtpArena/Generic.lean`, which is domain-agnostic:
+
+* each model commits **raw outputs** (for HER: slab, slab+H and H₂ energies), scaled to integers;
+* the target defines **quantities** as exact integer linear forms of the raw outputs, so the Lean kernel
+  re-derives, for example, ΔG_H\* = E(slab+H) − E(slab) − ½E(H₂) + 0.24 eV itself;
+* every **bound** must hold for every model (worst case), **spreads** bound model disagreement, and at
+  least `minModels` distinct **families** are required. Lean proves for every target that one model or
+  one family never clears it (`Generic.too_few_models_rejected`, `Generic.same_family_rejected`);
+* a lab report confirms a claim only if it is phase-pure and every **lab gate** holds; a gate may be
+  tied to the committed band (for example, the measured Tc must lie within 10 K of the models' range).
+
+```lean
+theorem clears_target : claim.clears herSaaV1 = true := by decide
+theorem lab_confirms  : lab.confirms claim herSaaV1 = true := by decide
+```
+
+A worked example is `ttp_arena/lean/Claims/GenericExample.lean`. `ttp-arena check` re-checks generic
+certificates with the independent Python rules in `ttp_arena/generic.py`. Quantities the models cannot
+compute (λ for superconductors) enter as committed evidence columns and are checked the same way.
+
+## Beyond the ladder: the evidence ledger
+
+Reproductions, DFT checks, publications and lab records are appended to `evidence/ledger.jsonl`
+(`ttp-arena ledger add`). Each record is hash-chained to the previous one and carries an evidence tier,
+so a prediction can never be mistaken for a discovery. `ttp-arena ledger verify` checks the chain.

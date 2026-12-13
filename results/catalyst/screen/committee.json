@@ -1,0 +1,17 @@
+{
+  "target": "her-saa-v1",
+  "domain": "catalyst",
+  "models": [
+    "mace:medium-mpa-0",
+    "sevenn:7net-mf-ompa/mpa"
+  ],
+  "n_candidates": 136,
+  "n_passing": 5,
+  "gate_failure_counts": {
+    "activity": 128,
+    "surface_stability": 52,
+    "alloy_stability": 44,
+    "selectivity_co_tolerance": 40,
+    "dG_H_eV_models_agree": 15
+  }
+}

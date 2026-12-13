@@ -1,0 +1,119 @@
+{
+  "name": "sc-conventional-v1",
+  "domain": "superconductor",
+  "kind": "generic",
+  "description": "Conventional superconductor at near-ambient pressure with Allen-Dynes Tc >= 20 K. Phonons (omega_log) come from each uMLIP; the electron-phonon coupling lambda and mu* must come from committed electronic-structure evidence (DFPT/EPW), never from a guess.",
+  "raw": [
+    "e_above_hull_eV_per_atom",
+    "min_phonon_freq_meV",
+    "omega_log_K",
+    "pressure_GPa",
+    "lambda_ep",
+    "mu_star",
+    "tc_allen_dynes_K"
+  ],
+  "gates": [
+    {
+      "gate": "thermodynamic_stability",
+      "quantity": "e_above_hull_eV_per_atom",
+      "max": 0.05,
+      "why": "plausibly synthesizable"
+    },
+    {
+      "gate": "dynamical_stability",
+      "quantity": "min_phonon_freq_meV",
+      "min": -0.5,
+      "why": "no imaginary modes"
+    },
+    {
+      "gate": "near_ambient_pressure",
+      "quantity": "pressure_GPa",
+      "max": 1.0,
+      "why": "practical"
+    },
+    {
+      "gate": "coupling_evidence",
+      "quantity": "lambda_ep",
+      "min": 0.01,
+      "why": "lambda must be supplied by an electron-phonon calculation"
+    },
+    {
+      "gate": "mu_star_range",
+      "quantity": "mu_star",
+      "min": 0.08,
+      "max": 0.2,
+      "why": "Coulomb pseudopotential inside the conventional range"
+    },
+    {
+      "gate": "critical_temperature",
+      "quantity": "tc_allen_dynes_K",
+      "min": 20.0,
+      "why": "above liquid-hydrogen temperature; Python re-derives Tc from omega_log, lambda and mu*"
+    }
+  ],
+  "spreads": [
+    {
+      "quantity": "tc_allen_dynes_K",
+      "max": 10.0,
+      "why": "models must agree on Tc within 10 K"
+    }
+  ],
+  "min_models": 2,
+  "forbidden_elements": [
+    "Tc",
+    "Pm",
+    "Po",
+    "At",
+    "Rn",
+    "Fr",
+    "Ra",
+    "Ac",
+    "Th",
+    "Pa",
+    "U",
+    "Np",
+    "Pu"
+  ],
+  "lab_policy": {
+    "values": [
+      "tc_zero_resistance_K",
+      "shielding_fraction",
+      "upper_critical_field_T",
+      "critical_current_A_per_cm2",
+      "pressure_GPa"
+    ],
+    "gates": [
+      {
+        "value": "tc_zero_resistance_K",
+        "near_quantity": "tc_allen_dynes_K",
+        "tol": 10.0,
+        "why": "measured Tc inside the committed band +/- 10 K"
+      },
+      {
+        "value": "tc_zero_resistance_K",
+        "min": 20.0,
+        "why": "the target itself"
+      },
+      {
+        "value": "shielding_fraction",
+        "min": 0.1,
+        "why": "Meissner shielding proves bulk superconductivity, not a filament"
+      },
+      {
+        "value": "upper_critical_field_T",
+        "min": 1.0,
+        "why": "critical field: usable in a magnet or device"
+      },
+      {
+        "value": "critical_current_A_per_cm2",
+        "min": 10000.0,
+        "why": "critical current: carries useful current"
+      },
+      {
+        "value": "pressure_GPa",
+        "max": 1.0,
+        "why": "measured at near-ambient pressure"
+      }
+    ]
+  }
+}

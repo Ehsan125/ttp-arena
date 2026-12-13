@@ -1,0 +1,29 @@
+{
+  "domain": "catalyst",
+  "model": "mace:medium-mpa-0",
+  "reference": "ASE reference states (experimental lattice constants)",
+  "note": "Activity (dG_H*) has no shipped DFT reference yet; see docs/MATURITY.md.",
+  "metrics": {
+    "fcc_lattice_constant_vs_experiment": {
+      "n": 9,
+      "mae_A": 0.0412,
+      "mae_A_ci95": [
+        0.0217,
+        0.0607
+      ],
+      "rmse_A": 0.0507,
+      "bias_A": 0.0403,
+      "spearman": 0.9833,
+      "pearson_r": 0.9921,
+      "frac_within_0.02A": 0.3333,
+      "frac_within_0.05A": 0.5556
+    }
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 4.0,
+    "gpu_kwh": 6.897e-05,
+    "items": 9,
+    "items_per_kwh": 130491.5
+  }
+}

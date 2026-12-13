@@ -1,0 +1,44 @@
+{
+  "domain": "semiconductor",
+  "model": "mace:medium-mpa-0",
+  "head": "mace-medium-mpa-0__band_gap.pt",
+  "reference": "Matbench matbench_mp_gap, fold 0 test set (KFold 5, shuffle, seed 18012019)",
+  "metrics": {
+    "gap_vs_mp_pbe": {
+      "n": 21223,
+      "mae_eV": 0.2005,
+      "mae_eV_ci95": [
+        0.1959,
+        0.2051
+      ],
+      "rmse_eV": 0.4047,
+      "bias_eV": 0.013,
+      "spearman": 0.9197,
+      "pearson_r": 0.9673,
+      "frac_within_0.3eV": 0.776,
+      "frac_within_0.5eV": 0.8764
+    },
+    "nonmetals_only": {
+      "n": 12109,
+      "mae_eV": 0.3136,
+      "mae_eV_ci95": [
+        0.3072,
+        0.3201
+      ],
+      "rmse_eV": 0.4818,
+      "bias_eV": -0.0151,
+      "spearman": 0.9422,
+      "pearson_r": 0.9535,
+      "frac_within_0.3eV": 0.6403,
+      "frac_within_0.5eV": 0.8074
+    },
+    "metal_recall_at_0.1eV": 0.9391
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 0.2,
+    "gpu_kwh": 1.4455555555555556e-06,
+    "items": 21223,
+    "items_per_kwh": 14681552651.8
+  }
+}
