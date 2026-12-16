@@ -9,7 +9,6 @@ dist/
 # Runs
 .cache/
 results/demo/
-results/screen/
 commitments/private/
 commitments/**/private/
 work_orders/
@@ -19,3 +18,4 @@ ttp_arena_bundle*.zip
 
 # Lean
 .lake/
+.claude/

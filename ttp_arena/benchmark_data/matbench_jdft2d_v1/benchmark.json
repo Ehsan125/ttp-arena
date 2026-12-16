@@ -1,0 +1,15 @@
+{
+  "name": "matbench-jdft2d-v1",
+  "version": 1,
+  "domain": "two_d",
+  "quantity": "log10_exfoliation_meV_atom",
+  "unit": "log10 meV/atom",
+  "kind": "dft",
+  "source": "Matbench matbench_jdft2d fold-0 test set (Dunn et al., npj Comput. Mater. 6, 138 (2020), doi:10.1038/s41524-020-00406-3)",
+  "license": "as distributed by Matbench",
+  "evaluator": "head:exfoliation",
+  "covers": [
+    "exfoliation"
+  ],
+  "description": "log10 exfoliation energy (OptB88vdW). 128 of 636 rows, held out from every head's training (Matbench fold protocol, fold 0)."
+}

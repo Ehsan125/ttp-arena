@@ -1,0 +1,15 @@
+{
+  "name": "jarvis-magnetization-v1",
+  "version": 1,
+  "domain": "magnetic",
+  "quantity": "mu0_Ms_T",
+  "unit": "T",
+  "kind": "dft",
+  "source": "JARVIS-DFT 3D, release 12-12-2022, Figshare doi:10.6084/m9.figshare.6815699 (Choudhary et al., npj Comput. Mater. 6, 173 (2020), doi:10.1038/s41524-020-00440-1)",
+  "license": "public NIST JARVIS data (no licence string on Figshare); only identifiers and values are redistributed here",
+  "evaluator": "head:magnetization",
+  "covers": [
+    "magnetization"
+  ],
+  "description": "mu0*M of the ferromagnetic cell (OptB88vdW). 2,800 of 14,000 rows, held out from every head's training (Matbench fold protocol, fold 0)."
+}

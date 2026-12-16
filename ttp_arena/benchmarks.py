@@ -179,8 +179,7 @@ def pinned_input(b: dict, cache_dir: Path) -> Path:
 @evaluator("head")
 def eval_head(model: str, b: dict, ref: pd.DataFrame, cache_dir: Path, device: str | None) -> pd.Series:
     """`head:<property>`: a family's property head on the dataset named by the property, row ids = dataset ids."""
-    from .calculators import model_tag
-    from .heads import PROPERTIES, featurize, head_path, load_dataset, predict_matrix
+    from .heads import PROPERTIES, feature_file, featurize, head_path, load_dataset, predict_matrix
 
     prop = b["evaluator"].split(":", 1)[1]
     cfg = PROPERTIES[prop]
@@ -188,7 +187,7 @@ def eval_head(model: str, b: dict, ref: pd.DataFrame, cache_dir: Path, device: s
     pos = {str(k): i for i, k in enumerate(ids)}
     rows = [pos[i] for i in ref["id"]]
     X = featurize(model, [structures[i] for i in rows], [ids[i] for i in rows],
-                  Path(cache_dir) / "features" / f"{model_tag(model)}__{cfg['dataset']}.npz", device)  # fmt: skip
+                  feature_file(model, cfg["dataset"], cache_dir), device)  # fmt: skip
     return pd.Series(predict_matrix(head_path(model, prop), X), index=ref["id"].values)
 
 
@@ -309,6 +308,92 @@ def eval_adsorption(model: str, b: dict, ref: pd.DataFrame, cache_dir: Path, dev
                 raise
             out[rid] = math.nan
     return pd.Series(out)
+
+
+def _structures(b: dict, fname: str) -> dict:
+    with gzip.open(Path(b["_dir"]) / fname, "rt") as fh:
+        return json.load(fh)
+
+
+def _guarded(ids, fn, label: str) -> pd.Series:
+    """Evaluate row by row; a model failure is a NaN (counted), a machine failure stops the run."""
+    from tqdm import tqdm
+
+    out = {}
+    for i in tqdm(ids, desc=label):
+        try:
+            out[i] = float(fn(i))
+        except Exception as exc:
+            if _infrastructure_error(exc):
+                raise
+            out[i] = math.nan
+    return pd.Series(out, dtype=float)
+
+
+@evaluator("ferroelectric_pair")
+def eval_ferroelectric(model: str, b: dict, ref: pd.DataFrame, cache_dir: Path, device: str | None) -> pd.Series:
+    """`ferroelectric_pair:double_well|polarization`: relax the polar crystal freely and its non-polar parent
+    with fixed symmetry; E(non-polar) − E(polar) in meV/atom, or the point-charge polarization in µC/cm²."""
+    from pymatgen.core import Structure
+
+    from .calculators import load_calculator, model_tag
+    from .ferroelectrics import load_pairs, point_charge_polarization, relax_parent
+    from .relax import Relaxer
+
+    what = b["evaluator"].split(":", 1)[1]
+    pairs = load_pairs()
+    calc = load_calculator(model, device)
+    relaxer = Relaxer(calc, model, fmax=0.01, steps=400, cache_path=Path(cache_dir) / f"relax_{model_tag(model)}.jsonl")
+    memo_file = Path(cache_dir) / f"ferro_pairs_{model_tag(model)}.json"
+    memo = json.loads(memo_file.read_text()) if memo_file.exists() else {}
+
+    def one(i: str) -> float:
+        if i not in memo:  # both quantities come from the same two relaxations
+            polar = relaxer.run(Structure.from_dict(pairs[i]["polar"]), relax=True)
+            parent, e_parent, _ = relax_parent(Structure.from_dict(pairs[i]["nonpolar"]), calc)
+            memo[i] = {"double_well": 1000 * (e_parent - polar["energy"]) / len(parent),
+                       "polarization": point_charge_polarization(polar["structure"], parent)}  # fmt: skip
+            memo_file.write_text(json.dumps(memo))
+        return memo[i][what]
+
+    return _guarded(ref["id"], one, f"{b['name']} {model}")
+
+
+@evaluator("alloy")
+def eval_alloy(model: str, b: dict, ref: pd.DataFrame, cache_dir: Path, device: str | None) -> pd.Series:
+    """`alloy:density|youngs`: seeded quasi-random supercell of the measured composition and lattice, relaxed."""
+    from pymatgen.io.ase import AseAtomsAdaptor
+
+    from .alloys import density_g_cm3, elastic_moduli, random_alloy
+    from .calculators import load_calculator, model_tag
+    from .relax import Relaxer
+    from .surfaces import AtomsRelaxer
+
+    what = b["evaluator"].split(":", 1)[1]
+    calc, tag = load_calculator(model, device), model_tag(model)
+    relaxer = Relaxer(calc, model, fmax=0.03, steps=300, cache_path=Path(cache_dir) / f"relax_{tag}.jsonl")
+    inner = AtomsRelaxer(calc, model, Path(cache_dir) / f"atoms_{tag}.jsonl", fmax=0.02, steps=300)
+    rows = ref.set_index("id")
+
+    def one(i: str) -> float:
+        s = AseAtomsAdaptor.get_structure(random_alloy(rows.loc[i, "formula"], rows.loc[i, "lattice"]))
+        atoms = AseAtomsAdaptor.get_atoms(relaxer.run(s, relax=True)["structure"])
+        return density_g_cm3(atoms) if what == "density" else elastic_moduli(atoms, calc, inner)["youngs_modulus_GPa"]
+
+    return _guarded(ref["id"], one, f"{b['name']} {model}")
+
+
+@evaluator("electrode_voltage")
+def eval_voltage(model: str, b: dict, ref: pd.DataFrame, cache_dir: Path, device: str | None) -> pd.Series:
+    """Average voltage of sodium electrodes from both relaxed end members and the model's own Na metal."""
+    from pymatgen.core import Structure
+
+    from .pipelines import _pair, _setup
+
+    pairs = _structures(b, "structures.json.gz")
+    relaxer, mu = _setup(model, Path(cache_dir), device, fmax=0.05, steps=300)
+    return _guarded(ref["id"], lambda i: _pair(relaxer, Structure.from_dict(pairs[i]["discharged"]), Structure.from_dict(pairs[i]["charged"]), mu, True)["voltage_V"],
+                    f"{b['name']} {model}")  # fmt: skip
 
 
 # ----------------------------------------------------------------------------- run and score

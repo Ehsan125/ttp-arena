@@ -87,7 +87,7 @@ def collect(domain: str, root: Path = Path("."), ledger: Path | None = None) -> 
     except Exception:
         pass
     ev.screen_files = sorted(p for p in screen_dir.glob("*.csv") if p.name != "committee.csv")
-    ev.structures_saved = any((screen_dir / "structures").glob("*.json")) if (screen_dir / "structures").exists() else False
+    ev.structures_saved = (screen_dir / "inputs.json.gz").exists() or any((screen_dir / "structures").glob("*.json"))
     for sj in sorted((root / "submissions").glob("*/submission.json")):
         try:
             s = json.loads(sj.read_text())

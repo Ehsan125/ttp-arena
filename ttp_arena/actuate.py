@@ -31,6 +31,16 @@ DFT_NOTES = {
     "HSE06 band gap; phonon cutoff from the same DFPT run. Report eps_total, E_g and omega_max.",
     "insulator": "Relax (MPRelaxSet), then second- and third-order force constants (phonopy + phono3py, or ShengBTE) and the "
     "Boltzmann-transport lattice thermal conductivity at 300 K; HSE06 band gap.",
+    "thermoelectric": "Relax (MPRelaxSet); electron-phonon limited transport (EPW or AMSET) for S, sigma and PF at 300-800 K; kappa_L from "
+    "second- and third-order force constants (phono3py).",
+    "photovoltaic": "Relax (MPRelaxSet); HSE06 + SOC gap and absorption spectrum, recomputed SLME; formation energies of the dominant defects.",
+    "magnetic": "Relax every collinear FM and AFM ordering (the model only saw FM); magnetocrystalline anisotropy K1 with spin-orbit coupling; "
+    "exchange constants and a Monte Carlo Curie temperature.",
+    "piezoelectric": "Relax (tight), then DFPT piezoelectric and elastic tensors (LEPSILON + IBRION = 6/8); report max |e_ij| and d = e C^-1.",
+    "ferroelectric": "Relax the polar phase and its parent; Berry-phase polarization along the interpolated path (one smooth branch); NEB switching barrier.",
+    "mof": "Relax with PBE-D3(BJ); DDEC6 charges; grand-canonical Monte Carlo CO2 isotherm at 298 K (0.01-2.5 bar) with a validated force field.",
+    "hea": "Relax >= 3 special quasi-random structures per lattice with spin-polarized PBE; elastic tensor; CALPHAD or cluster expansion including intermetallics.",
+    "two_d": "Exfoliation energy with a vdW functional (rVV10 or optB88-vdW); HSE06 monolayer gap; phonons with a 2D Coulomb cut-off.",
     "fuel_cell": "Skin slab (same 2x2x4 cell as the screen) + O*, OH*, OOH* with RPBE or BEEF-vdW and implicit solvation; "
     "Pt(111) reference in the same setup; report dG_O*, dG_OH*, dG_OOH* and ddG_OH* vs Pt.",
 }
@@ -73,6 +83,10 @@ def write_work_orders(committee_csv: Path, target: dict, out_dir: Path, structur
     d = get_domain(domain)
     g = pd.read_csv(committee_csv)
     hits = g[(g["passes_target"] == True) & (g.get("is_control", False) == False)]  # noqa: E712
+    from .provenance import INPUTS, read_inputs
+
+    bundle = Path(committee_csv).parent / INPUTS
+    inputs = read_inputs(bundle) if len(hits) and bundle.exists() else {}
     written = []
     for _, row in hits.iterrows():
         cid = row["candidate_id"]
@@ -87,6 +101,9 @@ def write_work_orders(committee_csv: Path, target: dict, out_dir: Path, structur
 
                 data = json.loads(f.read_text())
                 structure = Structure.from_dict(data.get("discharged") or data.get("structure") or data)
+            elif cid in inputs:
+                roles = inputs[cid]
+                structure = roles.get("discharged") or roles.get("structure") or roles.get("polar") or next(iter(roles.values()))
         if structure is not None:
             structure.to(filename=str(folder / "structure.cif"))
             try:

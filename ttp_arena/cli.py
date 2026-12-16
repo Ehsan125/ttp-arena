@@ -26,7 +26,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         prog="ttp-arena",
         description="TTP Arena: the harness for verifiable scientific discovery. Domains: battery (first application), "
-        "superconductor, semiconductor, catalyst, and any plugin.",
+        "14 more material classes, and any plugin.",
         epilog="Docs: README.md, docs/VERIFY.md, CONTRIBUTING.md",
     )
     ap.add_argument("--version", action="version", version=f"ttp-arena {__version__}")
@@ -96,11 +96,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--build", action="store_true", help="also run `lake build` (needs Lean)")
     p.add_argument("--strict", action="store_true", help="fail if any claimed candidate does not clear its target")
 
-    p = sub.add_parser("reproduce", help="independently re-relax a claimed candidate and compare with the committed numbers")
+    p = sub.add_parser("reproduce", help="re-evaluate a claimed candidate from its saved inputs and compare with the committed numbers")
     _common(p)
+    _domain(p)
+    p.add_argument("--json", type=Path, default=None, help="also write the result here")
     p.add_argument("--candidate", required=True)
     p.add_argument("--against", nargs="+", type=Path, required=True, help="committed per-model screen CSVs")
-    p.add_argument("--structures", type=Path, default=None, help="folder with saved input structures")
+    p.add_argument("--structures", type=Path, default=None, help="inputs.json.gz, or its folder (default: next to the first --against file)")
     p.add_argument("--tol-v", type=float, default=0.05)
 
     p = sub.add_parser("lean-init", help="copy the Lean checker project to a folder")
@@ -144,6 +146,20 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--quick", action="store_true", help="small seeded subsets (minutes, not hours)")
     p.add_argument("--skip-bench", action="store_true")
     p.add_argument("--contributor", default="", help="your GitHub handle, recorded in the ledger")
+    p.add_argument("--reproduce", type=int, default=3, help="self re-run this many candidates from the saved inputs (0 = none)")
+
+    p = sub.add_parser("study", help="evidence studies: error correlation, committee value, tamper campaign, gate sensitivity, training overlap")
+    p.add_argument("name", choices=["correlation", "committee", "tamper", "sensitivity", "overlap"])
+    p.add_argument("--root", type=Path, default=Path("."))
+    p.add_argument("--cache", type=Path, default=Path(".cache"))
+    p.add_argument("--run", type=Path, default=Path("results/screen"), help="tamper: folder of the registered run")
+    p.add_argument("--commitment", type=Path, default=None, help="tamper: the public commitment file")
+    p.add_argument("--reveal", type=Path, default=None, help="tamper: the reveal file")
+    p.add_argument("--write", action="store_true", help="write docs/<STUDY>.md and results/studies/<study>.json")
+
+    p = sub.add_parser("ttp", help="time to property: measured hours from registration to each class of evidence")
+    p.add_argument("--root", type=Path, default=Path("."))
+    p.add_argument("--write", type=Path, default=None)
 
     p = sub.add_parser("redteam", help="adversarial probes of a model and of the harness itself")
     p.add_argument("--out", default="results", help="the report goes to <out>/redteam/<model>.json")
@@ -201,9 +217,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--title", default=None)
     p.add_argument("--out", type=Path, default=Path("."))
 
-    p = sub.add_parser("train-head", help="train a property head (band gap, refractive index, permittivity) on frozen uMLIP features")
+    from .heads import PROPERTIES
+
+    p = sub.add_parser("train-head", help="train a property head (band gap, Seebeck, SLME, magnetization, ...) on frozen uMLIP features")
     _common(p)
-    p.add_argument("--property", default="band_gap", choices=["band_gap", "refractive_index", "permittivity"])
+    p.add_argument("--property", default="band_gap", choices=sorted(PROPERTIES))
     p.add_argument("--n-train", type=int, default=-1, help="-1 = the property's default; 0 = every training row")
     p.add_argument("--epochs", type=int, default=300)
     p.add_argument("--head-out", type=Path, default=None)
@@ -283,9 +301,12 @@ def main(argv: list[str] | None = None) -> int:
         df = get_domain(a.domain).run_screen(
             a.model, a.out, a.cache, a.device, max_candidates=a.max_candidates, seed=a.seed, hull_top=a.hull_top,
             prior_art=not a.no_prior_art, pressure_GPa=a.pressure_gpa, evidence=a.evidence, phonons=not a.no_phonons,
+            **({"target": _target_for(a)} if a.target else {}),
         )
         cols = ["candidate_id", "ok", "band_gap_eV", "dG_H_eV", "dE_CO_eV", "ddG_OH_vs_Pt_eV", "limiting_potential_V", "eps_r",
-                "log10_kappa_W_mK", "breakdown_field_MV_per_m", "energy_density_J_per_cm3", "omega_log_K", "min_phonon_freq_meV",
+                "seebeck_uV_K", "log10_power_factor", "slme_pct", "mu0_Ms_T", "log10_eij_max", "double_well_meV", "polarization_uC_cm2",
+                "co2_working_capacity_mol_kg", "pld_A", "g_mix_1273K_eV_per_atom", "density_g_cm3", "pugh_G_over_K", "log10_exfoliation_meV_atom",
+                "band_gap_2d_eV", "log10_kappa_W_mK", "breakdown_field_MV_per_m", "energy_density_J_per_cm3", "omega_log_K", "min_phonon_freq_meV",
                 "e_above_hull_eV_per_atom", "tc_allen_dynes_K"]  # fmt: skip
         _print_table(df[df["ok"] == True], cols, n=40)  # noqa: E712
         return 0
@@ -414,10 +435,23 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if bad else 0
 
     if a.cmd == "reproduce":
-        from .pipelines import reproduce
+        if a.domain == "battery":
+            from .pipelines import reproduce
 
-        res = reproduce(a.model, a.candidate, a.against, a.structures, a.cache, a.device, a.tol_v)
+            res = reproduce(a.model, a.candidate, a.against, a.structures, a.cache, a.device, a.tol_v)
+        else:
+            from .domains import get_domain
+            from .provenance import INPUTS
+
+            fn = get_domain(a.domain).reproduce
+            if fn is None:
+                print(f"domain {a.domain} has no reproduce step yet; re-run `ttp-arena screen --domain {a.domain}` in an empty --cache")
+                return 2
+            src = a.structures or a.against[0].parent
+            res = fn(a.model, a.candidate, a.against, src / INPUTS if src.is_dir() else src, a.device)
         print(json.dumps(res, indent=2, default=float))
+        if a.json:
+            a.json.write_text(json.dumps(res, default=float))
         return 0 if res["verdict"] == "REPRODUCED" else 1
 
     if a.cmd == "lean-init":
@@ -495,9 +529,39 @@ def _stack_commands(a) -> int:
         from .pipeline import run_pipeline
 
         models = a.models.split(",") if a.models else get_domain(a.domain).models
-        res = run_pipeline(a.domain, models, a.target, a.venv, a.out, a.cache, a.quick, a.skip_bench, contributor=a.contributor)
+        res = run_pipeline(a.domain, models, a.target, a.venv, a.out, a.cache, a.quick, a.skip_bench, contributor=a.contributor, n_reproduce=a.reproduce)
         print(json.dumps({k: v for k, v in res.items() if k != "steps"}, indent=2, default=str))
         return 0 if res["ok"] else 1
+
+    if a.cmd == "study":
+        from . import studies
+        from .ledger import DEFAULT_LEDGER
+
+        if a.name == "tamper":
+            if not a.commitment or not a.reveal:
+                print("tamper needs --commitment and --reveal")
+                return 2
+            res = studies.tamper(a.run, a.commitment, a.reveal, ledger_file=a.root / DEFAULT_LEDGER)
+        elif a.name == "overlap":
+            res = studies.overlap(a.root, a.cache)
+        else:
+            res = {"correlation": studies.correlation, "committee": studies.committee_value, "sensitivity": studies.sensitivity}[a.name](a.root)
+        text = getattr(studies, f"{a.name}_markdown")(res)
+        print(text)
+        if a.write:
+            (a.root / "results/studies").mkdir(parents=True, exist_ok=True)
+            (a.root / "results/studies" / f"{a.name}.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
+            (a.root / "docs" / studies.DOCS[a.name]).write_text(text, encoding="utf-8")
+        return 0
+
+    if a.cmd == "ttp":
+        from .ttp import markdown
+
+        text = markdown(a.root)
+        print(text)
+        if a.write:
+            a.write.write_text(text, encoding="utf-8")
+        return 0
 
     if a.cmd == "redteam":
         from .redteam import run_redteam

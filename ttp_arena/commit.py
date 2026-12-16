@@ -9,6 +9,11 @@
 
 The salt makes the commitment hiding (nobody can brute-force your numbers from the hash);
 the hash makes it binding (you cannot change them).
+
+Since v0.4.0 a commitment also binds ATTACHMENTS (input structures, the target, model checkpoint
+hashes): a file given next to the CSVs that is not a CSV enters the commitment as its SHA-256.
+Changing an input structure or a threshold after registration therefore breaks the hash too.
+Commitments made from CSVs only are byte-identical to those of earlier versions.
 """
 
 from __future__ import annotations
@@ -35,7 +40,14 @@ def _clean(value):
 
 def canonical_bytes(paths: list[str | Path]) -> bytes:
     payload = {}
-    for p in sorted((Path(x) for x in paths), key=lambda x: x.name):
+    paths = [Path(x) for x in paths]
+    names = [p.name for p in paths]
+    if len(set(names)) != len(names):
+        raise ValueError(f"files in one commitment need distinct names: {sorted(n for n in names if names.count(n) > 1)}")
+    for p in sorted(paths, key=lambda x: x.name):
+        if p.suffix != ".csv":  # attachment: bound by the hash of its exact bytes
+            payload[p.name] = {"sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+            continue
         df = pd.read_csv(p)
         cols = sorted(c for c in df.columns if c not in VOLATILE_COLUMNS)
         key = "candidate_id" if "candidate_id" in df.columns else cols[0]
@@ -60,7 +72,7 @@ def commit(paths: list[str | Path], out_dir: str | Path = "commitments") -> dict
         "sha256": h,
         "created_utc": now,
         "files": sorted(p.name for p in paths),
-        "n_rows": {p.name: int(len(pd.read_csv(p))) for p in paths},
+        "n_rows": {p.name: int(len(pd.read_csv(p))) for p in paths if p.suffix == ".csv"},
         "scheme": "sha256(salt + '\\n' + canonical_json(files))",
         "tool": "ttp-arena",
     }

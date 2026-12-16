@@ -177,6 +177,7 @@ def run_screen(
     from .hull import e_above_hull, model_phase_diagram, structure_elements
     from .mp_data import fetch_electrodes, fetch_known_formulas, fetch_structures
     from .prior_art import prior_art_counts
+    from .provenance import INPUTS, load_with_checkpoints, software_record, write_inputs
     from .target import gate_report, load_target
 
     substituents = substituents or DEFAULT_SUBSTITUENTS
@@ -203,17 +204,14 @@ def run_screen(
         for cand in generate(e, sd, sc, substituents, forbidden):
             jobs.append((cand.candidate_id, e, cand.discharged, cand.charged, False, None))
 
-    # Save the exact input structures so anyone can re-run any candidate (`ttp-arena reproduce`).
-    struct_dir = out_dir / "screen" / "structures"
-    struct_dir.mkdir(parents=True, exist_ok=True)
-    for cid, _, sd, sc, _, _ in jobs:
-        f = struct_dir / f"{candidate_file_stem(cid)}.json"
-        if not f.exists():
-            f.write_text(json.dumps({"candidate_id": cid, "discharged": sd.as_dict(), "charged": sc.as_dict()}))
+    # Every exact input structure, saved BEFORE anything is computed: re-running never needs the Materials Project.
+    inputs_sha = write_inputs(
+        out_dir / "screen" / INPUTS, {cid: {"discharged": sd.as_dict(), "charged": sc.as_dict()} for cid, _, sd, sc, _, _ in jobs}
+    )
 
     rows = []
     with GpuEnergyMeter() as meter:
-        relaxer, mu = _setup(model, cache_dir, device, fmax=0.05, steps=300)
+        (relaxer, mu), checkpoints = load_with_checkpoints(lambda: _setup(model, cache_dir, device, fmax=0.05, steps=300))
         for cid, e, sd, sc, is_control, mp_v in tqdm(jobs, desc=f"screen {model}"):
             comp_d = sd.composition
             base = {
@@ -270,6 +268,9 @@ def run_screen(
         "forbidden": sorted(forbidden),
         "seed": seed,
         "mu_Na_eV": mu,
+        "inputs_sha256": inputs_sha,
+        "checkpoints": checkpoints,
+        "software": software_record(),
         "control_metrics": score_bench(df[df["is_control"]].assign(ok=lambda d: d["ok"].fillna(False))),
         "energy": energy,
     }
@@ -307,9 +308,19 @@ def reproduce(
     tol_v: float = 0.05,
     tol_dvol: float = 0.01,
 ) -> dict:
-    """Independently re-relax one candidate (no cache) and compare with the committed numbers."""
-    f = Path(structures_dir) / f"{candidate_file_stem(candidate_id)}.json" if structures_dir else None
-    if f is not None and f.exists():
+    """Re-relax one candidate from its saved inputs (no cache) and compare with the committed numbers."""
+    from .provenance import INPUTS, read_inputs, sha256_file
+
+    src = Path(structures_dir) if structures_dir else None
+    bundle = src if src is not None and src.is_file() else (src / INPUTS if src else Path(against[0]).parent / INPUTS)
+    f = src / f"{candidate_file_stem(candidate_id)}.json" if src is not None and src.is_dir() else None
+    if bundle.exists():
+        roles = read_inputs(bundle).get(candidate_id)
+        if roles is None:
+            raise SystemExit(f"{candidate_id!r} is not in {bundle}")
+        sd, sc = roles["discharged"], roles["charged"]
+        source = f"{bundle} (sha256 {sha256_file(bundle)})"
+    elif f is not None and f.exists():
         data = json.loads(f.read_text())
         sd, sc = Structure.from_dict(data["discharged"]), Structure.from_dict(data["charged"])
         source = str(f)

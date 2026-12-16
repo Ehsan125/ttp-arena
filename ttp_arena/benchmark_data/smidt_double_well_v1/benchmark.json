@@ -1,0 +1,15 @@
+{
+  "name": "smidt-double-well-v1",
+  "version": 1,
+  "domain": "ferroelectric",
+  "kind": "dft",
+  "license": "MIT (repository blondegeek/ferroelectric_search_site)",
+  "source": "Smidt et al., An automatically curated first-principles database of ferroelectrics, Sci. Data 7, 72 (2020), doi:10.1038/s41597-020-0407-9",
+  "quantity": "double_well_meV",
+  "unit": "meV/atom",
+  "evaluator": "ferroelectric_pair:double_well",
+  "covers": [
+    "double_well"
+  ],
+  "description": "45 polar/non-polar pairs with a smooth polarization branch and at most 20 atoms. DFT energy of the non-polar parent above the polar phase; the model relaxes both (the parent with fixed symmetry)."
+}
