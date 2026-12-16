@@ -123,7 +123,7 @@ def spreadOK (t : GTarget) (c : GClaim) (s : Spread) : Bool :=
   c.models.all fun a => c.models.all fun b =>
     decide (qNum t s.quantity a - qNum t s.quantity b ≤ s.maxSpread * qDen t s.quantity)
 
-/-- The whole target as one Boolean: complete evidence, independent models, no forbidden
+/-- The whole target as one Boolean: complete evidence, distinct model families, no forbidden
     elements, agreement, and every bound for EVERY model. -/
 def clears (c : GClaim) (t : GTarget) : Bool :=
   complete t c && independent t c && noForbidden t c &&

@@ -61,7 +61,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-prior-art", action="store_true")
     p.add_argument("--target", default=None, help="built-in target name or path to a JSON file")
 
-    p = sub.add_parser("committee", help="merge screens from >=2 independent models and apply the target")
+    p = sub.add_parser("committee", help="merge screens from >=2 architecturally distinct models and apply the target")
     p.add_argument("csvs", nargs="+", type=Path)
     p.add_argument("--target", default=None)
     _domain(p)

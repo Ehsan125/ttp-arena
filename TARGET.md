@@ -24,7 +24,7 @@ A unit test fails if the two ever differ.
 | Volume change, charged vs discharged | ≤ 8 %, for every model | cycle life |
 | Energy above the model's own convex hull (sodiated) | ≤ 50 meV/atom, for every model | plausibly synthesizable |
 | Charge balance (both states) | oxidation states inside conservative ranges can sum to zero | screens out unphysical redox (for example Fe⁴⁺ or Cu³⁺) |
-| Independent models | ≥ 2 distinct model **families** | one model's blind spot is not a discovery |
+| Distinct models | ≥ 2 architecturally distinct model **families** | one model's blind spot is not a discovery |
 | Agreement | every pair of models within 0.25 V | if the models disagree, the answer is "don't know" |
 | Forbidden elements | Co, Li | cost, supply risk, and the point of the exercise |
 

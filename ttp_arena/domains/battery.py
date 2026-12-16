@@ -37,7 +37,7 @@ DOMAIN = Domain(
         Task("generate", "known Na frameworks", "substituted candidates", "charge-balanced", "ttp-arena screen"),
         Task("voltage", "discharged + charged structures", "average voltage, capacity, energy, volume change", "inside target windows", "ttp-arena screen"),
         Task("stability", "relaxed structure", "E above the model hull", "≤ 50 meV/atom", "ttp-arena screen --hull-top N"),
-        Task("committee", "≥2 model screens", "worst-case gates", "independent families agree", "ttp-arena committee"),
+        Task("committee", "≥2 model screens", "worst-case gates", "distinct families agree", "ttp-arena committee"),
         Task("verify", "committed CSVs", "Lean certificate", "kernel accepts", "ttp-arena certify"),
         Task("reproduce", "candidate id", "fresh re-run", "within tolerance", "ttp-arena reproduce"),
         Task("lab", "coin cell", "voltage, capacity, cycles", "LabReport.confirms labPolicyV1", "ttp-arena certify --lab report.json", automated=False),

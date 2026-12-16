@@ -76,6 +76,7 @@ def software_record() -> dict:
     import platform
     from importlib import metadata
 
+    from . import __version__
     from .pack import _run
 
     versions = {}
@@ -84,6 +85,7 @@ def software_record() -> dict:
             versions[p] = metadata.version(p)
         except metadata.PackageNotFoundError:
             continue
+    versions["ttp-arena"] = __version__  # an editable install can carry stale metadata
     return {
         "python": platform.python_version(), "platform": platform.platform(), "packages": versions,
         "gpu": _run(["nvidia-smi", "--query-gpu=name,driver_version,memory.total", "--format=csv,noheader"]),

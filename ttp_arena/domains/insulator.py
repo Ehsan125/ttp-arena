@@ -217,7 +217,7 @@ DOMAIN = Domain(
     models=["mace:medium-mpa-0", "orb:orb_v3_conservative_inf_mpa", "sevenn:7net-mf-ompa/mpa", "chgnet:0.3.0", "mattersim:MatterSim-v1.0.0-5M.pth"],
     model_notes="Thermal conductivity is a phonon property, so the force field matters most: MatterSim was trained across "
     "temperatures and pressures (off-equilibrium configurations), which is what anharmonicity (γ) needs, and CHGNet "
-    "adds a charge-informed family. MACE, Orb and SevenNet complete five independent families.",
+    "adds a charge-informed family. MACE, Orb and SevenNet complete five architecturally distinct families.",
     actuation=["phono3py / ShengBTE thermal-conductivity work order (DFT force constants)", "HSE06 gap",
                "dense-ceramic synthesis + laser-flash and dielectric-strength protocol"],  # fmt: skip
     lab_protocol="Phase purity by XRD; > 97 % dense ceramic (hot-pressed or SPS) or single crystal; thermal diffusivity by "

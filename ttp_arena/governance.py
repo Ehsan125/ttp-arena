@@ -5,7 +5,7 @@ Rules that people can read in GOVERNANCE.md and that CI enforces:
 1. Targets are immutable once released. ``ttp_arena/targets/LOCK.json`` pins the SHA-256 of
    every released target; changing a threshold means adding ``…-v2``, never editing ``…-v1``.
 2. The evidence ledger is append-only (hash chain, see ``ledger.py``).
-3. Every target declares at least two independent model families, so no single model
+3. Every target declares at least two distinct model families, so no single model
    developer can grade their own homework.
 4. A target that promises a lab outcome declares a lab policy before any result exists.
 5. Outcome bounties pay for verified outcomes, not effort: a bounty is a target name plus a

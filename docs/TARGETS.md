@@ -19,7 +19,7 @@ Raw outputs committed per model: `log10_exfoliation_meV_atom`, `band_gap_2d_eV`,
 | dynamical_stability | `min_phonon_freq_meV` | -2.0 |  | the soft flexural branch of a 2D sheet is tolerated to -2 meV |
 | models agree | `log10_exfoliation_meV_atom` spread | | 0.2 | models agree within a factor of 1.6 |
 | models agree | `band_gap_2d_eV` spread | | 0.6 | gap heads agree within 0.6 eV |
-| independent models | distinct families | 2 | | one model's blind spot is not a discovery |
+| distinct models | architecturally distinct families | 2 | | one model's blind spot is not a discovery |
 | forbidden elements | | | | Tc, Pm, Po, At, Rn, Fr, Ra, Ac, Th, Pa, U, Np, Pu, Pb, Cd, Hg, Tl, Be, As |
 
 | lab gate (confirmation) | min | max | near committed band | why |
@@ -48,7 +48,7 @@ Raw outputs committed per model: `band_gap_eV`, `log10_eps_r`, `omega_max_THz`, 
 | dynamical_stability | `min_phonon_freq_meV` | -0.5 |  | no imaginary modes at 0 K |
 | models agree | `log10_eps_r` spread | | 0.25 | independent permittivity heads agree within a factor of 1.8 |
 | models agree | `band_gap_eV` spread | | 0.5 | independent gap heads agree within 0.5 eV |
-| independent models | distinct families | 2 | | one model's blind spot is not a discovery |
+| distinct models | architecturally distinct families | 2 | | one model's blind spot is not a discovery |
 | forbidden elements | | | | Tc, Pm, Po, At, Rn, Fr, Ra, Ac, Th, Pa, U, Np, Pu, Cd, Hg, Tl, Pb, As, Be |
 
 | lab gate (confirmation) | min | max | near committed band | why |
@@ -76,7 +76,7 @@ Derived in Lean: `dG_H_eV` — dG_H* = E(slab+H) - E(slab) - 1/2 E(H2) + 0.24 eV
 | alloy_stability | `substitution_energy_eV` |  | 0.3 | the dopant dissolves in the host instead of clustering |
 | surface_stability | `segregation_energy_eV` |  | 0.3 | the dopant is not driven into the bulk |
 | models agree | `dG_H_eV` spread | | 0.15 | models must agree on hydrogen binding |
-| independent models | distinct families | 2 | | one model's blind spot is not a discovery |
+| distinct models | architecturally distinct families | 2 | | one model's blind spot is not a discovery |
 | forbidden elements | | | | Tc, Pm, Po, At, Rn, Fr, Ra, Ac, Th, Pa, U, Np, Pu |
 
 | lab gate (confirmation) | min | max | near committed band | why |
@@ -100,7 +100,7 @@ Raw outputs committed per model: `co2_working_capacity_mol_kg`, `pld_A`, `volume
 | pore_access | `pld_A` | 3.3 |  | kinetic diameter of CO2 |
 | framework_integrity | `volume_change_pct` | -5.0 | 5.0 | the framework survives relaxation |
 | models agree | `co2_working_capacity_mol_kg` spread | | 1.5 | models agree within 1.5 mol/kg |
-| independent models | distinct families | 2 | | one model's blind spot is not a discovery |
+| distinct models | architecturally distinct families | 2 | | one model's blind spot is not a discovery |
 | forbidden elements | | | | Tc, Pm, Po, At, Rn, Fr, Ra, Ac, Th, Pa, U, Np, Pu, Pb, Cd, Hg, Tl, Be, As |
 
 | lab gate (confirmation) | min | max | near committed band | why |
@@ -127,7 +127,7 @@ Derived in Lean: `ddG_OH_vs_Pt_eV` — [E(OH*)-E(*)] - [E_Pt(OH*)-E_Pt(*)]: H2O/
 | skin_stability | `skin_segregation_eV` |  | 0.0 | the pure skin is the stable termination |
 | alloy_stability | `formation_energy_eV_per_atom` |  | 0.0 | the ordered alloy is stable against its elements |
 | models agree | `ddG_OH_vs_Pt_eV` spread | | 0.15 | models must agree on OH* binding relative to Pt |
-| independent models | distinct families | 2 | | one model's blind spot is not a discovery |
+| distinct models | architecturally distinct families | 2 | | one model's blind spot is not a discovery |
 | forbidden elements | | | | Tc, Pm, Po, At, Rn, Fr, Ra, Ac, Th, Pa, U, Np, Pu |
 
 | lab gate (confirmation) | min | max | near committed band | why |
@@ -156,7 +156,7 @@ Derived in Lean: `double_well_meV` — 1000 x (E(non-polar) - E(polar))
 | dynamical_stability | `min_phonon_freq_meV` | -0.5 |  | no imaginary modes at 0 K |
 | models agree | `double_well_meV` spread | | 15.0 | models agree within 15 meV/atom |
 | models agree | `polarization_uC_cm2` spread | | 15.0 | models agree within 15 uC/cm^2 |
-| independent models | distinct families | 2 | | one model's blind spot is not a discovery |
+| distinct models | architecturally distinct families | 2 | | one model's blind spot is not a discovery |
 | forbidden elements | | | | Tc, Pm, Po, At, Rn, Fr, Ra, Ac, Th, Pa, U, Np, Pu, Pb, Cd, Hg, Tl, Be |
 
 | lab gate (confirmation) | min | max | near committed band | why |
@@ -182,7 +182,7 @@ Raw outputs committed per model: `log10_eij_max`, `piezo_class`, `band_gap_eV`, 
 | thermodynamic_stability | `e_above_hull_eV_per_atom` |  | 0.05 | plausibly synthesizable |
 | dynamical_stability | `min_phonon_freq_meV` | -0.5 |  | no imaginary modes at 0 K |
 | models agree | `log10_eij_max` spread | | 0.3 | models agree within a factor of 2 |
-| independent models | distinct families | 2 | | one model's blind spot is not a discovery |
+| distinct models | architecturally distinct families | 2 | | one model's blind spot is not a discovery |
 | forbidden elements | | | | Tc, Pm, Po, At, Rn, Fr, Ra, Ac, Th, Pa, U, Np, Pu, Pb, Cd, Hg, Tl, Be |
 
 | lab gate (confirmation) | min | max | near committed band | why |
@@ -208,7 +208,7 @@ Raw outputs committed per model: `band_gap_eV`, `log10_kappa_W_mK`, `omega_max_T
 | dynamical_stability | `min_phonon_freq_meV` | -0.5 |  | no imaginary modes at 0 K |
 | models agree | `log10_kappa_W_mK` spread | | 0.35 | independent force fields agree on kappa within a factor of 2.2 |
 | models agree | `band_gap_eV` spread | | 0.5 | independent gap heads agree within 0.5 eV |
-| independent models | distinct families | 2 | | one model's blind spot is not a discovery |
+| distinct models | architecturally distinct families | 2 | | one model's blind spot is not a discovery |
 | forbidden elements | | | | Tc, Pm, Po, At, Rn, Fr, Ra, Ac, Th, Pa, U, Np, Pu, Be, Cd, Hg, Tl, Pb, As |
 
 | lab gate (confirmation) | min | max | near committed band | why |
@@ -232,7 +232,7 @@ Raw outputs committed per model: `band_gap_eV`, `e_above_hull_eV_per_atom`, `min
 | thermodynamic_stability | `e_above_hull_eV_per_atom` |  | 0.05 | plausibly synthesizable |
 | dynamical_stability | `min_phonon_freq_meV` | -0.5 |  | no imaginary modes at 0 K |
 | models agree | `band_gap_eV` spread | | 0.3 | independent gap heads must agree within 0.3 eV |
-| independent models | distinct families | 2 | | one model's blind spot is not a discovery |
+| distinct models | architecturally distinct families | 2 | | one model's blind spot is not a discovery |
 | forbidden elements | | | | Pb, Cd, Hg, Tl, Tc, Pm, Po, At, Rn, Fr, Ra, Ac, Th, Pa, U, Np, Pu |
 
 | lab gate (confirmation) | min | max | near committed band | why |
@@ -257,7 +257,7 @@ Raw outputs committed per model: `slme_pct`, `band_gap_eV`, `e_above_hull_eV_per
 | dynamical_stability | `min_phonon_freq_meV` | -0.5 |  | no imaginary modes at 0 K |
 | models agree | `slme_pct` spread | | 8.0 | models agree within 8 percentage points |
 | models agree | `band_gap_eV` spread | | 0.4 | gap heads agree within 0.4 eV |
-| independent models | distinct families | 2 | | one model's blind spot is not a discovery |
+| distinct models | architecturally distinct families | 2 | | one model's blind spot is not a discovery |
 | forbidden elements | | | | Tc, Pm, Po, At, Rn, Fr, Ra, Ac, Th, Pa, U, Np, Pu, Pb, Cd, Hg, Tl, Be, As |
 
 | lab gate (confirmation) | min | max | near committed band | why |
@@ -282,7 +282,7 @@ Raw outputs committed per model: `mu0_Ms_T`, `uniaxial`, `e_above_hull_eV_per_at
 | thermodynamic_stability | `e_above_hull_eV_per_atom` |  | 0.05 | plausibly synthesizable |
 | dynamical_stability | `min_phonon_freq_meV` | -0.5 |  | no imaginary modes at 0 K |
 | models agree | `mu0_Ms_T` spread | | 0.2 | models agree within 0.2 T |
-| independent models | distinct families | 2 | | one model's blind spot is not a discovery |
+| distinct models | architecturally distinct families | 2 | | one model's blind spot is not a discovery |
 | forbidden elements | | | | Tc, Pm, Po, At, Rn, Fr, Ra, Ac, Th, Pa, U, Np, Pu, Pb, Cd, Hg, Tl, Be, La, Ce, Pr, Nd, Sm, Eu, Gd, Tb, Dy, Ho, Er, Tm, Yb, Lu, Y, Sc, Pt, Pd, Rh, Ir, Ru, Os, Au, Re |
 
 | lab gate (confirmation) | min | max | near committed band | why |
@@ -311,7 +311,7 @@ Derived in Lean: `g_mix_1273K_eV_per_atom` — dH - T dS; `bcc_minus_fcc_eV_per_
 | ductile | `pugh_G_over_K` | 0.0 | 0.571 | Pugh criterion K/G >= 1.75 |
 | models agree | `density_g_cm3` spread | | 0.4 | models agree within 0.4 g/cm^3 |
 | models agree | `h_mix_eV_per_atom` spread | | 0.05 | models agree within 50 meV/atom |
-| independent models | distinct families | 2 | | one model's blind spot is not a discovery |
+| distinct models | architecturally distinct families | 2 | | one model's blind spot is not a discovery |
 | forbidden elements | | | | Tc, Pm, Po, At, Rn, Fr, Ra, Ac, Th, Pa, U, Np, Pu, Pb, Cd, Hg, Tl, Be, Co, Re, Os |
 
 | lab gate (confirmation) | min | max | near committed band | why |
@@ -339,7 +339,7 @@ Raw outputs committed per model: `e_above_hull_eV_per_atom`, `min_phonon_freq_me
 | mu_star_range | `mu_star` | 0.08 | 0.2 | Coulomb pseudopotential inside the conventional range |
 | critical_temperature | `tc_allen_dynes_K` | 20.0 |  | above liquid-hydrogen temperature; Python re-derives Tc from omega_log, lambda and mu* |
 | models agree | `tc_allen_dynes_K` spread | | 10.0 | models must agree on Tc within 10 K |
-| independent models | distinct families | 2 | | one model's blind spot is not a discovery |
+| distinct models | architecturally distinct families | 2 | | one model's blind spot is not a discovery |
 | forbidden elements | | | | Tc, Pm, Po, At, Rn, Fr, Ra, Ac, Th, Pa, U, Np, Pu |
 
 | lab gate (confirmation) | min | max | near committed band | why |
@@ -366,7 +366,7 @@ Raw outputs committed per model: `e_above_hull_eV_per_atom`, `min_phonon_freq_me
 | phonon_energy_scale | `omega_log_K` | 300.0 |  | Tc scales with omega_log in Allen-Dynes theory; MgB2-class materials sit far above this bar |
 | near_ambient_pressure | `pressure_GPa` |  | 1.0 | useful materials must not need a diamond-anvil cell |
 | models agree | `omega_log_K` spread | | 100.0 | if the models disagree on the phonons, the answer is 'don't know' |
-| independent models | distinct families | 2 | | one model's blind spot is not a discovery |
+| distinct models | architecturally distinct families | 2 | | one model's blind spot is not a discovery |
 | forbidden elements | | | | Tc, Pm, Po, At, Rn, Fr, Ra, Ac, Th, Pa, U, Np, Pu |
 
 ## `thermoelectric-v1` (thermoelectric)
@@ -384,7 +384,7 @@ Raw outputs committed per model: `seebeck_uV_K`, `log10_power_factor`, `log10_ka
 | dynamical_stability | `min_phonon_freq_meV` | -0.5 |  | no imaginary modes at 0 K |
 | models agree | `log10_power_factor` spread | | 0.3 | models agree on the power factor within a factor of 2 |
 | models agree | `log10_kappa_W_mK` spread | | 0.5 | models agree on kappa within a factor of 3.2 |
-| independent models | distinct families | 2 | | one model's blind spot is not a discovery |
+| distinct models | architecturally distinct families | 2 | | one model's blind spot is not a discovery |
 | forbidden elements | | | | Tc, Pm, Po, At, Rn, Fr, Ra, Ac, Th, Pa, U, Np, Pu, Pb, Cd, Hg, Tl, Be, As |
 
 | lab gate (confirmation) | min | max | near committed band | why |

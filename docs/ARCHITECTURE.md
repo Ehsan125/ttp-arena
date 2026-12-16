@@ -98,7 +98,7 @@ stack below. Third parties publish their own domain through the `ttp_arena.domai
 | 8 | Governance and Incentives | the rules | [GOVERNANCE.md](../GOVERNANCE.md), immutable targets (`targets/LOCK.json`), hash-chained ledger, outcome bounties as Lean predicates, maintainers and code of conduct |
 | 7 | Verification and Red Teaming | the immune system | Lean 4 kernel + independent Python checker, `reproduce`, `redteam` (invariance, extensivity, force consistency, tamper probes), CI on every PR |
 | 6 | Actuation | the hands | `actuate`: DFT input decks, lab protocols, lab-report templates, pre-registration text; `run` executes the whole funnel |
-| 5 | Model Layer | the brain | uMLIP registry (`calculators.py`), property heads (`heads.py`), phonons (`phonons.py`), surfaces (`surfaces.py`), committee of independent families |
+| 5 | Model Layer | the brain | uMLIP registry (`calculators.py`), property heads (`heads.py`), phonons (`phonons.py`), surfaces (`surfaces.py`), committee of architecturally distinct families |
 | 4 | Targeting System | the harness | versioned targets with worst-case gates, benchmarks with controls, pre-registration, agreement (spread) gates, lab policies fixed in advance |
 | 3 | Observability | the eyes | declared observables, the hash-locked benchmark registry (`ttp_arena/benchmark_data/`, Lean-certified scores, `coverage_needs`/`covers` tags), GPU energy per run, relaxation and phonon caches, result JSONs, evidence ledger |
 | 2 | Task Taxonomy | the map | `Domain.tasks`: input, output, success condition and command for every unit of work |
@@ -154,7 +154,7 @@ Four ingredients came first, then scaled computation:
 2. **The requirements: task taxonomy.** The target becomes specific properties and computational tasks (`Domain.tasks`).
 3. **The sensors: observability.** An open benchmark registry anyone can extend (every score a Lean theorem), controls in every screen, energy logs, the evidence ledger.
 4. **The standard winter test: targeting.** Thresholds are fixed *before* evaluating any design and never edited afterwards (`LOCK.json`, pre-registration). Nobody grades their own homework.
-5. **The improvements: models and compute.** Several independent model families, compared on public benchmarks.
+5. **The improvements: models and compute.** Several architecturally distinct model families, compared on public benchmarks.
 6. **The production design: reproducibility.** Commitments, saved structures, packs and certificates let a stranger rebuild the result.
 7. **The summer test: new conditions.** Domains, pressures, labs and red-team probes challenge predictions outside the conditions they were tuned on; a new domain (superconductors) is the test of whether the methodology generalizes.
 
@@ -201,7 +201,7 @@ open evidence, open code.
 | Hypothesis | expertise can be industrialized if work becomes measurable, decomposable and executable | AI can accelerate materials discovery |
 | Thesis | build the Industrial Intelligence Stack | build a system that verifies AI-generated discoveries |
 | Antithesis | automation alone does not create a solved domain: wrong outputs, unusual conditions, cost, safety | one system or researcher cannot solve every problem; uMLIPs cannot see electrons, solvents or kinetics; predictions are not discoveries |
-| Interthesis | standardized procedures, rigorous targets, adversarial verification, governance, independent evaluation | shared core, domain plugins, committees of independent models, Lean proofs, red teaming, evidence tiers |
+| Interthesis | standardized procedures, rigorous targets, adversarial verification, governance, independent evaluation | shared core, domain plugins, committees of architecturally distinct models, Lean proofs, red teaming, evidence tiers |
 | Rethesis | a domain matures into an industrialized, then commoditized service when outputs are reliable, repeatable, affordable and independently verifiable | reusable verification infrastructure across domains, where an unknown researcher makes a discovery that would have been harder to establish without it |
 
 ### Three lessons built into the code

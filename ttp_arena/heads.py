@@ -8,7 +8,7 @@ well. A property head is a small neural network trained ON TOP of those frozen f
     structure --(frozen uMLIP backbone)--> per-atom features --(mean ‖ std pool)--> MLP --> band gap
 
 Each backbone family gets its own head, so a band-gap claim can still be backed by several
-independent model families, exactly like the battery voltages.
+architecturally distinct model families, exactly like the battery voltages.
 
 Properties (``PROPERTIES``), each with its own public training set:
 
