@@ -1,0 +1,20 @@
+id,value,formula,prototype,a_A,c_A,kappa_W_mK,source
+C,3.342423,C,diamond,3.567000,,2200.000000,"Slack, J. Phys. Chem. Solids 34, 321 (1973); natural diamond"
+Si,2.170262,Si,diamond,5.431000,,148.000000,"Glassbrenner & Slack, Phys. Rev. 134, A1058 (1964)"
+Ge,1.778151,Ge,diamond,5.658000,,60.000000,"Glassbrenner & Slack, Phys. Rev. 134, A1058 (1964)"
+BN,2.929419,BN,zincblende,3.616000,,850.000000,"Chen et al., Science 367, 555 (2020); natural-abundance cBN"
+BP,2.662758,BP,zincblende,4.538000,,460.000000,"Kang et al., Nano Lett. 17, 7507 (2017)"
+GaP,2.041393,GaP,zincblende,5.451000,,110.000000,Slack (1973); Morelli & Slack (2006) compilation
+GaAs,1.653213,GaAs,zincblende,5.653000,,45.000000,Morelli & Slack (2006) compilation
+InP,1.832509,InP,zincblende,5.869000,,68.000000,Morelli & Slack (2006) compilation
+ZnS,1.431364,ZnS,zincblende,5.410000,,27.000000,"Slack, Phys. Rev. B 6, 3791 (1972)"
+ZnSe,1.278754,ZnSe,zincblende,5.668000,,19.000000,"Slack, Phys. Rev. B 6, 3791 (1972)"
+CdTe,0.875061,CdTe,zincblende,6.481000,,7.500000,"Slack, Phys. Rev. B 6, 3791 (1972)"
+AlN,2.505150,AlN,wurtzite,3.112000,4.982000,320.000000,"Slack et al., J. Phys. Chem. Solids 48, 641 (1987)"
+GaN,2.361728,GaN,wurtzite,3.189000,5.185000,230.000000,Morelli & Slack (2006) compilation
+BeO,2.568202,BeO,wurtzite,2.698000,4.380000,370.000000,"Slack & Austerman, J. Appl. Phys. 42, 4713 (1971)"
+MgO,1.778151,MgO,rocksalt,4.212000,,60.000000,Slack (1973); Morelli & Slack (2006) compilation
+LiF,1.230449,LiF,rocksalt,4.026000,,17.000000,Slack (1973); Morelli & Slack (2006) compilation
+NaCl,0.851258,NaCl,rocksalt,5.640000,,7.100000,Slack (1973); Morelli & Slack (2006) compilation
+KCl,0.851258,KCl,rocksalt,6.293000,,7.100000,Slack (1973); Morelli & Slack (2006) compilation
+PbTe,0.301030,PbTe,rocksalt,6.462000,,2.000000,Morelli & Slack (2006) compilation

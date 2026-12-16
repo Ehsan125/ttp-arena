@@ -1,0 +1,42 @@
+{
+  "domain": "insulator",
+  "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+  "reference": "room-temperature lattice thermal conductivities (ttp_arena/reference/thermal_conductivity_300K.csv, rounded literature values); Matbench matbench_phonons (DFPT) for the phonon cutoff",
+  "metrics": {
+    "kappa_vs_experiment": {
+      "n": 19,
+      "mae_log10": 0.2582,
+      "mae_log10_ci95": [
+        0.1603,
+        0.3682
+      ],
+      "rmse_log10": 0.3542,
+      "bias_log10": -0.1565,
+      "spearman": 0.9421,
+      "pearson_r": 0.9516,
+      "frac_within_0.15log10": 0.4211,
+      "frac_within_0.3log10": 0.7895,
+      "median_ratio": 0.79
+    },
+    "phonon_last_peak_vs_dfpt": {
+      "n": 120,
+      "mae_cm1": 36.3422,
+      "mae_cm1_ci95": [
+        30.8291,
+        43.3204
+      ],
+      "rmse_cm1": 49.886,
+      "bias_cm1": -27.4258,
+      "spearman": 0.9944,
+      "pearson_r": 0.9982,
+      "frac_within_25cm1": 0.3833,
+      "frac_within_50cm1": 0.8167
+    }
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 2.9,
+    "gpu_kwh": null,
+    "items": 139
+  }
+}

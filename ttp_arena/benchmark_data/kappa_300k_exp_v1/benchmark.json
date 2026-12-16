@@ -1,0 +1,15 @@
+{
+  "name": "kappa-300k-exp-v1",
+  "version": 1,
+  "domain": "insulator",
+  "quantity": "log10_kappa_W_mK",
+  "unit": "log10 W/(m K)",
+  "kind": "experimental",
+  "source": "Measured room-temperature lattice thermal conductivities; per-row sources (Slack 1964-1987; Morelli & Slack 2006; Chen et al., Science 367, 555 (2020); Kang et al., Nano Lett. 17, 7507 (2017))",
+  "license": "facts (no copyright); compilation CC0",
+  "evaluator": "slack_kappa",
+  "covers": [
+    "thermal_conductivity"
+  ],
+  "description": "log10 of measured kappa(300 K) of 19 crystals from diamond (2200) to PbTe (2 W/(m K)); the model relaxes the prototype, computes phonons at three volumes and the Slack conductivity."
+}

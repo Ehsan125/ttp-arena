@@ -1,0 +1,22 @@
+{
+  "sha256": "53a8992ea9caf7d17d0032ddd1762c8de363bbc4ed6c916d5ce7d420d6e3372a",
+  "created_utc": "20261215T180852Z",
+  "files": [
+    "chgnet-0.3.0.csv",
+    "committee.csv",
+    "mace-medium-mpa-0.csv",
+    "mattersim-MatterSim-v1.0.0-5M.pth.csv",
+    "orb-orb_v3_conservative_inf_mpa.csv",
+    "sevenn-7net-mf-ompa-mpa.csv"
+  ],
+  "n_rows": {
+    "committee.csv": 73,
+    "mace-medium-mpa-0.csv": 74,
+    "orb-orb_v3_conservative_inf_mpa.csv": 74,
+    "sevenn-7net-mf-ompa-mpa.csv": 74,
+    "chgnet-0.3.0.csv": 74,
+    "mattersim-MatterSim-v1.0.0-5M.pth.csv": 74
+  },
+  "scheme": "sha256(salt + '\\n' + canonical_json(files))",
+  "tool": "ttp-arena"
+}

@@ -67,6 +67,7 @@ class Domain:
     actuation: list[str]  # Layer 6: work orders this domain can emit
     lab_protocol: str  # Layer 6/7: how a lab confirms a claim
     limitations: list[str]  # the antithesis: what the models cannot tell us (yet)
+    coverage_needs: list[str] = field(default_factory=list)  # tags a registered benchmark with results must cover for L1
     primary_metric: str = ""  # bench metric used by the leaderboard (lower is better unless prefixed '-')
     status: str = "new"  # first-application | new | community
     run_bench: Callable | None = field(default=None, repr=False)

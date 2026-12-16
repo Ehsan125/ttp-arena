@@ -16,6 +16,17 @@ from pymatgen.core import Structure
 from pymatgen.io.ase import AseAtomsAdaptor
 
 
+def _jsonable(o):
+    """numpy scalars and arrays (CHGNet returns float32 energies and magnetic moments)."""
+    import numpy as np
+
+    if isinstance(o, np.generic):
+        return o.item()
+    if isinstance(o, np.ndarray):
+        return o.tolist()
+    raise TypeError(f"Object of type {type(o).__name__} is not JSON serializable")
+
+
 def structure_fingerprint(structure: Structure, decimals: int = 4) -> str:
     lat = [round(x, decimals) for row in structure.lattice.matrix for x in row]
     sites = [
@@ -116,7 +127,7 @@ class Relaxer:
         if self.cache_path:
             self.cache_path.parent.mkdir(parents=True, exist_ok=True)
             with self.cache_path.open("a") as fh:
-                fh.write(json.dumps(rec) + "\n")
+                fh.write(json.dumps(rec, default=_jsonable) + "\n")
         out = dict(rec)
         out["structure"] = relaxed
         return out

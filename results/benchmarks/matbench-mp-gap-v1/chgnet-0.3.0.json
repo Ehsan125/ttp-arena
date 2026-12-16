@@ -1,0 +1,42 @@
+{
+  "benchmark": "matbench-mp-gap-v1",
+  "version": 1,
+  "domain": "semiconductor",
+  "quantity": "band_gap_eV",
+  "kind": "dft",
+  "reference_sha256": "cf224e40f6ad28a35526a8b4135e1edd1fea1f73085364ec8b5fc4ce4ef9f5a8",
+  "locked": true,
+  "model": "chgnet:0.3.0",
+  "family": 6,
+  "metrics": {
+    "n": 21223,
+    "n_failed": 0,
+    "unit": "eV",
+    "mae": 0.238397,
+    "mae_ci95": [
+      0.23297,
+      0.244333
+    ],
+    "rmse": 0.481956,
+    "bias": 0.022203,
+    "spearman": 0.902,
+    "pearson_r": 0.9542
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 14.4,
+    "gpu_kwh": 0.0003806768662943736,
+    "items": 21223,
+    "items_per_kwh": 55750695.4
+  },
+  "certificate": {
+    "benchmark": "matbench-mp-gap-v1",
+    "model": "chgnet:0.3.0",
+    "lean_file": "lean-claims/Claims/Bench_8454cb17136b.lean",
+    "n": 21223,
+    "sum_abs_micro": 5059508058,
+    "certified_mae": 0.238398,
+    "python_mae": 0.238397,
+    "lean_build_ok": true
+  }
+}

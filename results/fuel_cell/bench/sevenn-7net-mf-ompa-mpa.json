@@ -1,0 +1,28 @@
+{
+  "domain": "fuel_cell",
+  "model": "sevenn:7net-mf-ompa/mpa",
+  "reference": "Materials Project GGA formation energies of every Pt-M and Pd-M compound on the convex hull (<= 16 sites)",
+  "note": "ORR activity (ddG_OH*) has no shipped reference yet; see docs/MATURITY.md.",
+  "metrics": {
+    "formation_energy_vs_mp": {
+      "n": 94,
+      "mae_eV_per_atom": 0.0441,
+      "mae_eV_per_atom_ci95": [
+        0.0348,
+        0.0557
+      ],
+      "rmse_eV_per_atom": 0.0693,
+      "bias_eV_per_atom": 0.0422,
+      "spearman": 0.9862,
+      "pearson_r": 0.9869,
+      "frac_within_0.05eV_per_atom": 0.6915,
+      "frac_within_0.1eV_per_atom": 0.8936
+    }
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 3.6,
+    "gpu_kwh": null,
+    "items": 94
+  }
+}

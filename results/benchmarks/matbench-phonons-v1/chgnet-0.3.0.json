@@ -1,0 +1,42 @@
+{
+  "benchmark": "matbench-phonons-v1",
+  "version": 1,
+  "domain": "insulator",
+  "quantity": "last_dos_peak_cm1",
+  "kind": "dft",
+  "reference_sha256": "493cd1eb8df1e0104784c0de2b23be064cbfd3e72fdaa8cf76a11e080d7b4485",
+  "locked": true,
+  "model": "chgnet:0.3.0",
+  "family": 6,
+  "metrics": {
+    "n": 167,
+    "n_failed": 0,
+    "unit": "cm^-1",
+    "mae": 94.13033,
+    "mae_ci95": [
+      84.266533,
+      104.749998
+    ],
+    "rmse": 116.00646,
+    "bias": -84.441544,
+    "spearman": 0.9688,
+    "pearson_r": 0.9909
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 1533.6,
+    "gpu_kwh": 0.050876253553204416,
+    "items": 167,
+    "items_per_kwh": 3282.5
+  },
+  "certificate": {
+    "benchmark": "matbench-phonons-v1",
+    "model": "chgnet:0.3.0",
+    "lean_file": "lean-claims/Claims/Bench_b264fe4b82f9.lean",
+    "n": 167,
+    "sum_abs_micro": 15719765099,
+    "certified_mae": 94.13033,
+    "python_mae": 94.13033,
+    "lean_build_ok": true
+  }
+}

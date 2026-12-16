@@ -375,6 +375,54 @@ def write_lean_targets(lean_root: Path | None = None) -> Path:
     return path
 
 
-if __name__ == "__main__":  # python -m ttp_arena.generic  -> regenerate GenericTargets.lean
+# ----------------------------------------------------------------------------- docs
+def _cell(x) -> str:
+    return "" if x is None else f"{x}"
+
+
+def target_markdown(t: dict) -> str:
+    """One section of docs/TARGETS.md, generated from the target JSON (never edited by hand)."""
+    out = [f"## `{t['name']}` ({t['domain']})", "", " ".join(str(t.get("description", "")).split()), ""]
+    out.append("Raw outputs committed per model: " + ", ".join(f"`{r}`" for r in t["raw"]) + ".")
+    out.append("")
+    derived = [q for q in t.get("quantities", []) if list(q["terms"]) != [q["name"]]]
+    if derived:
+        out.append("Derived in Lean: " + "; ".join(f"`{q['name']}`" + (f" — {q['why']}" if q.get("why") else "") for q in derived))
+        out.append("")
+    out += ["| model gate (every model) | quantity | min | max | why |", "|---|---|---|---|---|"]
+    for g in t.get("gates", []):
+        out.append(f"| {g.get('gate', g['quantity'])} | `{g['quantity']}` | {_cell(g.get('min'))} | {_cell(g.get('max'))} | {g.get('why', '')} |")
+    for s in t.get("spreads", []):
+        out.append(f"| models agree | `{s['quantity']}` spread | | {s['max']} | {s.get('why', '')} |")
+    out.append("| independent models | distinct families | 2 | | one model's blind spot is not a discovery |")
+    out.append(f"| forbidden elements | | | | {', '.join(t.get('forbidden_elements', []))} |")
+    lab = t.get("lab_policy")
+    if lab:
+        out += ["", "| lab gate (confirmation) | min | max | near committed band | why |", "|---|---|---|---|---|"]
+        for g in lab["gates"]:
+            near = f"`{g['near_quantity']}` ± {g.get('tol', 0.0)}" if g.get("near_quantity") else ""
+            out.append(f"| `{g['value']}` | {_cell(g.get('min'))} | {_cell(g.get('max'))} | {near} | {g.get('why', '')} |")
+        out += ["", "A lab report also needs a phase-pure sample and a source (DOI or public notebook with raw data)."]
+    return "\n".join(out) + "\n"
+
+
+TARGETS_HEADER = """# Targets
+
+Every target is versioned JSON in `ttp_arena/targets/`, hash-locked in `LOCK.json`, written before any
+results and mirrored in Lean (`Targets.lean` for the battery, `GenericTargets.lean` for every other domain).
+Thresholds change only by publishing a new version. The battery target is described in [TARGET.md](../TARGET.md).
+This file is generated: `python -m ttp_arena.generic --docs docs/TARGETS.md`.
+"""
+
+
+def targets_markdown() -> str:
+    return TARGETS_HEADER + "".join("\n" + target_markdown(t) for t in generic_targets())
+
+
+if __name__ == "__main__":  # python -m ttp_arena.generic [--docs docs/TARGETS.md]  -> regenerate GenericTargets.lean
+    import sys
+
     print(write_lean_targets())
     print(json.dumps([t["name"] for t in generic_targets()]))
+    if "--docs" in sys.argv:
+        Path(sys.argv[sys.argv.index("--docs") + 1]).write_text(targets_markdown(), encoding="utf-8")

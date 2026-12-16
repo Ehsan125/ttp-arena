@@ -1,0 +1,41 @@
+{
+  "benchmark": "mp-dfpt-permittivity-v1",
+  "version": 1,
+  "domain": "capacitor",
+  "quantity": "log10_eps_r",
+  "kind": "dft",
+  "reference_sha256": "3a379d06a5e41a045ebe05356cc61bac63365deab0bdbd12c15fb0fd81294974",
+  "locked": true,
+  "model": "sevenn:7net-mf-ompa/mpa",
+  "family": 3,
+  "metrics": {
+    "n": 1457,
+    "n_failed": 0,
+    "unit": "log10",
+    "mae": 0.101525,
+    "mae_ci95": [
+      0.095479,
+      0.108348
+    ],
+    "rmse": 0.163992,
+    "bias": -0.019603,
+    "spearman": 0.8863,
+    "pearson_r": 0.8549
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 1.6,
+    "gpu_kwh": null,
+    "items": 1457
+  },
+  "certificate": {
+    "benchmark": "mp-dfpt-permittivity-v1",
+    "model": "sevenn:7net-mf-ompa/mpa",
+    "lean_file": "lean-claims/Claims/Bench_17d11832f03d.lean",
+    "n": 1457,
+    "sum_abs_micro": 147921400,
+    "certified_mae": 0.101525,
+    "python_mae": 0.101525,
+    "lean_build_ok": true
+  }
+}

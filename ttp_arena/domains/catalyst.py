@@ -151,8 +151,10 @@ DOMAIN = Domain(
     limitations=[
         "uMLIPs are trained mostly on bulk data; adsorption energies can be biased by tenths of an eV (see the controls).",
         "No solvent, field or coverage effects; ΔG_H* uses the standard +0.24 eV correction.",
-        "No activity reference data is shipped yet, so the catalyst domain cannot pass L1 on activity until one is contributed.",
+        "Activity is calibrated against DFT (BEEF-vdW) H* adsorption energies of Mamun et al. (2019), benchmark mamun2019-h-v1: "
+        "single points on DFT geometries, not experimental exchange currents.",
     ],
+    coverage_needs=["activity"],
     primary_metric="fcc_lattice_constant_vs_experiment.mae_A",
     run_bench=run_bench,
     run_screen=run_screen,

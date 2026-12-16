@@ -1,0 +1,20 @@
+{
+  "target": "orr-pt-alloy-v1",
+  "domain": "fuel_cell",
+  "models": [
+    "chgnet:0.3.0",
+    "mace:medium-mpa-0",
+    "mattersim:MatterSim-v1.0.0-5M.pth",
+    "orb:orb_v3_conservative_inf_mpa",
+    "sevenn:7net-mf-ompa/mpa"
+  ],
+  "n_candidates": 32,
+  "n_passing": 0,
+  "gate_failure_counts": {
+    "activity": 40,
+    "ddG_OH_vs_Pt_eV_models_agree": 39,
+    "skin_stability": 12,
+    "selectivity_4e": 6,
+    "alloy_stability": 2
+  }
+}

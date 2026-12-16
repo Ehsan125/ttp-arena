@@ -201,13 +201,48 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--title", default=None)
     p.add_argument("--out", type=Path, default=Path("."))
 
-    p = sub.add_parser("train-head", help="train a band-gap head on frozen uMLIP features (Matbench mp_gap)")
+    p = sub.add_parser("train-head", help="train a property head (band gap, refractive index, permittivity) on frozen uMLIP features")
     _common(p)
-    p.add_argument("--n-train", type=int, default=30000)
+    p.add_argument("--property", default="band_gap", choices=["band_gap", "refractive_index", "permittivity"])
+    p.add_argument("--n-train", type=int, default=-1, help="-1 = the property's default; 0 = every training row")
     p.add_argument("--epochs", type=int, default=300)
     p.add_argument("--head-out", type=Path, default=None)
 
     sub.add_parser("doctor", help="check the environment: GPU, model families, Lean, Materials Project key")
+
+    p = sub.add_parser("benchmark", help="the benchmark registry: list, run, certify (Lean), check, lock, contribute")
+    bsub = p.add_subparsers(dest="bcmd", required=True)
+    bsub.add_parser("list")
+    q = bsub.add_parser("run", help="evaluate a model on a registered benchmark")
+    q.add_argument("name")
+    _common(q)
+    q = bsub.add_parser("certify", help="write the Lean certificate of a benchmark score and build it")
+    q.add_argument("name")
+    q.add_argument("--model", required=True)
+    q.add_argument("--out", type=Path, default=Path("results"))
+    q.add_argument("--lean-dir", type=Path, default=Path("lean-claims"))
+    q.add_argument("--no-build", action="store_true")
+    q = bsub.add_parser("check", help="re-check every score of a benchmark in Python (no Lean needed)")
+    q.add_argument("name", nargs="?", default=None)
+    q.add_argument("--out", type=Path, default=Path("results"))
+    bsub.add_parser("lock", help="lock new, valid benchmarks (never rewrites a lock)")
+    q = bsub.add_parser("verify", help="rebuild every committed benchmark certificate with the Lean kernel")
+    q.add_argument("name", nargs="?", default=None)
+    q.add_argument("--out", type=Path, default=Path("results"))
+    q.add_argument("--lean-dir", type=Path, default=Path("lean-claims"))
+    q = bsub.add_parser("new", help="contribute a benchmark from a CSV with id,value columns")
+    q.add_argument("name")
+    _domain(q)
+    q.add_argument("--reference", type=Path, required=True)
+    q.add_argument("--quantity", required=True)
+    q.add_argument("--unit", required=True)
+    q.add_argument("--kind", required=True, choices=["experimental", "dft", "literature"])
+    q.add_argument("--source", required=True, help="DOI or URL of the data")
+    q.add_argument("--license", required=True)
+    q.add_argument("--evaluator", required=True, help="registered evaluator, e.g. head:band_gap, slack_kappa, adsorption_energy")
+    q.add_argument("--description", required=True)
+    q.add_argument("--covers", default="", help="comma-separated coverage tags, e.g. activity")
+    q.add_argument("--root", type=Path, default=None)
     return ap
 
 
@@ -249,7 +284,8 @@ def main(argv: list[str] | None = None) -> int:
             a.model, a.out, a.cache, a.device, max_candidates=a.max_candidates, seed=a.seed, hull_top=a.hull_top,
             prior_art=not a.no_prior_art, pressure_GPa=a.pressure_gpa, evidence=a.evidence, phonons=not a.no_phonons,
         )
-        cols = ["candidate_id", "ok", "band_gap_eV", "dG_H_eV", "dE_CO_eV", "omega_log_K", "min_phonon_freq_meV",
+        cols = ["candidate_id", "ok", "band_gap_eV", "dG_H_eV", "dE_CO_eV", "ddG_OH_vs_Pt_eV", "limiting_potential_V", "eps_r",
+                "log10_kappa_W_mK", "breakdown_field_MV_per_m", "energy_density_J_per_cm3", "omega_log_K", "min_phonon_freq_meV",
                 "e_above_hull_eV_per_atom", "tc_allen_dynes_K"]  # fmt: skip
         _print_table(df[df["ok"] == True], cols, n=40)  # noqa: E712
         return 0
@@ -543,9 +579,52 @@ def _stack_commands(a) -> int:
     if a.cmd == "train-head":
         from .heads import run_train_head
 
-        meta = run_train_head(a.model, a.cache, a.head_out, n_train=a.n_train, device=a.device, epochs=a.epochs)
+        meta = run_train_head(a.model, a.cache, a.head_out, prop=a.property, n_train=a.n_train or None, device=a.device, epochs=a.epochs)
         print(json.dumps(meta, indent=2))
         return 0
+
+    if a.cmd == "benchmark":
+        from . import benchmarks as B
+
+        if a.bcmd == "list":
+            lock = json.loads(B.lock_path().read_text()) if B.lock_path().exists() else {}
+            for name, d in B.benchmark_dirs().items():
+                b = B.load(d)
+                print(f"{b['name']:32s} {b['domain']:15s} {b['kind']:13s} {len(B.reference(b)):6d} rows  {b['quantity']} "
+                      f"[{b['unit']}]  {'locked' if name in lock else 'UNLOCKED'}  {b['source']}")  # fmt: skip
+            return 0
+        if a.bcmd == "run":
+            print(json.dumps(B.run(a.name, a.model, a.out, a.cache, a.device), indent=2, default=str))
+            return 0
+        if a.bcmd == "certify":
+            res = B.certify(a.name, a.model, a.out, a.lean_dir, build=not a.no_build)
+            print(json.dumps({k: v for k, v in res.items() if k != "lean_log_tail"}, indent=2))
+            return 0 if res.get("lean_build_ok") in (True, None) else 1
+        if a.bcmd == "check":
+            names = [a.name] if a.name else [B.load(d)["name"] for d in B.benchmark_dirs().values()]
+            bad = 0
+            for n in names:
+                for r in B.check(n, a.out):
+                    bad += (not r["reference_matches_lock"]) or r["certificate_agrees"] is False
+                    print(json.dumps({"benchmark": n, **r}))
+            problems = B.check_benchmarks()
+            for p_ in problems:
+                print("PROBLEM:", p_)
+            return 1 if bad or problems else 0
+        if a.bcmd == "verify":
+            res = B.verify(a.out, a.lean_dir, a.name)
+            print(json.dumps({k: v for k, v in res.items() if k != "log_tail"}, indent=2))
+            if not res["lean_build_ok"]:
+                print(res["log_tail"])
+            return 0 if res["lean_build_ok"] else 1
+        if a.bcmd == "lock":
+            print(json.dumps(B.lock_new(), indent=2))
+            return 0
+        if a.bcmd == "new":
+            d = B.new(a.name, a.domain, a.quantity, a.unit, a.kind, a.source, a.license, a.evaluator, a.reference,
+                      a.description, [c for c in a.covers.split(",") if c], a.root)  # fmt: skip
+            print(f"Wrote {d}. Next: ttp-arena benchmark run {a.name} --model ...; open a pull request.")
+            return 0
 
     if a.cmd == "doctor":
         from .doctor import doctor

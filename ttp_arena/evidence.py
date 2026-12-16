@@ -28,6 +28,7 @@ class DomainEvidence:
     domain: str
     bench_files: list[Path] = field(default_factory=list)
     bench_families: set[str] = field(default_factory=set)
+    covered: set[str] = field(default_factory=set)  # coverage tags of registered benchmarks with results
     screen_files: list[Path] = field(default_factory=list)
     structures_saved: bool = False
     submissions: list[dict] = field(default_factory=list)
@@ -68,6 +69,23 @@ def collect(domain: str, root: Path = Path("."), ledger: Path | None = None) -> 
                 ev.bench_families.add(parse_spec(meta["model"])[0])
         except Exception:
             continue
+    try:  # registered benchmarks (ttp_arena/benchmark_data/) of this domain count too, and declare coverage tags
+        from .benchmarks import benchmark_dirs
+        from .benchmarks import load as load_benchmark
+
+        for d in benchmark_dirs().values():
+            b = load_benchmark(d)
+            files = sorted((root / "results" / "benchmarks" / b["name"]).glob("*.json"))
+            if b["domain"] == domain or domain in b.get("also_domains", []):
+                for f in files:
+                    meta = json.loads(f.read_text())
+                    if meta.get("metrics", {}).get("n"):
+                        ev.bench_files.append(f)
+                        ev.bench_families.add(parse_spec(meta["model"])[0])
+            if files:
+                ev.covered.update(b.get("covers", []) if b["domain"] == domain or domain in b.get("also_domains", []) else [])
+    except Exception:
+        pass
     ev.screen_files = sorted(p for p in screen_dir.glob("*.csv") if p.name != "committee.csv")
     ev.structures_saved = any((screen_dir / "structures").glob("*.json")) if (screen_dir / "structures").exists() else False
     for sj in sorted((root / "submissions").glob("*/submission.json")):

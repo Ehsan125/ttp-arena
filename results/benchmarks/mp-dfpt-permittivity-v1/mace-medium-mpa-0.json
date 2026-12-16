@@ -1,0 +1,42 @@
+{
+  "benchmark": "mp-dfpt-permittivity-v1",
+  "version": 1,
+  "domain": "capacitor",
+  "quantity": "log10_eps_r",
+  "kind": "dft",
+  "reference_sha256": "3a379d06a5e41a045ebe05356cc61bac63365deab0bdbd12c15fb0fd81294974",
+  "locked": true,
+  "model": "mace:medium-mpa-0",
+  "family": 1,
+  "metrics": {
+    "n": 1457,
+    "n_failed": 0,
+    "unit": "log10",
+    "mae": 0.095508,
+    "mae_ci95": [
+      0.089372,
+      0.102319
+    ],
+    "rmse": 0.157965,
+    "bias": -0.02391,
+    "spearman": 0.8917,
+    "pearson_r": 0.8679
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 1.6,
+    "gpu_kwh": 2.2943333333333334e-05,
+    "items": 1457,
+    "items_per_kwh": 63504285.9
+  },
+  "certificate": {
+    "benchmark": "mp-dfpt-permittivity-v1",
+    "model": "mace:medium-mpa-0",
+    "lean_file": "lean-claims/Claims/Bench_cef0950a6a92.lean",
+    "n": 1457,
+    "sum_abs_micro": 139155367,
+    "certified_mae": 0.095509,
+    "python_mae": 0.095508,
+    "lean_build_ok": true
+  }
+}

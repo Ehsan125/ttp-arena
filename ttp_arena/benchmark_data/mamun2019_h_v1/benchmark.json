@@ -1,0 +1,20 @@
+{
+  "name": "mamun2019-h-v1",
+  "version": 1,
+  "domain": "catalyst",
+  "quantity": "dE_H_eV",
+  "unit": "eV",
+  "kind": "dft",
+  "source": "Mamun et al., High-throughput calculations of catalytic properties of bimetallic alloy surfaces, Sci. Data 6, 76 (2019), doi:10.1038/s41597-019-0080-z; CatBench collection v2.0, Zenodo doi:10.5281/zenodo.20814633",
+  "license": "CC BY 4.0",
+  "evaluator": "adsorption_energy",
+  "covers": [
+    "activity"
+  ],
+  "inputs": {
+    "url": "https://zenodo.org/records/20814633/files/MamunHighT2019_adsorption.json?download=1",
+    "file": "MamunHighT2019_adsorption.json",
+    "sha256": "9ef512ac83875d1dff07a6a89e883b194a9797d8e47ddec9e024d708803ee806"
+  },
+  "description": "DFT (BEEF-vdW) adsorption energies of H* on fcc(111) surfaces of pure metals and A3B / AB alloys: H* binding, the HER activity descriptor. Single-point model energies on the DFT geometries (IS2RE-style); 7035 reactions. Rows with a dissociated or desorbed adsorbate, an adsorbate below the top layer or a reconstructed slab are excluded by a model-independent geometry check (ttp_arena.catbench.geometry_problem)."
+}

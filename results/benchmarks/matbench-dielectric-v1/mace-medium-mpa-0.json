@@ -1,0 +1,42 @@
+{
+  "benchmark": "matbench-dielectric-v1",
+  "version": 1,
+  "domain": "capacitor",
+  "quantity": "refractive_index",
+  "kind": "dft",
+  "reference_sha256": "65853891389f1a24ea1d30ad3cb649736d489d211655718a422c7a702cdfc490",
+  "locked": true,
+  "model": "mace:medium-mpa-0",
+  "family": 1,
+  "metrics": {
+    "n": 953,
+    "n_failed": 0,
+    "unit": "n",
+    "mae": 0.176983,
+    "mae_ci95": [
+      0.133595,
+      0.232759
+    ],
+    "rmse": 0.790902,
+    "bias": 0.013685,
+    "spearman": 0.9718,
+    "pearson_r": 0.7235
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 1.4,
+    "gpu_kwh": 6.648944444444444e-05,
+    "items": 953,
+    "items_per_kwh": 14333102.2
+  },
+  "certificate": {
+    "benchmark": "matbench-dielectric-v1",
+    "model": "mace:medium-mpa-0",
+    "lean_file": "lean-claims/Claims/Bench_ef5ecbf97946.lean",
+    "n": 953,
+    "sum_abs_micro": 168665078,
+    "certified_mae": 0.176984,
+    "python_mae": 0.176983,
+    "lean_build_ok": true
+  }
+}

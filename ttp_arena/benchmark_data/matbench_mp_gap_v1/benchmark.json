@@ -1,0 +1,15 @@
+{
+  "name": "matbench-mp-gap-v1",
+  "version": 1,
+  "domain": "semiconductor",
+  "quantity": "band_gap_eV",
+  "unit": "eV",
+  "kind": "dft",
+  "source": "Matbench matbench_mp_gap fold-0 test set (Dunn et al., npj Comput. Mater. 6, 138 (2020), doi:10.1038/s41524-020-00406-3)",
+  "license": "CC BY 4.0 (Materials Project data)",
+  "evaluator": "head:band_gap",
+  "covers": [
+    "band_gap"
+  ],
+  "description": "PBE band gaps of 21,223 Materials Project crystals held out from every head's training (official Matbench 5-fold split, seed 18012019, fold 0). Used by the semiconductor, capacitor and insulator domains."
+}

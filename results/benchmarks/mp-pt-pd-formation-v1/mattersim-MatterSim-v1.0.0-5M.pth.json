@@ -1,0 +1,41 @@
+{
+  "benchmark": "mp-pt-pd-formation-v1",
+  "version": 1,
+  "domain": "fuel_cell",
+  "quantity": "formation_energy_eV_per_atom",
+  "kind": "dft",
+  "reference_sha256": "5dcc49d14ede75c50f39737011d39502db60f51bbc360fd801dd481931da30eb",
+  "locked": true,
+  "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+  "family": 4,
+  "metrics": {
+    "n": 94,
+    "n_failed": 0,
+    "unit": "eV/atom",
+    "mae": 0.050484,
+    "mae_ci95": [
+      0.040685,
+      0.062102
+    ],
+    "rmse": 0.073732,
+    "bias": 0.047673,
+    "spearman": 0.9856,
+    "pearson_r": 0.9862
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 4.8,
+    "gpu_kwh": null,
+    "items": 94
+  },
+  "certificate": {
+    "benchmark": "mp-pt-pd-formation-v1",
+    "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+    "lean_file": "lean-claims/Claims/Bench_201b1b3c11eb.lean",
+    "n": 94,
+    "sum_abs_micro": 4745531,
+    "certified_mae": 0.050485,
+    "python_mae": 0.050484,
+    "lean_build_ok": true
+  }
+}

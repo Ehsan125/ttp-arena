@@ -42,3 +42,151 @@ Benchmark: Lattice constants of fcc hosts vs experiment; activity calibration ag
 | 2 | `orb:orb_v3_conservative_inf_mpa` | 0.0409 | 0.0201–0.0606 | 9 | 0.9833 | 8.2 |
 | 3 | `mace:medium-mpa-0` | 0.0412 | 0.0217–0.0607 | 9 | 0.9833 | 4.0 |
 
+## Dielectric capacitors (`capacitor`)
+
+Benchmark: Refractive-index MAE on the held-out Matbench dielectric fold 0; log10 ε MAE on held-out MP DFPT data; phonon cutoff vs DFPT (Matbench phonons).
+
+| rank | model | refractive_index_vs_dfpt.mae_n | 95% CI | n | Spearman | wall time (s) |
+|---|---|---|---|---|---|---|
+| 1 | `orb:orb_v3_conservative_inf_mpa` | 0.1436 | 0.1098–0.1867 | 953 | 0.9675 | 6.7 |
+| 2 | `mattersim:MatterSim-v1.0.0-5M.pth` | 0.1627 | 0.1245–0.2104 | 953 | 0.9748 | 6.8 |
+| 3 | `chgnet:0.3.0` | 0.1758 | 0.1402–0.2232 | 953 | 0.963 | 6.3 |
+| 4 | `mace:medium-mpa-0` | 0.177 | 0.1336–0.2328 | 953 | 0.9718 | 432.6 |
+| 5 | `sevenn:7net-mf-ompa/mpa` | 0.1786 | 0.1407–0.2296 | 953 | 0.9605 | 10.3 |
+
+## Fuel-cell electrocatalysts (`fuel_cell`)
+
+Benchmark: Formation energies of Pt–M and Pd–M compounds vs DFT; ORR activity calibration against DFT/experiment is an open contribution.
+
+| rank | model | formation_energy_vs_mp.mae_eV_per_atom | 95% CI | n | Spearman | wall time (s) |
+|---|---|---|---|---|---|---|
+| 1 | `sevenn:7net-mf-ompa/mpa` | 0.0441 | 0.0348–0.0557 | 94 | 0.9862 | 3.6 |
+| 2 | `mace:medium-mpa-0` | 0.0446 | 0.0354–0.056 | 94 | 0.9859 | 3.1 |
+| 3 | `orb:orb_v3_conservative_inf_mpa` | 0.0451 | 0.0352–0.0574 | 94 | 0.985 | 3.8 |
+| 4 | `mattersim:MatterSim-v1.0.0-5M.pth` | 0.0505 | 0.0411–0.062 | 94 | 0.9856 | 2.3 |
+| 5 | `chgnet:0.3.0` | 0.0692 | 0.0565–0.0845 | 94 | 0.976 | 1.4 |
+
+## Electrical insulators (`insulator`)
+
+Benchmark: log10 κ(300 K) MAE against experiment for 19 crystals spanning four decades (2–2200 W/(m·K)); phonon cutoff vs DFPT.
+
+| rank | model | kappa_vs_experiment.mae_log10 | 95% CI | n | Spearman | wall time (s) |
+|---|---|---|---|---|---|---|
+| 1 | `orb:orb_v3_conservative_inf_mpa` | 0.186 | 0.1354–0.2447 | 19 | 0.9622 | 11.5 |
+| 2 | `sevenn:7net-mf-ompa/mpa` | 0.2269 | 0.1628–0.2968 | 19 | 0.9526 | 4.7 |
+| 3 | `mattersim:MatterSim-v1.0.0-5M.pth` | 0.2582 | 0.1603–0.3682 | 19 | 0.9421 | 2.9 |
+| 4 | `mace:medium-mpa-0` | 0.2722 | 0.1815–0.3825 | 19 | 0.9342 | 4.5 |
+| 5 | `chgnet:0.3.0` | 1.3221 | 0.9277–1.7132 | 12 | 0.4098 | 1.9 |
+
+## Registered benchmarks
+
+Hash-locked reference sets (`ttp_arena/benchmark_data/`), scored identically for every model. ✔ = the MAE is a Lean theorem (`TtpArena/Bench.lean`, `lean-claims/Claims/Bench_*.lean`). Add your own: `ttp-arena benchmark new`.
+
+### `kappa-300k-exp-v1` (insulator, experimental): log10_kappa_W_mK [log10 W/(m K)]
+
+Source: Measured room-temperature lattice thermal conductivities; per-row sources (Slack 1964-1987; Morelli & Slack 2006; Chen et al., Science 367, 555 (2020); Kang et al., Nano Lett. 17, 7507 (2017))
+
+| rank | model | n | failed | MAE | 95 % CI | Spearman | Lean |
+|---|---|---|---|---|---|---|---|
+| 1 | orb:orb_v3_conservative_inf_mpa | 19 | 0 | 0.186 | 0.1354–0.2447 | 0.9622 | ✔ |
+| 2 | sevenn:7net-mf-ompa/mpa | 19 | 0 | 0.2269 | 0.1628–0.2968 | 0.9526 | ✔ |
+| 3 | mattersim:MatterSim-v1.0.0-5M.pth | 19 | 0 | 0.2582 | 0.1603–0.3682 | 0.9421 | ✔ |
+| 4 | mace:medium-mpa-0 | 19 | 0 | 0.2722 | 0.1815–0.3825 | 0.9342 | ✔ |
+| 5 | chgnet:0.3.0 | 12 | 7 | 1.322 | 0.9277–1.713 | 0.4098 | ✔ |
+
+### `mamun2019-h-v1` (catalyst, dft): dE_H_eV [eV]
+
+Source: Mamun et al., High-throughput calculations of catalytic properties of bimetallic alloy surfaces, Sci. Data 6, 76 (2019), doi:10.1038/s41597-019-0080-z; CatBench collection v2.0, Zenodo doi:10.5281/zenodo.20814633
+
+| rank | model | n | failed | MAE | 95 % CI | Spearman | MAE, no GGA+U metal | Lean |
+|---|---|---|---|---|---|---|---|---|
+| 1 | orb:orb_v3_conservative_inf_mpa | 7035 | 0 | 0.1567 | 0.1529–0.1604 | 0.9701 | 0.1473 | ✔ |
+| 2 | mace:medium-mpa-0 | 7035 | 0 | 0.2153 | 0.2112–0.2195 | 0.9459 | 0.2193 | ✔ |
+| 3 | chgnet:0.3.0 | 7035 | 0 | 0.3146 | 0.3089–0.3204 | 0.8737 | 0.3027 | ✔ |
+| 4 | sevenn:7net-mf-ompa/mpa | 7035 | 0 | 0.3203 | 0.3164–0.3241 | 0.9725 | 0.3091 | ✔ |
+| 5 | mattersim:MatterSim-v1.0.0-5M.pth | 7035 | 0 | 0.3587 | 0.3525–0.3647 | 0.8547 | 0.3534 | ✔ |
+
+### `mamun2019-o-v1` (fuel_cell, dft): dE_O_eV [eV]
+
+Source: Mamun et al., High-throughput calculations of catalytic properties of bimetallic alloy surfaces, Sci. Data 6, 76 (2019), doi:10.1038/s41597-019-0080-z; CatBench collection v2.0, Zenodo doi:10.5281/zenodo.20814633
+
+| rank | model | n | failed | MAE | 95 % CI | Spearman | MAE, no GGA+U metal | Lean |
+|---|---|---|---|---|---|---|---|---|
+| 1 | chgnet:0.3.0 | 5662 | 0 | 1.101 | 1.079–1.119 | 0.8603 | 0.7846 | ✔ |
+| 2 | mace:medium-mpa-0 | 5662 | 0 | 1.87 | 1.8–1.935 | 0.4793 | 0.3228 | ✔ |
+| 3 | orb:orb_v3_conservative_inf_mpa | 5662 | 0 | 4.591 | 4.397–4.769 | 0.3373 | 0.1512 | ✔ |
+| 4 | sevenn:7net-mf-ompa/mpa | 5662 | 0 | 4.73 | 4.532–4.913 | 0.3287 | 0.1649 | ✔ |
+| 5 | mattersim:MatterSim-v1.0.0-5M.pth | 5662 | 0 | 6.57 | 6.264–6.851 | 0.3075 | 0.4139 | ✔ |
+
+### `mamun2019-oh-v1` (fuel_cell, dft): dE_OH_eV [eV]
+
+Source: Mamun et al., High-throughput calculations of catalytic properties of bimetallic alloy surfaces, Sci. Data 6, 76 (2019), doi:10.1038/s41597-019-0080-z; CatBench collection v2.0, Zenodo doi:10.5281/zenodo.20814633
+
+| rank | model | n | failed | MAE | 95 % CI | Spearman | MAE, no GGA+U metal | Lean |
+|---|---|---|---|---|---|---|---|---|
+| 1 | mace:medium-mpa-0 | 1211 | 0 | 0.2646 | 0.2165–0.3252 | 0.876 | 0.1673 | ✔ |
+| 2 | chgnet:0.3.0 | 1211 | 0 | 0.3741 | 0.3561–0.3934 | 0.885 | 0.3556 | ✔ |
+| 3 | orb:orb_v3_conservative_inf_mpa | 1211 | 0 | 0.4114 | 0.2947–0.5547 | 0.9198 | 0.166 | ✔ |
+| 4 | sevenn:7net-mf-ompa/mpa | 1211 | 0 | 0.4344 | 0.3164–0.573 | 0.9223 | 0.1866 | ✔ |
+| 5 | mattersim:MatterSim-v1.0.0-5M.pth | 1211 | 0 | 0.5924 | 0.3895–0.8401 | 0.8893 | 0.1868 | ✔ |
+
+### `matbench-dielectric-v1` (capacitor, dft): refractive_index [n]
+
+Source: Matbench matbench_dielectric fold-0 test set (DFPT, Petousis et al., Sci. Data 4, 160134 (2017), doi:10.1038/sdata.2016.134)
+
+| rank | model | n | failed | MAE | 95 % CI | Spearman | Lean |
+|---|---|---|---|---|---|---|---|
+| 1 | orb:orb_v3_conservative_inf_mpa | 953 | 0 | 0.1436 | 0.1098–0.1867 | 0.9675 | ✔ |
+| 2 | mattersim:MatterSim-v1.0.0-5M.pth | 953 | 0 | 0.1627 | 0.1245–0.2104 | 0.9748 | ✔ |
+| 3 | chgnet:0.3.0 | 953 | 0 | 0.1758 | 0.1402–0.2232 | 0.963 | ✔ |
+| 4 | mace:medium-mpa-0 | 953 | 0 | 0.177 | 0.1336–0.2328 | 0.9718 | ✔ |
+| 5 | sevenn:7net-mf-ompa/mpa | 953 | 0 | 0.1786 | 0.1407–0.2296 | 0.9605 | ✔ |
+
+### `matbench-mp-gap-v1` (semiconductor, dft): band_gap_eV [eV]
+
+Source: Matbench matbench_mp_gap fold-0 test set (Dunn et al., npj Comput. Mater. 6, 138 (2020), doi:10.1038/s41524-020-00406-3)
+
+| rank | model | n | failed | MAE | 95 % CI | Spearman | Lean |
+|---|---|---|---|---|---|---|---|
+| 1 | orb:orb_v3_conservative_inf_mpa | 21223 | 0 | 0.1404 | 0.1369–0.1439 | 0.9408 | ✔ |
+| 2 | sevenn:7net-mf-ompa/mpa | 21223 | 0 | 0.173 | 0.1688–0.1773 | 0.9246 | ✔ |
+| 3 | mattersim:MatterSim-v1.0.0-5M.pth | 21223 | 0 | 0.183 | 0.1786–0.1875 | 0.9267 | ✔ |
+| 4 | mace:medium-mpa-0 | 21223 | 0 | 0.2005 | 0.1959–0.2051 | 0.9197 | ✔ |
+| 5 | chgnet:0.3.0 | 21223 | 0 | 0.2384 | 0.233–0.2443 | 0.902 | ✔ |
+
+### `matbench-phonons-v1` (insulator, dft): last_dos_peak_cm1 [cm^-1]
+
+Source: Matbench matbench_phonons fold-0 test set, cells <= 8 atoms (DFPT, Petretto et al., Sci. Data 5, 180065 (2018), doi:10.1038/sdata.2018.65)
+
+| rank | model | n | failed | MAE | 95 % CI | Spearman | Lean |
+|---|---|---|---|---|---|---|---|
+| 1 | sevenn:7net-mf-ompa/mpa | 167 | 0 | 34.69 | 30.34–39.59 | 0.9936 | ✔ |
+| 2 | mattersim:MatterSim-v1.0.0-5M.pth | 167 | 0 | 36.62 | 31.77–42.32 | 0.994 | ✔ |
+| 3 | orb:orb_v3_conservative_inf_mpa | 167 | 0 | 39.3 | 34.83–44.17 | 0.9959 | ✔ |
+| 4 | mace:medium-mpa-0 | 167 | 0 | 41.9 | 36.38–47.93 | 0.9909 | ✔ |
+| 5 | chgnet:0.3.0 | 167 | 0 | 94.13 | 84.27–104.7 | 0.9688 | ✔ |
+
+### `mp-dfpt-permittivity-v1` (capacitor, dft): log10_eps_r [log10]
+
+Source: Materials Project DFPT dielectric tensors, eps_total = eps_inf + eps_ionic (Petousis et al., Sci. Data 4, 160134 (2017))
+
+| rank | model | n | failed | MAE | 95 % CI | Spearman | Lean |
+|---|---|---|---|---|---|---|---|
+| 1 | orb:orb_v3_conservative_inf_mpa | 1457 | 0 | 0.08739 | 0.08143–0.09403 | 0.9096 | ✔ |
+| 2 | mattersim:MatterSim-v1.0.0-5M.pth | 1457 | 0 | 0.09179 | 0.086–0.09808 | 0.9047 | ✔ |
+| 3 | mace:medium-mpa-0 | 1457 | 0 | 0.09551 | 0.08937–0.1023 | 0.8917 | ✔ |
+| 4 | chgnet:0.3.0 | 1457 | 0 | 0.0995 | 0.09293–0.1064 | 0.8838 | ✔ |
+| 5 | sevenn:7net-mf-ompa/mpa | 1457 | 0 | 0.1015 | 0.09548–0.1083 | 0.8863 | ✔ |
+
+### `mp-pt-pd-formation-v1` (fuel_cell, dft): formation_energy_eV_per_atom [eV/atom]
+
+Source: Materials Project GGA formation energies of every Pt-M and Pd-M compound on the convex hull (<= 16 sites), M in the fuel-cell solute list (Jain et al., APL Mater. 1, 011002 (2013), doi:10.1063/1.4812323)
+
+| rank | model | n | failed | MAE | 95 % CI | Spearman | Lean |
+|---|---|---|---|---|---|---|---|
+| 1 | sevenn:7net-mf-ompa/mpa | 94 | 0 | 0.04412 | 0.03439–0.05582 | 0.9862 | ✔ |
+| 2 | mace:medium-mpa-0 | 94 | 0 | 0.04456 | 0.03459–0.05623 | 0.9859 | ✔ |
+| 3 | orb:orb_v3_conservative_inf_mpa | 94 | 0 | 0.04511 | 0.03478–0.05735 | 0.985 | ✔ |
+| 4 | mattersim:MatterSim-v1.0.0-5M.pth | 94 | 0 | 0.05048 | 0.04068–0.0621 | 0.9856 | ✔ |
+| 5 | chgnet:0.3.0 | 94 | 0 | 0.06924 | 0.05613–0.08537 | 0.976 | ✔ |
+

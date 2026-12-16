@@ -1,0 +1,42 @@
+{
+  "domain": "insulator",
+  "model": "sevenn:7net-mf-ompa/mpa",
+  "reference": "room-temperature lattice thermal conductivities (ttp_arena/reference/thermal_conductivity_300K.csv, rounded literature values); Matbench matbench_phonons (DFPT) for the phonon cutoff",
+  "metrics": {
+    "kappa_vs_experiment": {
+      "n": 19,
+      "mae_log10": 0.2269,
+      "mae_log10_ci95": [
+        0.1628,
+        0.2968
+      ],
+      "rmse_log10": 0.271,
+      "bias_log10": -0.0227,
+      "spearman": 0.9526,
+      "pearson_r": 0.957,
+      "frac_within_0.15log10": 0.3684,
+      "frac_within_0.3log10": 0.7368,
+      "median_ratio": 0.833
+    },
+    "phonon_last_peak_vs_dfpt": {
+      "n": 120,
+      "mae_cm1": 35.7412,
+      "mae_cm1_ci95": [
+        30.605,
+        41.5244
+      ],
+      "rmse_cm1": 47.4852,
+      "bias_cm1": -28.8668,
+      "spearman": 0.9928,
+      "pearson_r": 0.9983,
+      "frac_within_25cm1": 0.4417,
+      "frac_within_50cm1": 0.8
+    }
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 4.7,
+    "gpu_kwh": null,
+    "items": 139
+  }
+}

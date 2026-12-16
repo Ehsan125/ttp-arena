@@ -9,17 +9,19 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-DOMAINS="${DOMAINS:-superconductor semiconductor catalyst battery}"
+DOMAINS="${DOMAINS:-capacitor fuel_cell insulator superconductor semiconductor catalyst battery}"
 CONTRIBUTOR="${CONTRIBUTOR:-$(git config user.name || echo anonymous)}"
 TTP=".venv-mace/bin/ttp-arena"; [ -x "$TTP" ] || TTP="$(ls .venv-*/bin/ttp-arena | head -n1)"
 
 "$TTP" doctor || true
+bash scripts/train_heads.sh   # property heads for every family (cached; only missing heads are trained)
 for d in $DOMAINS; do
   echo "=================== $d ==================="
   "$TTP" run --domain "$d" --contributor "$CONTRIBUTOR" ${QUICK:+--quick}
 done
 
-for entry in "mace:mace:medium-mpa-0" "orb:orb:orb_v3_conservative_inf_mpa" "sevenn:sevenn:7net-mf-ompa/mpa"; do
+for entry in "mace:mace:medium-mpa-0" "orb:orb:orb_v3_conservative_inf_mpa" "sevenn:sevenn:7net-mf-ompa/mpa" \
+             "chgnet:chgnet:0.3.0" "mattersim:mattersim:MatterSim-v1.0.0-5M.pth"; do
   fam="${entry%%:*}"; spec="${entry#*:}"
   [ -d ".venv-$fam" ] && ".venv-$fam/bin/ttp-arena" redteam --model "$spec" --ledger --contributor "$CONTRIBUTOR"
 done

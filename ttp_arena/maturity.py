@@ -1,4 +1,4 @@
-"""The L0–L5 maturation curve (Wissner-Gross, *Solve Everything*, ch. 3), assessed from evidence.
+"""The L0–L5 maturation curve, assessed from evidence.
 
     L0 Ill-posed      we don't agree what success means            human intuition
     L1 Measurable     we can measure performance                    scoreboards
@@ -12,7 +12,7 @@ files anyone can inspect (results, submissions, ledger records), never a self-as
 the level can only go up by doing the work: publishing benchmarks, running the pipeline,
 getting independent reproductions and lab confirmations. L4 and L5 need other people.
 
-Key lesson of the chapter, built in: automate the evaluation before automating the work.
+Key lesson, built in: automate the evaluation before automating the work.
 L3 (automation) cannot be reached without L1 (measurement) and L2 (repeatability).
 """
 
@@ -82,7 +82,12 @@ def _crit():
         return bool(ev.bench_files), f"{len(ev.bench_files)} benchmark result file(s)"
 
     def no_blocking_gaps(d, ev, root):
-        gaps = [x for x in get_domain(d).limitations if "cannot pass L1" in x]
+        dom = get_domain(d)
+        needs = [n for n in dom.coverage_needs if n not in ev.covered]
+        if dom.coverage_needs:
+            return not needs, (f"uncovered: {', '.join(needs)} (contribute a benchmark: `ttp-arena benchmark new`)" if needs
+                               else f"covered by registered benchmarks: {', '.join(dom.coverage_needs)}")  # fmt: skip
+        gaps = [x for x in dom.limitations if "cannot pass L1" in x]
         return not gaps, "; ".join(gaps) or "every primary target quantity has a reference benchmark"
 
     def taxonomy_complete(d, ev, root):

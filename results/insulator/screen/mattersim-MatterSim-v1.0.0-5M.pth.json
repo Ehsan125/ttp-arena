@@ -1,0 +1,39 @@
+{
+  "domain": "insulator",
+  "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+  "n_candidates": 69,
+  "control_log10_kappa_mae": 0.1351,
+  "heads": {
+    "band_gap": {
+      "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+      "property": "band_gap_eV (PBE, Materials Project)",
+      "column": "band_gap_eV",
+      "unit": "eV",
+      "dataset": "matbench_mp_gap",
+      "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on a seeded subset of the other folds, tested on fold 0",
+      "n_train": 30000,
+      "n_test": 21223,
+      "val_mae": 0.1811,
+      "test_metrics": {
+        "n": 21223,
+        "mae_eV": 0.183,
+        "mae_eV_ci95": [
+          0.1786,
+          0.1875
+        ],
+        "rmse_eV": 0.3758,
+        "bias_eV": 0.0089,
+        "spearman": 0.9267,
+        "pearson_r": 0.9719,
+        "frac_within_0.3eV": 0.7979,
+        "frac_within_0.5eV": 0.895
+      }
+    }
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 0.0,
+    "gpu_kwh": null,
+    "items": 69
+  }
+}

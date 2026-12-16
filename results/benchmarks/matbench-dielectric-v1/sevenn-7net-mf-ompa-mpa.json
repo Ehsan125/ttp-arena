@@ -1,0 +1,41 @@
+{
+  "benchmark": "matbench-dielectric-v1",
+  "version": 1,
+  "domain": "capacitor",
+  "quantity": "refractive_index",
+  "kind": "dft",
+  "reference_sha256": "65853891389f1a24ea1d30ad3cb649736d489d211655718a422c7a702cdfc490",
+  "locked": true,
+  "model": "sevenn:7net-mf-ompa/mpa",
+  "family": 3,
+  "metrics": {
+    "n": 953,
+    "n_failed": 0,
+    "unit": "n",
+    "mae": 0.178649,
+    "mae_ci95": [
+      0.140684,
+      0.229551
+    ],
+    "rmse": 0.719258,
+    "bias": 0.015858,
+    "spearman": 0.9605,
+    "pearson_r": 0.7595
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 1.4,
+    "gpu_kwh": null,
+    "items": 953
+  },
+  "certificate": {
+    "benchmark": "matbench-dielectric-v1",
+    "model": "sevenn:7net-mf-ompa/mpa",
+    "lean_file": "lean-claims/Claims/Bench_9ae474d24d9c.lean",
+    "n": 953,
+    "sum_abs_micro": 170252683,
+    "certified_mae": 0.17865,
+    "python_mae": 0.178649,
+    "lean_build_ok": true
+  }
+}

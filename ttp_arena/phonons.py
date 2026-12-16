@@ -6,6 +6,10 @@ Outputs, all from ONE model's force constants:
   (a dynamical instability). Acoustic modes at Γ are excluded because the mesh is shifted.
 * ``theta_D_K`` – Debye temperature from the second moment of the phonon DOS,
   θ_D = sqrt(5/3 ⟨(ħω)²⟩) / k_B (exact for a Debye solid).
+* ``theta_acoustic_K`` – the same second moment over the three acoustic branches only (the
+  lowest three bands at every q). This is the θ_a of Slack's thermal-conductivity model; for
+  molecular-ion crystals (nitrates, azides, phosphates) the full-spectrum θ_D is dominated by stiff
+  internal modes that carry almost no heat.
 * ``omega_log_K`` – Allen–Dynes logarithmic average frequency under the constant-coupling
   approximation α²F(ω) ∝ F(ω): ω_log = exp[∫ ln ω F(ω)/ω dω / ∫ F(ω)/ω dω]. The true α²F needs
   electron–phonon matrix elements (DFPT/EPW); this is the phonon-only estimate and is labelled
@@ -81,8 +85,11 @@ def phonon_properties(
     supercell: tuple[int, int, int] | None = None,
     delta: float = 0.01,
     mesh: int = 12,
+    with_dos_peak: bool = False,
+    with_acoustic: bool = False,
 ) -> dict:
-    """Finite-displacement phonons on a relaxed structure. Returns the quantities listed above."""
+    """Finite-displacement phonons on a relaxed structure. Returns the quantities listed above
+    (plus ``last_dos_peak_meV``, the highest DOS peak, when ``with_dos_peak``)."""
     from ase.dft.kpoints import monkhorst_pack
     from ase.phonons import Phonons
 
@@ -93,7 +100,9 @@ def phonon_properties(
     work = Path(cache_dir) / "phonons" / key
     summary = work / "summary.json"
     if summary.exists():
-        return json.loads(summary.read_text())
+        cached = json.loads(summary.read_text())
+        if (not with_dos_peak or "last_dos_peak_meV" in cached) and (not with_acoustic or "theta_acoustic_K" in cached):
+            return cached  # otherwise: force constants are on disk, only the missing quantity is added
     work.mkdir(parents=True, exist_ok=True)
     a = atoms.copy()
     a.calc = calc
@@ -108,6 +117,11 @@ def phonon_properties(
         "min_phonon_freq_meV": float(omega.min()) * 1e3,
         "max_phonon_freq_meV": float(omega.max()) * 1e3,
         **moments(omega.ravel()),
+        "theta_acoustic_K": moments(np.sort(omega, axis=1)[:, :3].ravel())["theta_D_K"],
     }
+    if with_dos_peak:
+        from .dielectrics import last_dos_peak_meV
+
+        out["last_dos_peak_meV"] = last_dos_peak_meV(omega.ravel() * 1e3)
     summary.write_text(json.dumps(out, indent=1))
     return out

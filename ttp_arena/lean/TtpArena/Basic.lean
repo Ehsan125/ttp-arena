@@ -97,7 +97,7 @@ def allDistinct : List Nat → Bool
 
 /-- Raw output of ONE model for ONE candidate. -/
 structure ModelResult where
-  /-- 1 mace, 2 orb, 3 sevenn, 4 mattersim, 5 uma (see `chemistry.py::MODEL_FAMILY_ID`). -/
+  /-- 1 mace, 2 orb, 3 sevenn, 4 mattersim, 5 uma, 6 chgnet (see `chemistry.py::MODEL_FAMILY_ID`). -/
   family : Nat
   name   : String
   /-- µeV per framework formula unit, discharged (ion-rich) state. -/

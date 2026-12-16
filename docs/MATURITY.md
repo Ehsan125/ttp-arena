@@ -8,7 +8,10 @@ holds, computed from files in this repository (results, submissions, evidence le
 | battery | **L1 Measurable** | We can measure performance. | performs and measures | scorekeeper | L2 Repeatable |
 | superconductor | **L3 Automated** | AI executes most routine tasks (illustrative threshold: 80 % of task volume). | supervisor, reviewer and exception handler | primary task executor | L4 Industrialized |
 | semiconductor | **L3 Automated** | AI executes most routine tasks (illustrative threshold: 80 % of task volume). | supervisor, reviewer and exception handler | primary task executor | L4 Industrialized |
-| catalyst | **L0 Ill-posed** | We don't know exactly what success means. | does everything intuitively | none or negligible | L1 Measurable |
+| catalyst | **L1 Measurable** | We can measure performance. | performs and measures | scorekeeper | L2 Repeatable |
+| capacitor | **L3 Automated** | AI executes most routine tasks (illustrative threshold: 80 % of task volume). | supervisor, reviewer and exception handler | primary task executor | L4 Industrialized |
+| fuel_cell | **L1 Measurable** | We can measure performance. | performs and measures | scorekeeper | L2 Repeatable |
+| insulator | **L3 Automated** | AI executes most routine tasks (illustrative threshold: 80 % of task volume). | supervisor, reviewer and exception handler | primary task executor | L4 Industrialized |
 
 ## battery: L1 Measurable
 
@@ -95,13 +98,13 @@ holds, computed from files in this repository (results, submissions, evidence le
 - ✅ Purpose and payoff are stated — Find stable, non-toxic semiconductors with a target band gap and high carrier mobility; fi
 - ✅ Versioned, immutable targets exist — pv_absorber_v1 (versioned, hash-locked)
 - ✅ Reference data (the domain's 'PDB') is declared — Matbench matbench_mp_gap; Materials Project band gaps
-- ✅ A benchmark result is published — 3 benchmark result file(s)
+- ✅ A benchmark result is published — 8 benchmark result file(s)
 - ✅ Every primary target quantity has a reference benchmark — every primary target quantity has a reference benchmark
 
 **L2 Repeatable**
 
 - ✅ Task taxonomy is complete (input, output, success, command) — 8 tasks with input, output, success condition and command
-- ✅ Benchmarks from >= 2 independent model families — benchmarked families: ['mace', 'orb', 'sevenn']
+- ✅ Benchmarks from >= 2 independent model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
 - ✅ Screens are reproducible (inputs saved, re-runnable) — 3 screen file(s); input structures saved: True
 - ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
 
@@ -117,7 +120,7 @@ holds, computed from files in this repository (results, submissions, evidence le
 - ⬜ Someone outside the maintainers submitted a claim — 0 revealed submission(s) by non-maintainers
 - ⬜ At least one claim is lab-confirmed (DOI) — 0 DOI-backed lab confirmation(s)
 - ⬜ >= 3 independent reproductions — 0 independent reproducer(s)
-- ✅ >= 3 model families on the leaderboard — 3 model families on the leaderboard
+- ✅ >= 3 model families on the leaderboard — 5 model families on the leaderboard
 - ⬜ Cost per run (GPU energy) is reported — no pipeline run with a GPU energy figure yet
 
 **L5 Commoditized**
@@ -127,20 +130,20 @@ holds, computed from files in this repository (results, submissions, evidence le
 - ⬜ >= 10 external submissions — 0 external submissions (need 10)
 - ⬜ >= 2 independent operators run the pipeline — 0 independent operator(s) run the pipeline
 
-## catalyst: L0 Ill-posed
+## catalyst: L1 Measurable
 
 **L1 Measurable**
 
 - ✅ Purpose and payoff are stated — Find active, selective and stable electrocatalysts made of less scarce metals; first targe
 - ✅ Versioned, immutable targets exist — her_saa_v1 (versioned, hash-locked)
 - ✅ Reference data (the domain's 'PDB') is declared — ASE reference states; Pure-metal controls
-- ✅ A benchmark result is published — 3 benchmark result file(s)
-- ⬜ Every primary target quantity has a reference benchmark — No activity reference data is shipped yet, so the catalyst domain cannot pass L1 on activity until one is contributed.
+- ✅ A benchmark result is published — 8 benchmark result file(s)
+- ✅ Every primary target quantity has a reference benchmark — covered by registered benchmarks: activity
 
 **L2 Repeatable**
 
 - ✅ Task taxonomy is complete (input, output, success, command) — 8 tasks with input, output, success condition and command
-- ✅ Benchmarks from >= 2 independent model families — benchmarked families: ['mace', 'orb', 'sevenn']
+- ✅ Benchmarks from >= 2 independent model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
 - ⬜ Screens are reproducible (inputs saved, re-runnable) — 3 screen file(s); input structures saved: False
 - ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
 
@@ -156,7 +159,124 @@ holds, computed from files in this repository (results, submissions, evidence le
 - ⬜ Someone outside the maintainers submitted a claim — 0 revealed submission(s) by non-maintainers
 - ⬜ At least one claim is lab-confirmed (DOI) — 0 DOI-backed lab confirmation(s)
 - ⬜ >= 3 independent reproductions — 0 independent reproducer(s)
-- ✅ >= 3 model families on the leaderboard — 3 model families on the leaderboard
+- ✅ >= 3 model families on the leaderboard — 5 model families on the leaderboard
+- ⬜ Cost per run (GPU energy) is reported — no pipeline run with a GPU energy figure yet
+
+**L5 Commoditized**
+
+- ⬜ >= 3 independent labs confirmed claims — 0 independent lab(s) confirmed claims
+- ⬜ >= 2 independent verifier implementations — 0 independent re-implementation(s) of the checker
+- ⬜ >= 10 external submissions — 0 external submissions (need 10)
+- ⬜ >= 2 independent operators run the pipeline — 0 independent operator(s) run the pipeline
+
+## capacitor: L3 Automated
+
+**L1 Measurable**
+
+- ✅ Purpose and payoff are stated — Find stable, wide-gap, high-permittivity linear dielectrics that store more energy per vol
+- ✅ Versioned, immutable targets exist — dielectric_capacitor_v1 (versioned, hash-locked)
+- ✅ Reference data (the domain's 'PDB') is declared — Matbench matbench_dielectric; Materials Project DFPT permittivities; Matbench matbench_phonons; Intrinsic breakdown law
+- ✅ A benchmark result is published — 15 benchmark result file(s)
+- ✅ Every primary target quantity has a reference benchmark — every primary target quantity has a reference benchmark
+
+**L2 Repeatable**
+
+- ✅ Task taxonomy is complete (input, output, success, command) — 10 tasks with input, output, success condition and command
+- ✅ Benchmarks from >= 2 independent model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
+- ✅ Screens are reproducible (inputs saved, re-runnable) — 5 screen file(s); input structures saved: True
+- ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
+
+**L3 Automated**
+
+- ✅ >= 80 % of computational tasks run without a human — 89% of computational tasks automated
+- ✅ An end-to-end automated run is on record — 2 successful end-to-end `ttp-arena run` record(s) in the ledger
+- ✅ Lean + Python verification covers every target — Lean kernel + independent Python checker cover every target
+- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 3 model(s)
+
+**L4 Industrialized**
+
+- ⬜ Someone outside the maintainers submitted a claim — 0 revealed submission(s) by non-maintainers
+- ⬜ At least one claim is lab-confirmed (DOI) — 0 DOI-backed lab confirmation(s)
+- ⬜ >= 3 independent reproductions — 0 independent reproducer(s)
+- ✅ >= 3 model families on the leaderboard — 5 model families on the leaderboard
+- ⬜ Cost per run (GPU energy) is reported — no pipeline run with a GPU energy figure yet
+
+**L5 Commoditized**
+
+- ⬜ >= 3 independent labs confirmed claims — 0 independent lab(s) confirmed claims
+- ⬜ >= 2 independent verifier implementations — 0 independent re-implementation(s) of the checker
+- ⬜ >= 10 external submissions — 0 external submissions (need 10)
+- ⬜ >= 2 independent operators run the pipeline — 0 independent operator(s) run the pipeline
+
+## fuel_cell: L1 Measurable
+
+**L1 Measurable**
+
+- ✅ Purpose and payoff are stated — Find oxygen-reduction cathode catalysts that are more active than platinum per platinum at
+- ✅ Versioned, immutable targets exist — orr_pt_alloy_v1 (versioned, hash-locked)
+- ✅ Reference data (the domain's 'PDB') is declared — Materials Project Pt–M and Pd–M compounds; Pure-metal controls; ORR thermodynamics
+- ✅ A benchmark result is published — 20 benchmark result file(s)
+- ✅ Every primary target quantity has a reference benchmark — covered by registered benchmarks: activity, selectivity
+
+**L2 Repeatable**
+
+- ✅ Task taxonomy is complete (input, output, success, command) — 9 tasks with input, output, success condition and command
+- ✅ Benchmarks from >= 2 independent model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
+- ⬜ Screens are reproducible (inputs saved, re-runnable) — 5 screen file(s); input structures saved: False
+- ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
+
+**L3 Automated**
+
+- ✅ >= 80 % of computational tasks run without a human — 88% of computational tasks automated
+- ✅ An end-to-end automated run is on record — 2 successful end-to-end `ttp-arena run` record(s) in the ledger
+- ✅ Lean + Python verification covers every target — Lean kernel + independent Python checker cover every target
+- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 3 model(s)
+
+**L4 Industrialized**
+
+- ⬜ Someone outside the maintainers submitted a claim — 0 revealed submission(s) by non-maintainers
+- ⬜ At least one claim is lab-confirmed (DOI) — 0 DOI-backed lab confirmation(s)
+- ⬜ >= 3 independent reproductions — 0 independent reproducer(s)
+- ✅ >= 3 model families on the leaderboard — 5 model families on the leaderboard
+- ⬜ Cost per run (GPU energy) is reported — no pipeline run with a GPU energy figure yet
+
+**L5 Commoditized**
+
+- ⬜ >= 3 independent labs confirmed claims — 0 independent lab(s) confirmed claims
+- ⬜ >= 2 independent verifier implementations — 0 independent re-implementation(s) of the checker
+- ⬜ >= 10 external submissions — 0 external submissions (need 10)
+- ⬜ >= 2 independent operators run the pipeline — 0 independent operator(s) run the pipeline
+
+## insulator: L3 Automated
+
+**L1 Measurable**
+
+- ✅ Purpose and payoff are stated — Find stable, beryllium-free electrical insulators that also conduct heat well; first targe
+- ✅ Versioned, immutable targets exist — power_insulator_v1 (versioned, hash-locked)
+- ✅ Reference data (the domain's 'PDB') is declared — Room-temperature thermal conductivities; Matbench matbench_phonons; Matbench matbench_mp_gap; Intrinsic breakdown law
+- ✅ A benchmark result is published — 15 benchmark result file(s)
+- ✅ Every primary target quantity has a reference benchmark — every primary target quantity has a reference benchmark
+
+**L2 Repeatable**
+
+- ✅ Task taxonomy is complete (input, output, success, command) — 10 tasks with input, output, success condition and command
+- ✅ Benchmarks from >= 2 independent model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
+- ✅ Screens are reproducible (inputs saved, re-runnable) — 5 screen file(s); input structures saved: True
+- ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
+
+**L3 Automated**
+
+- ✅ >= 80 % of computational tasks run without a human — 89% of computational tasks automated
+- ✅ An end-to-end automated run is on record — 2 successful end-to-end `ttp-arena run` record(s) in the ledger
+- ✅ Lean + Python verification covers every target — Lean kernel + independent Python checker cover every target
+- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 3 model(s)
+
+**L4 Industrialized**
+
+- ⬜ Someone outside the maintainers submitted a claim — 0 revealed submission(s) by non-maintainers
+- ⬜ At least one claim is lab-confirmed (DOI) — 0 DOI-backed lab confirmation(s)
+- ⬜ >= 3 independent reproductions — 0 independent reproducer(s)
+- ✅ >= 3 model families on the leaderboard — 5 model families on the leaderboard
 - ⬜ Cost per run (GPU energy) is reported — no pipeline run with a GPU energy figure yet
 
 **L5 Commoditized**

@@ -1,0 +1,43 @@
+{
+  "domain": "insulator",
+  "model": "mace:medium-mpa-0",
+  "reference": "room-temperature lattice thermal conductivities (ttp_arena/reference/thermal_conductivity_300K.csv, rounded literature values); Matbench matbench_phonons (DFPT) for the phonon cutoff",
+  "metrics": {
+    "kappa_vs_experiment": {
+      "n": 19,
+      "mae_log10": 0.2722,
+      "mae_log10_ci95": [
+        0.1815,
+        0.3825
+      ],
+      "rmse_log10": 0.3498,
+      "bias_log10": -0.1066,
+      "spearman": 0.9342,
+      "pearson_r": 0.9234,
+      "frac_within_0.15log10": 0.3684,
+      "frac_within_0.3log10": 0.6842,
+      "median_ratio": 0.833
+    },
+    "phonon_last_peak_vs_dfpt": {
+      "n": 120,
+      "mae_cm1": 42.431,
+      "mae_cm1_ci95": [
+        35.6566,
+        50.2157
+      ],
+      "rmse_cm1": 58.8273,
+      "bias_cm1": -32.7947,
+      "spearman": 0.9912,
+      "pearson_r": 0.9969,
+      "frac_within_25cm1": 0.3917,
+      "frac_within_50cm1": 0.725
+    }
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 4.5,
+    "gpu_kwh": 3.354222222222222e-05,
+    "items": 139,
+    "items_per_kwh": 4144030.7
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "matbench-phonons-v1",
+  "version": 1,
+  "domain": "insulator",
+  "quantity": "last_dos_peak_cm1",
+  "unit": "cm^-1",
+  "kind": "dft",
+  "source": "Matbench matbench_phonons fold-0 test set, cells <= 8 atoms (DFPT, Petretto et al., Sci. Data 5, 180065 (2018), doi:10.1038/sdata.2018.65)",
+  "license": "CC BY 4.0",
+  "evaluator": "phonon_last_peak",
+  "covers": [
+    "phonons"
+  ],
+  "description": "Highest phonon-DOS peak of 167 crystals from DFPT; the model relaxes the structure and computes finite-displacement phonons. Benchmarks the phonon cutoff used by the breakdown-field and thermal models."
+}

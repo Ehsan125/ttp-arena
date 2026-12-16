@@ -241,6 +241,13 @@ def write_certificate(lean_dir: Path, stem: str, lean_src: str) -> Path:
     lean_dir = Path(lean_dir)
     if not (lean_dir / "lakefile.toml").exists():
         shutil.copytree(lean_template_dir(), lean_dir, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".lake", "build"))
+    else:  # keep the checker library in step with the installed package (a stale copy would check stale rules)
+        tpl = lean_template_dir()
+        for src in [tpl / "TtpArena.lean", *sorted((tpl / "TtpArena").glob("*.lean"))]:
+            dst = lean_dir / src.relative_to(tpl)
+            if not dst.exists() or dst.read_bytes() != src.read_bytes():
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(src, dst)
     (lean_dir / "Claims").mkdir(parents=True, exist_ok=True)
     path = lean_dir / "Claims" / f"{stem}.lean"
     path.write_text(lean_src, encoding="utf-8")

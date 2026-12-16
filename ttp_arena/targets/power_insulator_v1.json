@@ -1,0 +1,110 @@
+{
+  "name": "power-insulator-v1",
+  "domain": "insulator",
+  "kind": "generic",
+  "description": "Thermally conducting, beryllium-free electrical insulator for power electronics: wide band gap, high intrinsic breakdown field, lattice thermal conductivity of at least 100 W/(m K) at 300 K, thermodynamically and dynamically stable. Slack thermal conductivity and the breakdown field are re-derived in Python from committed phonon quantities; Lean checks every gate for every model.",
+  "raw": [
+    "band_gap_eV",
+    "log10_kappa_W_mK",
+    "omega_max_THz",
+    "breakdown_field_MV_per_m",
+    "e_above_hull_eV_per_atom",
+    "min_phonon_freq_meV"
+  ],
+  "gates": [
+    {
+      "gate": "wide_gap",
+      "quantity": "band_gap_eV",
+      "min": 3.5,
+      "why": "electrical insulation (PBE scale; experiment is higher)"
+    },
+    {
+      "gate": "thermal_conductivity",
+      "quantity": "log10_kappa_W_mK",
+      "min": 2.0,
+      "why": "kappa >= 100 W/(m K) at 300 K (Slack model)"
+    },
+    {
+      "gate": "breakdown_field",
+      "quantity": "breakdown_field_MV_per_m",
+      "min": 300.0,
+      "why": "intrinsic breakdown field >= 300 MV/m"
+    },
+    {
+      "gate": "thermodynamic_stability",
+      "quantity": "e_above_hull_eV_per_atom",
+      "max": 0.05,
+      "why": "plausibly synthesizable"
+    },
+    {
+      "gate": "dynamical_stability",
+      "quantity": "min_phonon_freq_meV",
+      "min": -0.5,
+      "why": "no imaginary modes at 0 K"
+    }
+  ],
+  "spreads": [
+    {
+      "quantity": "log10_kappa_W_mK",
+      "max": 0.35,
+      "why": "independent force fields agree on kappa within a factor of 2.2"
+    },
+    {
+      "quantity": "band_gap_eV",
+      "max": 0.5,
+      "why": "independent gap heads agree within 0.5 eV"
+    }
+  ],
+  "min_models": 2,
+  "forbidden_elements": [
+    "Tc",
+    "Pm",
+    "Po",
+    "At",
+    "Rn",
+    "Fr",
+    "Ra",
+    "Ac",
+    "Th",
+    "Pa",
+    "U",
+    "Np",
+    "Pu",
+    "Be",
+    "Cd",
+    "Hg",
+    "Tl",
+    "Pb",
+    "As"
+  ],
+  "lab_policy": {
+    "values": [
+      "thermal_conductivity_W_mK",
+      "dielectric_strength_kV_per_mm",
+      "log10_volume_resistivity_ohm_cm",
+      "loss_tangent_1MHz"
+    ],
+    "gates": [
+      {
+        "value": "thermal_conductivity_W_mK",
+        "min": 100.0,
+        "why": "laser flash on a dense ceramic at 25 C"
+      },
+      {
+        "value": "dielectric_strength_kV_per_mm",
+        "min": 15.0,
+        "why": "AC dielectric strength (IEC 60243-1), AlN-substrate class"
+      },
+      {
+        "value": "log10_volume_resistivity_ohm_cm",
+        "min": 13.0,
+        "why": "volume resistivity >= 1e13 ohm cm"
+      },
+      {
+        "value": "loss_tangent_1MHz",
+        "max": 0.001,
+        "why": "low dielectric loss for switching frequencies"
+      }
+    ]
+  }
+}

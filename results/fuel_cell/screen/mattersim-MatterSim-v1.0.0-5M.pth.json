@@ -1,0 +1,29 @@
+{
+  "domain": "fuel_cell",
+  "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+  "n_candidates": 40,
+  "controls_limiting_potential_V": {
+    "Pt": 0.006,
+    "Pd": 0.401,
+    "Au": -0.099,
+    "Ag": -0.013,
+    "Ir": -0.141,
+    "Rh": 0.017,
+    "Cu": 0.482
+  },
+  "controls_ddG_OH_vs_Pt_eV": {
+    "Pt": 0.0,
+    "Pd": -0.467,
+    "Au": 0.251,
+    "Ag": -0.469,
+    "Ir": -0.422,
+    "Rh": -0.7,
+    "Cu": -0.957
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 0.0,
+    "gpu_kwh": null,
+    "items": 40
+  }
+}

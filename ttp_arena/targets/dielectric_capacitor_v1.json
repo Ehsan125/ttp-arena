@@ -1,0 +1,123 @@
+{
+  "name": "dielectric-capacitor-v1",
+  "domain": "capacitor",
+  "kind": "generic",
+  "description": "High-energy-density linear dielectric for capacitors: wide band gap, high static permittivity, high intrinsic breakdown field and stored energy, thermodynamically and dynamically stable, free of lead, cadmium, arsenic, mercury, thallium and beryllium. Breakdown field (Kim law) and energy density are re-derived in Python from the committed gap, phonon cutoff and permittivity; Lean checks every gate for every model.",
+  "raw": [
+    "band_gap_eV",
+    "log10_eps_r",
+    "omega_max_THz",
+    "breakdown_field_MV_per_m",
+    "energy_density_J_per_cm3",
+    "e_above_hull_eV_per_atom",
+    "min_phonon_freq_meV"
+  ],
+  "gates": [
+    {
+      "gate": "wide_gap",
+      "quantity": "band_gap_eV",
+      "min": 3.0,
+      "why": "low leakage at high field and temperature (PBE scale)"
+    },
+    {
+      "gate": "high_permittivity",
+      "quantity": "log10_eps_r",
+      "min": 1.176,
+      "why": "eps_r >= 15 (log10 15 = 1.176): beyond Al2O3 and SiO2"
+    },
+    {
+      "gate": "breakdown_field",
+      "quantity": "breakdown_field_MV_per_m",
+      "min": 400.0,
+      "why": "intrinsic breakdown field >= 400 MV/m"
+    },
+    {
+      "gate": "energy_density",
+      "quantity": "energy_density_J_per_cm3",
+      "min": 15.0,
+      "why": "intrinsic stored energy >= 15 J/cm3"
+    },
+    {
+      "gate": "thermodynamic_stability",
+      "quantity": "e_above_hull_eV_per_atom",
+      "max": 0.05,
+      "why": "plausibly synthesizable"
+    },
+    {
+      "gate": "dynamical_stability",
+      "quantity": "min_phonon_freq_meV",
+      "min": -0.5,
+      "why": "no imaginary modes at 0 K"
+    }
+  ],
+  "spreads": [
+    {
+      "quantity": "log10_eps_r",
+      "max": 0.25,
+      "why": "independent permittivity heads agree within a factor of 1.8"
+    },
+    {
+      "quantity": "band_gap_eV",
+      "max": 0.5,
+      "why": "independent gap heads agree within 0.5 eV"
+    }
+  ],
+  "min_models": 2,
+  "forbidden_elements": [
+    "Tc",
+    "Pm",
+    "Po",
+    "At",
+    "Rn",
+    "Fr",
+    "Ra",
+    "Ac",
+    "Th",
+    "Pa",
+    "U",
+    "Np",
+    "Pu",
+    "Cd",
+    "Hg",
+    "Tl",
+    "Pb",
+    "As",
+    "Be"
+  ],
+  "lab_policy": {
+    "values": [
+      "relative_permittivity_1kHz",
+      "breakdown_strength_MV_per_m",
+      "discharged_energy_density_J_per_cm3",
+      "discharge_efficiency",
+      "loss_tangent_1kHz"
+    ],
+    "gates": [
+      {
+        "value": "relative_permittivity_1kHz",
+        "min": 15.0,
+        "why": "permittivity of a dense sample"
+      },
+      {
+        "value": "breakdown_strength_MV_per_m",
+        "min": 200.0,
+        "why": "Weibull breakdown strength of real samples (below the intrinsic bound)"
+      },
+      {
+        "value": "discharged_energy_density_J_per_cm3",
+        "min": 5.0,
+        "why": "recoverable energy from unipolar D-E loops"
+      },
+      {
+        "value": "discharge_efficiency",
+        "min": 0.9,
+        "why": "linear dielectric: little hysteresis loss"
+      },
+      {
+        "value": "loss_tangent_1kHz",
+        "max": 0.01,
+        "why": "low dielectric loss"
+      }
+    ]
+  }
+}

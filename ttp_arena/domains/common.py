@@ -92,3 +92,62 @@ def add_novelty(df: pd.DataFrame, cache_dir: Path, prior_art: bool = True, conte
         except Exception:
             df["openalex_hits"] = float("nan")
     return df
+
+
+def mp_ground_states(formulas: list[str], cache_dir: Path) -> dict[str, dict]:
+    """Lowest-energy Materials Project entry per formula: {formula: {material_id, structure, band_gap, e_hull}}."""
+    cache = Path(cache_dir) / "mp_ground_states.json"
+    store = json.loads(cache.read_text()) if cache.exists() else {}
+    missing = [f for f in formulas if f not in store]
+    if missing:
+        from ..mp_data import get_mpr
+
+        with get_mpr() as mpr:
+            docs = mpr.materials.summary.search(
+                formula=missing, fields=["material_id", "formula_pretty", "structure", "band_gap", "energy_above_hull"]
+            )
+        for d in docs:
+            d = d if isinstance(d, dict) else d.model_dump()
+            f = d["formula_pretty"]
+            if f not in store or d["energy_above_hull"] < store[f]["e_hull"]:
+                st = d["structure"]
+                store[f] = {"material_id": str(d["material_id"]), "structure": st if isinstance(st, dict) else st.as_dict(),
+                            "band_gap": d["band_gap"], "e_hull": d["energy_above_hull"]}  # fmt: skip
+        cache.write_text(json.dumps(store))
+    return {f: store[f] for f in formulas if f in store}
+
+
+def mp_pool(name: str, cache_dir: Path, query: dict, keep, n: int, seed: int = 0, exclude_ids: set | None = None) -> list[dict]:
+    """A reproducible sample of Materials Project entries: `query` goes to the summary endpoint,
+    `keep(doc)` filters locally, then `n` entries are drawn with a fixed seed. Cached as JSON so a
+    screen never changes when the database grows (the pool file is part of the evidence)."""
+    import random
+
+    cache = Path(cache_dir) / f"pool_{name}.json"
+    if cache.exists():
+        return json.loads(cache.read_text())
+    from ..mp_data import get_mpr
+
+    fields = ["material_id", "formula_pretty", "band_gap", "energy_above_hull", "nsites", "elements"]
+    with get_mpr() as mpr:
+        docs = [d if isinstance(d, dict) else d.model_dump() for d in mpr.materials.summary.search(**query, fields=fields)]
+        docs = [d for d in docs if keep(d) and str(d["material_id"]) not in (exclude_ids or set())]
+        best: dict[str, dict] = {}  # one polymorph per formula: the most stable
+        for d in docs:
+            if d["formula_pretty"] not in best or d["energy_above_hull"] < best[d["formula_pretty"]]["energy_above_hull"]:
+                best[d["formula_pretty"]] = d
+        picked = sorted(best.values(), key=lambda d: str(d["material_id"]))
+        picked = random.Random(seed).sample(picked, min(n, len(picked)))
+        ids = [str(d["material_id"]) for d in picked]
+        structs = {}
+        for k in range(0, len(ids), 500):
+            for d in mpr.materials.summary.search(material_ids=ids[k : k + 500], fields=["material_id", "structure"]):
+                d = d if isinstance(d, dict) else d.model_dump()
+                st = d["structure"]
+                structs[str(d["material_id"])] = st if isinstance(st, dict) else st.as_dict()
+    out = [{"material_id": str(d["material_id"]), "formula": d["formula_pretty"], "mp_band_gap_eV": d["band_gap"],
+            "mp_e_hull": d["energy_above_hull"], "structure": structs[str(d["material_id"])]}
+           for d in picked if str(d["material_id"]) in structs]  # fmt: skip
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    cache.write_text(json.dumps(out))
+    return out

@@ -1,0 +1,42 @@
+{
+  "benchmark": "mamun2019-oh-v1",
+  "version": 1,
+  "domain": "fuel_cell",
+  "quantity": "dE_OH_eV",
+  "kind": "dft",
+  "reference_sha256": "23d9c0864a426a7b3a280e7f474fefb9c9dc591574073df9243ea82f578ce2cf",
+  "locked": true,
+  "model": "chgnet:0.3.0",
+  "family": 6,
+  "metrics": {
+    "n": 1211,
+    "n_failed": 0,
+    "unit": "eV",
+    "mae": 0.374086,
+    "mae_ci95": [
+      0.356062,
+      0.393391
+    ],
+    "rmse": 0.494056,
+    "bias": 0.349857,
+    "spearman": 0.885,
+    "pearson_r": 0.8736
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 37.6,
+    "gpu_kwh": 0.0015557387989307621,
+    "items": 1211,
+    "items_per_kwh": 778408.3
+  },
+  "certificate": {
+    "benchmark": "mamun2019-oh-v1",
+    "model": "chgnet:0.3.0",
+    "lean_file": "lean-claims/Claims/Bench_987e35e5353b.lean",
+    "n": 1211,
+    "sum_abs_micro": 453018188,
+    "certified_mae": 0.374087,
+    "python_mae": 0.374086,
+    "lean_build_ok": true
+  }
+}

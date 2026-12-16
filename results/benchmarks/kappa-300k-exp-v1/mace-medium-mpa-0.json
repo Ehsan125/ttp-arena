@@ -1,0 +1,42 @@
+{
+  "benchmark": "kappa-300k-exp-v1",
+  "version": 1,
+  "domain": "insulator",
+  "quantity": "log10_kappa_W_mK",
+  "kind": "experimental",
+  "reference_sha256": "1cb8a6d65ab2a87695a693afbb40b040aed2ade43b8e2dffc5b719b07a4a0325",
+  "locked": true,
+  "model": "mace:medium-mpa-0",
+  "family": 1,
+  "metrics": {
+    "n": 19,
+    "n_failed": 0,
+    "unit": "log10 W/(m K)",
+    "mae": 0.272237,
+    "mae_ci95": [
+      0.181463,
+      0.382489
+    ],
+    "rmse": 0.349809,
+    "bias": -0.106582,
+    "spearman": 0.9342,
+    "pearson_r": 0.9234
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 6.1,
+    "gpu_kwh": 0.00025014055555555554,
+    "items": 19,
+    "items_per_kwh": 75957.3
+  },
+  "certificate": {
+    "benchmark": "kappa-300k-exp-v1",
+    "model": "mace:medium-mpa-0",
+    "lean_file": "lean-claims/Claims/Bench_b9e4dfe98464.lean",
+    "n": 19,
+    "sum_abs_micro": 5172510,
+    "certified_mae": 0.272238,
+    "python_mae": 0.272237,
+    "lean_build_ok": true
+  }
+}

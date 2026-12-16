@@ -1,0 +1,41 @@
+{
+  "benchmark": "mp-dfpt-permittivity-v1",
+  "version": 1,
+  "domain": "capacitor",
+  "quantity": "log10_eps_r",
+  "kind": "dft",
+  "reference_sha256": "3a379d06a5e41a045ebe05356cc61bac63365deab0bdbd12c15fb0fd81294974",
+  "locked": true,
+  "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+  "family": 4,
+  "metrics": {
+    "n": 1457,
+    "n_failed": 0,
+    "unit": "log10",
+    "mae": 0.091792,
+    "mae_ci95": [
+      0.085996,
+      0.098077
+    ],
+    "rmse": 0.151087,
+    "bias": 0.002081,
+    "spearman": 0.9047,
+    "pearson_r": 0.8777
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 1.6,
+    "gpu_kwh": null,
+    "items": 1457
+  },
+  "certificate": {
+    "benchmark": "mp-dfpt-permittivity-v1",
+    "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+    "lean_file": "lean-claims/Claims/Bench_e9fd68806bc3.lean",
+    "n": 1457,
+    "sum_abs_micro": 133740878,
+    "certified_mae": 0.091792,
+    "python_mae": 0.091792,
+    "lean_build_ok": true
+  }
+}

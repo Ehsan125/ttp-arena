@@ -1,0 +1,24 @@
+{
+  "target": "dielectric-capacitor-v1",
+  "domain": "capacitor",
+  "models": [
+    "chgnet:0.3.0",
+    "mace:medium-mpa-0",
+    "mattersim:MatterSim-v1.0.0-5M.pth",
+    "orb:orb_v3_conservative_inf_mpa",
+    "sevenn:7net-mf-ompa/mpa"
+  ],
+  "n_candidates": 59,
+  "n_passing": 0,
+  "gate_failure_counts": {
+    "dynamical_stability": 72,
+    "high_permittivity": 57,
+    "energy_density": 55,
+    "thermodynamic_stability": 53,
+    "breakdown_field": 46,
+    "band_gap_eV_models_agree": 39,
+    "wide_gap": 25,
+    "log10_eps_r_models_agree": 12,
+    "independent_models": 1
+  }
+}

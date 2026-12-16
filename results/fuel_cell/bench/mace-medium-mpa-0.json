@@ -1,0 +1,29 @@
+{
+  "domain": "fuel_cell",
+  "model": "mace:medium-mpa-0",
+  "reference": "Materials Project GGA formation energies of every Pt-M and Pd-M compound on the convex hull (<= 16 sites)",
+  "note": "ORR activity (ddG_OH*) has no shipped reference yet; see docs/MATURITY.md.",
+  "metrics": {
+    "formation_energy_vs_mp": {
+      "n": 94,
+      "mae_eV_per_atom": 0.0446,
+      "mae_eV_per_atom_ci95": [
+        0.0354,
+        0.056
+      ],
+      "rmse_eV_per_atom": 0.0695,
+      "bias_eV_per_atom": 0.041,
+      "spearman": 0.9859,
+      "pearson_r": 0.9863,
+      "frac_within_0.05eV_per_atom": 0.6809,
+      "frac_within_0.1eV_per_atom": 0.9043
+    }
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 3.1,
+    "gpu_kwh": 0.00011393944444444444,
+    "items": 94,
+    "items_per_kwh": 824999.6
+  }
+}
