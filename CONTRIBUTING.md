@@ -100,7 +100,7 @@ Copy `ttp_arena/targets/na_cathode_v1.json` to a new version or chemistry, add t
 * Never edit a published commitment or a released target.
 * Report failures. A leaderboard that only shows wins is a press release.
 * Keep PRs small and focused: one model, one submission, or one fix.
-* This project is limited to energy-storage materials. Proposals that move toward toxic or
+* This project is limited to materials for energy and electronics. Proposals that move toward toxic or
   energetic compounds will be closed.
 * Be kind. See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
@@ -119,11 +119,29 @@ Tiers keep predictions and discoveries apart: computational (0), reproduction (1
 experiment or publication (3), independent lab replication (4). Experimental records that confirm a
 claim carry `--payload '{"confirms": true}'`. Never edit earlier lines; `ttp-arena ledger verify` fails.
 
-### 7. Add reference data that a domain is missing
+### 7. Contribute a benchmark (`ttp_arena/benchmark_data/`)
 
-The maturity report (`ttp-arena maturity`) lists what each domain lacks. The most valuable gap right
-now: a **DOI-backed reference for hydrogen adsorption free energies** (catalyst activity), without
-which the catalyst domain cannot reach L1.
+A benchmark is a hash-locked reference set that every model is scored against in the same way, with a
+Lean-certified score. Anyone can add one; the world can then verify every model against it. See
+[docs/BENCHMARKS.md](docs/BENCHMARKS.md) for the full format. In short:
+
+```bash
+# reference.csv: id,value (+ any inputs the evaluator needs), from a citable, openly licensed source
+ttp-arena benchmark new my-bench-v1 --domain insulator --reference my.csv \
+    --quantity log10_kappa_W_mK --unit "log10 W/(m K)" --kind experimental \
+    --source "doi:10.xxxx/yyyy" --license "CC BY 4.0" --evaluator slack_kappa \
+    --description "what is measured, how, and why it matters" --covers thermal_conductivity
+ttp-arena benchmark run my-bench-v1 --model mace:medium-mpa-0        # one result per model family
+ttp-arena benchmark certify my-bench-v1 --model mace:medium-mpa-0    # the MAE as a Lean theorem
+ttp-arena benchmark check                                            # what CI runs
+```
+
+Open a PR with the folder, the results and their `lean/` certificates. A maintainer locks it
+(`ttp-arena benchmark lock`); from then on it is immutable, and a correction is a new version. If your
+benchmark needs a new way of evaluating a model, add an `@evaluator` in `ttp_arena/benchmarks.py`.
+
+The maturity report (`ttp-arena maturity`) lists what each domain lacks: a benchmark whose `covers`
+tag matches a domain's `coverage_needs` closes that gap.
 
 ### 8. Add a whole domain
 

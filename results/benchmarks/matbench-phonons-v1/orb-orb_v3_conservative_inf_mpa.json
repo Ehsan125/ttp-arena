@@ -1,0 +1,41 @@
+{
+  "benchmark": "matbench-phonons-v1",
+  "version": 1,
+  "domain": "insulator",
+  "quantity": "last_dos_peak_cm1",
+  "kind": "dft",
+  "reference_sha256": "493cd1eb8df1e0104784c0de2b23be064cbfd3e72fdaa8cf76a11e080d7b4485",
+  "locked": true,
+  "model": "orb:orb_v3_conservative_inf_mpa",
+  "family": 2,
+  "metrics": {
+    "n": 167,
+    "n_failed": 0,
+    "unit": "cm^-1",
+    "mae": 39.295665,
+    "mae_ci95": [
+      34.833791,
+      44.173262
+    ],
+    "rmse": 49.838763,
+    "bias": -34.15837,
+    "spearman": 0.9959,
+    "pearson_r": 0.9981
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 589.1,
+    "gpu_kwh": null,
+    "items": 167
+  },
+  "certificate": {
+    "benchmark": "matbench-phonons-v1",
+    "model": "orb:orb_v3_conservative_inf_mpa",
+    "lean_file": "lean-claims/Claims/Bench_08a65f9d83cd.lean",
+    "n": 167,
+    "sum_abs_micro": 6562376076,
+    "certified_mae": 39.295666,
+    "python_mae": 39.295665,
+    "lean_build_ok": true
+  }
+}

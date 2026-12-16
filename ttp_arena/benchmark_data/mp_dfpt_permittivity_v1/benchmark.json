@@ -1,0 +1,15 @@
+{
+  "name": "mp-dfpt-permittivity-v1",
+  "version": 1,
+  "domain": "capacitor",
+  "quantity": "log10_eps_r",
+  "unit": "log10",
+  "kind": "dft",
+  "source": "Materials Project DFPT dielectric tensors, eps_total = eps_inf + eps_ionic (Petousis et al., Sci. Data 4, 160134 (2017))",
+  "license": "CC BY 4.0 (Materials Project data)",
+  "evaluator": "head:permittivity",
+  "covers": [
+    "permittivity"
+  ],
+  "description": "log10 of the static permittivity of 1,457 Materials Project crystals held out from training (Matbench-style fold 0 of the 7,281 entries with 1 <= eps_total <= 300). Inputs need a free MP API key once."
+}

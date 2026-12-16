@@ -1,0 +1,31 @@
+{
+  "domain": "fuel_cell",
+  "model": "chgnet:0.3.0",
+  "n_candidates": 40,
+  "controls_limiting_potential_V": {
+    "Pt": -0.571,
+    "Pd": -0.399,
+    "Au": -0.96,
+    "Ag": -0.393,
+    "Ir": -0.404,
+    "Rh": -0.088,
+    "Cu": 0.012,
+    "Ni": -0.112
+  },
+  "controls_ddG_OH_vs_Pt_eV": {
+    "Pt": 0.0,
+    "Pd": 0.028,
+    "Au": 0.541,
+    "Ag": -0.316,
+    "Ir": -0.4,
+    "Rh": -0.413,
+    "Cu": -0.581,
+    "Ni": -0.539
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 0.0,
+    "gpu_kwh": null,
+    "items": 40
+  }
+}

@@ -16,7 +16,8 @@ from ttp_arena.commit import commit
 from ttp_arena.target import builtin_targets, load_target
 
 LEAN = lean_template_dir()
-GENERIC_TARGETS = ["her_saa_v1", "pv_absorber_v1", "sc_conventional_v1", "sc_phonon_prescreen_v1"]
+GENERIC_TARGETS = ["her_saa_v1", "pv_absorber_v1", "sc_conventional_v1", "sc_phonon_prescreen_v1",
+                   "dielectric_capacitor_v1", "power_insulator_v1", "orr_pt_alloy_v1"]
 
 
 # ----------------------------------------------------------------------------- targets and Lean sync
@@ -38,7 +39,7 @@ def test_every_generic_target_is_well_formed():
         ti = generic.target_to_ints(t)
         assert t["min_models"] >= 2 and ti["nRaw"] == len(t["raw"])
         assert all(q["den"] > 0 for q in ti["quantities"])
-        assert t["domain"] in {"superconductor", "semiconductor", "catalyst"}
+        assert t["domain"] in {"superconductor", "semiconductor", "catalyst", "capacitor", "fuel_cell", "insulator"}
 
 
 def test_lean_ships_generic_checker_and_example():
@@ -213,7 +214,7 @@ def test_domains_declare_every_layer():
     from ttp_arena.domains import all_domains, domain_of_target
 
     ds = all_domains()
-    assert set(ds) >= {"battery", "superconductor", "semiconductor", "catalyst"}
+    assert set(ds) >= {"battery", "superconductor", "semiconductor", "catalyst", "capacitor", "fuel_cell", "insulator"}
     for name, d in ds.items():
         assert d.purpose and d.payoff and len(d.tasks) >= 3 and d.observables and d.reference_data
         assert d.targets and all(domain_of_target(load_target(t)) == name for t in d.targets)

@@ -1,0 +1,41 @@
+{
+  "benchmark": "kappa-300k-exp-v1",
+  "version": 1,
+  "domain": "insulator",
+  "quantity": "log10_kappa_W_mK",
+  "kind": "experimental",
+  "reference_sha256": "1cb8a6d65ab2a87695a693afbb40b040aed2ade43b8e2dffc5b719b07a4a0325",
+  "locked": true,
+  "model": "sevenn:7net-mf-ompa/mpa",
+  "family": 3,
+  "metrics": {
+    "n": 19,
+    "n_failed": 0,
+    "unit": "log10 W/(m K)",
+    "mae": 0.226943,
+    "mae_ci95": [
+      0.162833,
+      0.296793
+    ],
+    "rmse": 0.271034,
+    "bias": -0.022654,
+    "spearman": 0.9526,
+    "pearson_r": 0.957
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 7.7,
+    "gpu_kwh": null,
+    "items": 19
+  },
+  "certificate": {
+    "benchmark": "kappa-300k-exp-v1",
+    "model": "sevenn:7net-mf-ompa/mpa",
+    "lean_file": "lean-claims/Claims/Bench_9900c7ac0497.lean",
+    "n": 19,
+    "sum_abs_micro": 4311911,
+    "certified_mae": 0.226943,
+    "python_mae": 0.226943,
+    "lean_build_ok": true
+  }
+}

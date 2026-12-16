@@ -1,0 +1,136 @@
+{
+  "name": "orr-pt-alloy-v1",
+  "domain": "fuel_cell",
+  "kind": "generic",
+  "description": "Oxygen-reduction cathode for PEM fuel cells: binds OH* 0.05-0.30 eV more weakly than Pt(111) with the same model (top of the ORR volcano), selective for the 4-electron path, with a stable skin and a stable alloy. ddG_OH* is re-derived in Lean from four raw slab energies and dG_O* from raw slab and molecule energies.",
+  "raw": [
+    "e_slab_eV",
+    "e_slab_OH_eV",
+    "e_ref_slab_eV",
+    "e_ref_slab_OH_eV",
+    "e_slab_O_eV",
+    "e_H2O_eV",
+    "e_H2_eV",
+    "skin_segregation_eV",
+    "formation_energy_eV_per_atom"
+  ],
+  "quantities": [
+    {
+      "name": "ddG_OH_vs_Pt_eV",
+      "terms": {
+        "e_slab_OH_eV": 1,
+        "e_slab_eV": -1,
+        "e_ref_slab_OH_eV": -1,
+        "e_ref_slab_eV": 1
+      },
+      "unit": "eV",
+      "why": "[E(OH*)-E(*)] - [E_Pt(OH*)-E_Pt(*)]: H2O/H2 references and ZPE-TS corrections cancel"
+    },
+    {
+      "name": "dG_O_eV",
+      "terms": {
+        "e_slab_O_eV": 1,
+        "e_slab_eV": -1,
+        "e_H2O_eV": -1,
+        "e_H2_eV": 1
+      },
+      "const": 0.05,
+      "unit": "eV",
+      "why": "dG_O* = E(O*) - E(*) - [E(H2O) - E(H2)] + 0.05 eV (Norskov 2004)"
+    },
+    {
+      "name": "skin_segregation_eV",
+      "terms": {
+        "skin_segregation_eV": 1
+      },
+      "unit": "eV"
+    },
+    {
+      "name": "formation_energy_eV_per_atom",
+      "terms": {
+        "formation_energy_eV_per_atom": 1
+      },
+      "unit": "eV/atom"
+    }
+  ],
+  "gates": [
+    {
+      "gate": "activity",
+      "quantity": "ddG_OH_vs_Pt_eV",
+      "min": 0.05,
+      "max": 0.3,
+      "why": "weaker OH* binding than Pt, but not past the volcano top"
+    },
+    {
+      "gate": "selectivity_4e",
+      "quantity": "dG_O_eV",
+      "max": 3.02,
+      "why": "O-O scission beats H2O2 release (3.52 eV) by at least 0.5 eV"
+    },
+    {
+      "gate": "skin_stability",
+      "quantity": "skin_segregation_eV",
+      "max": 0.0,
+      "why": "the pure skin is the stable termination"
+    },
+    {
+      "gate": "alloy_stability",
+      "quantity": "formation_energy_eV_per_atom",
+      "max": 0.0,
+      "why": "the ordered alloy is stable against its elements"
+    }
+  ],
+  "spreads": [
+    {
+      "quantity": "ddG_OH_vs_Pt_eV",
+      "max": 0.15,
+      "why": "models must agree on OH* binding relative to Pt"
+    }
+  ],
+  "min_models": 2,
+  "forbidden_elements": [
+    "Tc",
+    "Pm",
+    "Po",
+    "At",
+    "Rn",
+    "Fr",
+    "Ra",
+    "Ac",
+    "Th",
+    "Pa",
+    "U",
+    "Np",
+    "Pu"
+  ],
+  "lab_policy": {
+    "values": [
+      "mass_activity_A_per_mg_PGM",
+      "specific_activity_mA_per_cm2",
+      "mass_activity_loss_30k_cycles",
+      "h2o2_yield"
+    ],
+    "gates": [
+      {
+        "value": "mass_activity_A_per_mg_PGM",
+        "min": 0.44,
+        "why": "US DOE target at 0.9 V iR-free"
+      },
+      {
+        "value": "specific_activity_mA_per_cm2",
+        "min": 0.72,
+        "why": "US DOE target at 0.9 V iR-free"
+      },
+      {
+        "value": "mass_activity_loss_30k_cycles",
+        "max": 0.4,
+        "why": "US DOE durability target (30,000 cycles 0.6-0.95 V)"
+      },
+      {
+        "value": "h2o2_yield",
+        "max": 0.05,
+        "why": "4-electron selectivity (RRDE at 0.6 V)"
+      }
+    ]
+  }
+}

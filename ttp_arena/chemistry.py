@@ -30,7 +30,12 @@ OX_RANGE: dict[str, tuple[int, int]] = {
 
 # Model families, numbered for the Lean checker. Two results count as independent
 # only if they come from different families.
-MODEL_FAMILY_ID: dict[str, int] = {"mace": 1, "orb": 2, "sevenn": 3, "mattersim": 4, "uma": 5}
+# Elements the Materials Project computes with GGA+U in oxides and fluorides. Potentials trained on MP
+# data learn the +U energy scale whenever O is near these metals, so O-containing adsorbates on their
+# metallic surfaces fall outside the training distribution (measured: benchmark mamun2019-o-v1).
+MP_PLUS_U_ELEMENTS = frozenset({"Co", "Cr", "Fe", "Mn", "Mo", "Ni", "V", "W"})
+
+MODEL_FAMILY_ID: dict[str, int] = {"mace": 1, "orb": 2, "sevenn": 3, "mattersim": 4, "uma": 5, "chgnet": 6}
 
 
 def supported(comp: Composition) -> bool:

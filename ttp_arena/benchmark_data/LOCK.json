@@ -1,0 +1,11 @@
+{
+  "kappa_300k_exp_v1": "1cb8a6d65ab2a87695a693afbb40b040aed2ade43b8e2dffc5b719b07a4a0325",
+  "mamun2019_h_v1": "ddb3c2d5dba05ea901381a40bf5435a3b4a11cbcdea1a46464e67944b4c004d2",
+  "mamun2019_o_v1": "9ad462fe06c651257e3065327323c0841a8f8ebef3cbc6f79a8e36ffe2dc452e",
+  "mamun2019_oh_v1": "23d9c0864a426a7b3a280e7f474fefb9c9dc591574073df9243ea82f578ce2cf",
+  "matbench_dielectric_v1": "65853891389f1a24ea1d30ad3cb649736d489d211655718a422c7a702cdfc490",
+  "matbench_mp_gap_v1": "cf224e40f6ad28a35526a8b4135e1edd1fea1f73085364ec8b5fc4ce4ef9f5a8",
+  "matbench_phonons_v1": "493cd1eb8df1e0104784c0de2b23be064cbfd3e72fdaa8cf76a11e080d7b4485",
+  "mp_dfpt_permittivity_v1": "3a379d06a5e41a045ebe05356cc61bac63365deab0bdbd12c15fb0fd81294974",
+  "mp_pt_pd_formation_v1": "5dcc49d14ede75c50f39737011d39502db60f51bbc360fd801dd481931da30eb"
+}

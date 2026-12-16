@@ -1,0 +1,41 @@
+{
+  "benchmark": "matbench-mp-gap-v1",
+  "version": 1,
+  "domain": "semiconductor",
+  "quantity": "band_gap_eV",
+  "kind": "dft",
+  "reference_sha256": "cf224e40f6ad28a35526a8b4135e1edd1fea1f73085364ec8b5fc4ce4ef9f5a8",
+  "locked": true,
+  "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+  "family": 4,
+  "metrics": {
+    "n": 21223,
+    "n_failed": 0,
+    "unit": "eV",
+    "mae": 0.183005,
+    "mae_ci95": [
+      0.178641,
+      0.187475
+    ],
+    "rmse": 0.375825,
+    "bias": 0.008949,
+    "spearman": 0.9267,
+    "pearson_r": 0.9719
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 14.4,
+    "gpu_kwh": null,
+    "items": 21223
+  },
+  "certificate": {
+    "benchmark": "matbench-mp-gap-v1",
+    "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+    "lean_file": "lean-claims/Claims/Bench_88f6bb7cf3c0.lean",
+    "n": 21223,
+    "sum_abs_micro": 3883906259,
+    "certified_mae": 0.183005,
+    "python_mae": 0.183005,
+    "lean_build_ok": true
+  }
+}

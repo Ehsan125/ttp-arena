@@ -27,6 +27,12 @@ DFT_NOTES = {
     "lambda and omega_log. Commit lambda and mu* with `--evidence` and re-run the screen.",
     "semiconductor": "Relax (MPRelaxSet), then an HSE06 band gap (MPHSEBSSet) and effective masses.",
     "catalyst": "Slab + adsorbate relaxations with RPBE or BEEF-vdW, same slab model as the screen; report dG_H* and dE_CO*.",
+    "capacitor": "Relax (MPRelaxSet), then DFPT (LEPSILON = .TRUE., IBRION = 8) for eps_inf, eps_ionic and Born charges; "
+    "HSE06 band gap; phonon cutoff from the same DFPT run. Report eps_total, E_g and omega_max.",
+    "insulator": "Relax (MPRelaxSet), then second- and third-order force constants (phonopy + phono3py, or ShengBTE) and the "
+    "Boltzmann-transport lattice thermal conductivity at 300 K; HSE06 band gap.",
+    "fuel_cell": "Skin slab (same 2x2x4 cell as the screen) + O*, OH*, OOH* with RPBE or BEEF-vdW and implicit solvation; "
+    "Pt(111) reference in the same setup; report dG_O*, dG_OH*, dG_OOH* and ddG_OH* vs Pt.",
 }
 
 

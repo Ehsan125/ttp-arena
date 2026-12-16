@@ -3,8 +3,7 @@
 > We don't want to be the people who discover every material. We want to build the infrastructure
 > that allows anyone, anywhere, to discover materials, and prove that those discoveries are real.
 
-TTP Arena is inspired by Alex Wissner-Gross's *Solve Everything* ([solveeverything.org](https://www.solveeverything.org)):
-a problem is not solved when an AI can do it once. It is solved when the whole process becomes
+TTP Arena starts from one idea: a problem is not solved when an AI can do it once. It is solved when the whole process becomes
 measurable, repeatable, reliable, scalable and, eventually, cheap enough to run like a utility.
 This document maps that framework onto code. Every concept below corresponds to a module or command
 you can run, and two commands audit it per domain:
@@ -37,7 +36,7 @@ verification system.
 
 | Contributor | Contributes | Uses |
 |---|---|---|
-| AI researchers | prediction models (`calculators.py`, `heads.py`) | `bench`, leaderboards |
+| AI researchers | prediction models (`calculators.py`, `heads.py`, `train-head`) | `bench`, leaderboards |
 | Materials scientists | candidates and generators | `screen`, `registry`, `commit` |
 | GPU contributors | compute | `run`, `reproduce`, energy logs |
 | Computational scientists | DFT / DFPT / EPW checks | `ledger add --kind dft`, `actuate` work orders |
@@ -53,11 +52,12 @@ experimental evidence and reproducible discoveries.
 ┌─────────────────────────────────────────── TTP Core ───────────────────────────────────────────┐
 │ Candidate registry · Benchmarking · Commit protocol · Evidence ledger · Reproducibility ·       │
 │ Leaderboards · Lean 4 + Python dual verification · Governance · Maturity & stack audits        │
-└───────────────┬───────────────────┬────────────────────┬────────────────────┬───────────────────┘
-        Battery plugin    Superconductor plugin   Semiconductor plugin    Catalyst plugin    … your plugin
-        voltage, capacity  Tc, pressure,          band gap, mobility,     activity,          (`ttp-arena new-domain`)
-        stability, swelling critical field/current stability             selectivity, stability
-┌───────────────┴───────────────────┴────────────────────┴────────────────────┴───────────────────┐
+└──────┬────────────┬─────────────┬─────────────┬────────────┬────────────┬────────────┬─────────┘
+    Battery    Superconductor Semiconductor  Catalyst    Capacitor   Fuel cell   Insulator   … your plugin
+    voltage,   Tc, pressure,  band gap,      activity,   ε_r, E_b,   ORR activity gap, κ, E_b,  (`ttp-arena
+    capacity,  Hc2, Jc        mobility,      selectivity energy      selectivity, stability   new-domain`)
+    swelling                  stability      stability   density     durability
+┌──────┴────────────┴─────────────┴─────────────┴────────────┴────────────┴────────────┴─────────┐
 │ Shared scientific evidence infrastructure                                                       │
 │ Computational results · Experimental data · DOI-backed publications · Independent lab records   │
 └─────────────────────────────────────────────────────────────────────────────────────────────────┘
@@ -73,14 +73,17 @@ experimental evidence and reproducible discoveries.
 | Leaderboards | `leaderboard.py`, per domain, primary metric + CI | `ttp-arena leaderboard` |
 | Dual verification | `TtpArena/Basic.lean` (battery), `TtpArena/Generic.lean` (all other domains), Python mirrors | `ttp-arena certify`, `check` |
 
-### The four built-in domains
+### The seven built-in domains
 
 | Domain | Properties | Models (one virtualenv per family on the RTX 4090 box) | What the models cannot decide (committed evidence or lab) |
 |---|---|---|---|
 | **Battery** (first application) | voltage, capacity, stability, swelling | MACE-MPA-0, Orb v3 conservative, SevenNet-MF-OMPA as uMLIPs | kinetics; final truth is a coin cell |
 | **Superconductor** | Tc, pressure, critical field, critical current | the same uMLIPs as **phonon engines** (finite-displacement force constants → θ_D, ω_log, dynamical stability; relaxation under pressure) | electron–phonon coupling λ (DFPT/EPW), Hc2 and Jc (lab) |
 | **Semiconductor** | band gap, mobility, stability | **band-gap heads**: MLPs trained on frozen MACE / Orb / SevenNet features (Matbench `mp_gap`), plus the same backbones for hull and phonons | mobility (lab Hall measurement), HSE-level gaps |
-| **Catalyst** | activity, selectivity, stability | uMLIPs on fcc(111) slabs: ΔG_H\*, ΔE_CO\*, substitution and segregation energies; UMA (OC20 task) recommended as catalysis specialist | solvent, field and coverage effects; activity reference data (open contribution) |
+| **Catalyst** | activity, selectivity, stability | uMLIPs on fcc(111) slabs: ΔG_H\*, ΔE_CO\*, substitution and segregation energies; UMA (OC20 task) recommended as catalysis specialist | solvent, field and coverage effects; H\* calibrated on Mamun et al. (DFT, not measured activity) |
+| **Capacitor** | permittivity, breakdown field, energy density, stability | **dielectric heads** per family (refractive index on Matbench `dielectric`, ε_total on MP DFPT, band gap) on frozen MACE / Orb / SevenNet / CHGNet / MatterSim features; the same backbones for phonons (ω_max) and hull; intrinsic breakdown from the Kim–Pilania–Ramprasad law | ferroelectric/anharmonic ε, dielectric loss, extrinsic breakdown (lab) |
+| **Fuel cell** | ORR activity, 4e⁻ selectivity, skin and alloy stability | five uMLIP families on Pt-/Pd-skin L1₂ alloy slabs: ΔΔG_OH\* vs Pt with the same model, ΔG_O\*, ΔG_OOH\*, U_L, segregation and formation energies | solvent, potential and coverage effects; nanoparticle shape; MP-trained potentials fail for O/OH near GGA+U metals (measured, recheck refuses them) |
+| **Insulator** | band gap, breakdown field, thermal conductivity, stability | band-gap heads + **phonons at three volumes** per family: θ_D, Grüneisen γ, Slack κ(300 K); MatterSim (finite-T training) and CHGNet join the three original families | κ beyond the Slack model (phono3py/BTE work orders), extrinsic breakdown (lab) |
 
 Every domain is a `Domain` object (`ttp_arena/domains/base.py`) that declares the layers of the
 stack below. Third parties publish their own domain through the `ttp_arena.domains` entry point.
@@ -97,7 +100,7 @@ stack below. Third parties publish their own domain through the `ttp_arena.domai
 | 6 | Actuation | the hands | `actuate`: DFT input decks, lab protocols, lab-report templates, pre-registration text; `run` executes the whole funnel |
 | 5 | Model Layer | the brain | uMLIP registry (`calculators.py`), property heads (`heads.py`), phonons (`phonons.py`), surfaces (`surfaces.py`), committee of independent families |
 | 4 | Targeting System | the harness | versioned targets with worst-case gates, benchmarks with controls, pre-registration, agreement (spread) gates, lab policies fixed in advance |
-| 3 | Observability | the eyes | declared observables and reference datasets, GPU energy per run, relaxation and phonon caches, result JSONs, evidence ledger |
+| 3 | Observability | the eyes | declared observables, the hash-locked benchmark registry (`ttp_arena/benchmark_data/`, Lean-certified scores, `coverage_needs`/`covers` tags), GPU energy per run, relaxation and phonon caches, result JSONs, evidence ledger |
 | 2 | Task Taxonomy | the map | `Domain.tasks`: input, output, success condition and command for every unit of work |
 | 1 | Purpose and Payoff | the goal | `Domain.purpose` / `payoff`; e.g. "find Co- and Li-free Na cathodes that store grid electricity more cheaply" |
 
@@ -112,7 +115,7 @@ continuously → align funding and accountability → distribute and maintain as
 | L0 Ill-posed | we don't agree what success means | does everything intuitively | none | (start) |
 | L1 Measurable | we can measure performance | performs and measures | scorekeeper | purpose, locked targets, declared reference data, a published benchmark covering every primary target quantity |
 | L2 Repeatable | we know how to do it consistently | follows SOPs | assistant | complete task taxonomy, benchmarks from ≥ 2 model families, reproducible screens, lab protocol fixed in advance |
-| L3 Automated | AI executes most routine tasks | supervisor and exception handler | primary executor | ≥ 80 % of computational tasks automated (the book's illustrative threshold), an end-to-end `run` on record, Lean + Python verification, red-team reports for ≥ 2 models |
+| L3 Automated | AI executes most routine tasks | supervisor and exception handler | primary executor | ≥ 80 % of computational tasks automated (an illustrative threshold), an end-to-end `run` on record, Lean + Python verification, red-team reports for ≥ 2 models |
 | L4 Industrialized | verified outcomes, economically, at scale | architect and auditor | delivers verified outcomes | external submissions, a DOI-backed lab confirmation, ≥ 3 independent reproductions, ≥ 3 families on the leaderboard, cost per run reported |
 | L5 Commoditized | a widely available utility | consumer, governor, purpose-setter | invisible utility | ≥ 3 independent labs, ≥ 2 independent verifier implementations, ≥ 10 external submissions, ≥ 2 independent operators |
 
@@ -135,13 +138,13 @@ need for real synthesis may keep some domains below it.
 AlphaFold's lesson is not its network; it is the process that made the breakthrough possible.
 Four ingredients came first, then scaled computation:
 
-| Ingredient | AlphaFold | Battery | Superconductor | Semiconductor | Catalyst |
-|---|---|---|---|---|---|
-| 1. Purpose | structure from sequence | cheap Na cathodes | high-Tc conventional SC at ambient pressure | lead-free PV absorber | Pt-lean HER catalyst |
-| 2. Task taxonomy | sequence in, coordinates out | structures in, V / capacity / ΔV / E_hull out | structure in, phonons / Tc out | structure in, gap / E_hull out | slab in, ΔG_H\* / ΔE_CO\* out |
-| 3. Observability (the **PDB**) | Protein Data Bank | MP Na electrodes, experimental voltages | Kittel Debye temperatures, known SC controls | Matbench `mp_gap` (106k), MP gaps | experimental lattice constants, pure-metal controls |
-| 4. Targeting (the **CASP**) | blind, independent evaluation | pre-registered, Lean-checked gates; lab policy | same | same | same |
-| Then: models + compute | Evoformer on TPUs | 3 uMLIP families on one GPU | uMLIPs as phonon engines | heads on frozen uMLIPs | uMLIPs on slabs |
+| Ingredient | AlphaFold | Battery | Superconductor | Semiconductor | Catalyst | Capacitor | Fuel cell | Insulator |
+|---|---|---|---|---|---|---|---|---|
+| 1. Purpose | structure from sequence | cheap Na cathodes | high-Tc conventional SC at ambient pressure | lead-free PV absorber | Pt-lean HER catalyst | high-energy-density, lead-free capacitor dielectric | Pt-lean ORR cathode | Be-free, heat-conducting power insulator |
+| 2. Task taxonomy | sequence in, coordinates out | structures in, V / capacity / ΔV / E_hull out | structure in, phonons / Tc out | structure in, gap / E_hull out | slab in, ΔG_H\* / ΔE_CO\* out | structure in, ε / E_g / ω_max / E_b / U out | skin slab in, ΔΔG_OH\* / ΔG_O\* / U_L out | structure in, E_g / γ / κ / E_b out |
+| 3. Observability (the **PDB**) | Protein Data Bank | MP Na electrodes, experimental voltages | Kittel Debye temperatures, known SC controls | Matbench `mp_gap` (106k), MP gaps | experimental lattice constants, pure-metal controls | Matbench `dielectric`, MP DFPT ε (7k), Matbench `phonons` | MP Pt–M / Pd–M formation energies, Mamun et al. OH\*/O\* (6.9k DFT reactions) | measured κ(300 K) of 19 crystals, Matbench `phonons` |
+| 4. Targeting (the **CASP**) | blind, independent evaluation | pre-registered, Lean-checked gates; lab policy | same | same | same | same | same | same |
+| Then: models + compute | Evoformer on TPUs | 3 uMLIP families on one GPU | uMLIPs as phonon engines | heads on frozen uMLIPs | uMLIPs on slabs | 5 families: dielectric heads + phonons | 5 uMLIP families on alloy slabs | 5 families: quasi-harmonic phonons |
 
 `ttp-arena alphafold --domain D` prints this mapping for any domain, including plugins.
 
@@ -149,7 +152,7 @@ Four ingredients came first, then scaled computation:
 
 1. **The first box: define the purpose.** "Better batteries" becomes a versioned target with numbers (`na-cathode-v1`).
 2. **The requirements: task taxonomy.** The target becomes specific properties and computational tasks (`Domain.tasks`).
-3. **The sensors: observability.** Reference datasets, controls in every screen, energy logs, the evidence ledger.
+3. **The sensors: observability.** An open benchmark registry anyone can extend (every score a Lean theorem), controls in every screen, energy logs, the evidence ledger.
 4. **The standard winter test: targeting.** Thresholds are fixed *before* evaluating any design and never edited afterwards (`LOCK.json`, pre-registration). Nobody grades their own homework.
 5. **The improvements: models and compute.** Several independent model families, compared on public benchmarks.
 6. **The production design: reproducibility.** Commitments, saved structures, packs and certificates let a stranger rebuild the result.
@@ -193,7 +196,7 @@ open evidence, open code.
 
 ## 8. The argument in five steps
 
-| Stage | Solve Everything | TTP Arena |
+| Stage | The general framework | TTP Arena |
 |---|---|---|
 | Hypothesis | expertise can be industrialized if work becomes measurable, decomposable and executable | AI can accelerate materials discovery |
 | Thesis | build the Industrial Intelligence Stack | build a system that verifies AI-generated discoveries |
@@ -211,8 +214,8 @@ open evidence, open code.
 
 | Horizon | Milestones |
 |---|---|
-| 2026–2027 | battery at L3 with external submissions; superconductor, semiconductor and catalyst benchmarks from ≥ 3 families; λ evidence pipeline (EPW work orders); a DOI-backed catalyst activity reference; first community plugin |
-| 2028–2029 | first lab-confirmed claims (L4 battery); independent verifier re-implementation; solid electrolytes and thermoelectrics plugins; outcome bounties paid against Lean predicates |
+| 2026–2027 | battery at L3 with external submissions; benchmarks from ≥ 5 families in every domain; λ evidence pipeline (EPW work orders); DOI-backed HER and ORR activity references; DFPT permittivity and BTE thermal-conductivity evidence for capacitor and insulator hits; first community plugin |
+| 2028–2029 | first lab-confirmed claims (L4 battery); independent verifier re-implementation; solid-oxide fuel-cell electrolytes, solid electrolytes and thermoelectrics plugins; outcome bounties paid against Lean predicates |
 | 2030–2032 | several independent operators and labs per domain (L4 across domains); self-driving-lab actuation through the work-order format; generative models as first-class candidate sources |
 | 2033–2035 | a widely adopted, interoperable verification utility (L5 where physics and regulation allow): any claim of an AI-discovered material arrives with a TTP commitment, certificate and evidence trail |
 

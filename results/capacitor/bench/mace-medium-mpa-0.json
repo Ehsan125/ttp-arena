@@ -1,0 +1,56 @@
+{
+  "domain": "capacitor",
+  "model": "mace:medium-mpa-0",
+  "reference": "Matbench matbench_dielectric and Materials Project DFPT permittivities (fold-0 test sets, never trained on); Matbench matbench_phonons (DFPT last phonon-DOS peak, fold-0 test set, cells <= 8 atoms)",
+  "metrics": {
+    "refractive_index_vs_dfpt": {
+      "n": 953,
+      "mae_n": 0.177,
+      "mae_n_ci95": [
+        0.1336,
+        0.2328
+      ],
+      "rmse_n": 0.7909,
+      "bias_n": 0.0137,
+      "spearman": 0.9718,
+      "pearson_r": 0.7235,
+      "frac_within_0.1n": 0.7377,
+      "frac_within_0.25n": 0.8825
+    },
+    "log10_permittivity_vs_dfpt": {
+      "n": 1457,
+      "mae_log10": 0.0955,
+      "mae_log10_ci95": [
+        0.0894,
+        0.1023
+      ],
+      "rmse_log10": 0.158,
+      "bias_log10": -0.0239,
+      "spearman": 0.8917,
+      "pearson_r": 0.8679,
+      "frac_within_0.1log10": 0.7117,
+      "frac_within_0.2log10": 0.8861
+    },
+    "phonon_last_peak_vs_dfpt": {
+      "n": 120,
+      "mae_cm1": 42.4495,
+      "mae_cm1_ci95": [
+        35.687,
+        50.2241
+      ],
+      "rmse_cm1": 58.8308,
+      "bias_cm1": -32.8131,
+      "spearman": 0.9912,
+      "pearson_r": 0.9969,
+      "frac_within_25cm1": 0.3917,
+      "frac_within_50cm1": 0.725
+    }
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 432.6,
+    "gpu_kwh": 0.012593514722222221,
+    "items": 120,
+    "items_per_kwh": 9528.7
+  }
+}

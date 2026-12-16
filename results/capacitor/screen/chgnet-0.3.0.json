@@ -1,0 +1,89 @@
+{
+  "domain": "capacitor",
+  "model": "chgnet:0.3.0",
+  "n_candidates": 74,
+  "control_log10_eps_mae": null,
+  "heads": {
+    "band_gap": {
+      "model": "chgnet:0.3.0",
+      "property": "band_gap_eV (PBE, Materials Project)",
+      "column": "band_gap_eV",
+      "unit": "eV",
+      "dataset": "matbench_mp_gap",
+      "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on a seeded subset of the other folds, tested on fold 0",
+      "n_train": 30000,
+      "n_test": 21223,
+      "val_mae": 0.2277,
+      "test_metrics": {
+        "n": 21223,
+        "mae_eV": 0.2384,
+        "mae_eV_ci95": [
+          0.233,
+          0.2443
+        ],
+        "rmse_eV": 0.482,
+        "bias_eV": 0.0222,
+        "spearman": 0.902,
+        "pearson_r": 0.9542,
+        "frac_within_0.3eV": 0.7424,
+        "frac_within_0.5eV": 0.8476
+      }
+    },
+    "refractive_index": {
+      "model": "chgnet:0.3.0",
+      "property": "refractive index n (DFPT, Petousis et al. via Matbench); eps_inf = n^2",
+      "column": "refractive_index",
+      "unit": "n",
+      "dataset": "matbench_dielectric",
+      "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+      "n_train": 3811,
+      "n_test": 953,
+      "val_mae": 0.3107,
+      "test_metrics": {
+        "n": 953,
+        "mae_n": 0.1758,
+        "mae_n_ci95": [
+          0.1402,
+          0.2232
+        ],
+        "rmse_n": 0.6666,
+        "bias_n": -0.0439,
+        "spearman": 0.963,
+        "pearson_r": 0.7778,
+        "frac_within_0.1n": 0.6873,
+        "frac_within_0.25n": 0.8636
+      }
+    },
+    "permittivity": {
+      "model": "chgnet:0.3.0",
+      "property": "log10 of the static relative permittivity eps_total = eps_inf + eps_ionic (DFPT, Materials Project)",
+      "column": "log10_eps_r",
+      "unit": "log10",
+      "dataset": "mp_dielectric",
+      "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+      "n_train": 5824,
+      "n_test": 1457,
+      "val_mae": 0.1055,
+      "test_metrics": {
+        "n": 1457,
+        "mae_log10": 0.0995,
+        "mae_log10_ci95": [
+          0.0929,
+          0.1064
+        ],
+        "rmse_log10": 0.1622,
+        "bias_log10": -0.0177,
+        "spearman": 0.8838,
+        "pearson_r": 0.8579,
+        "frac_within_0.1log10": 0.6932,
+        "frac_within_0.2log10": 0.8696
+      }
+    }
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 0.0,
+    "gpu_kwh": null,
+    "items": 74
+  }
+}

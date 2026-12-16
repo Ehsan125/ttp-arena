@@ -1,4 +1,5 @@
-"""Property heads on frozen foundation-model features (the semiconductor domain's neural layer).
+"""Property heads on frozen foundation-model features (the neural layer of the semiconductor,
+capacitor and insulator domains).
 
 Universal interatomic potentials (MACE, Orb, SevenNet) predict energies and forces, not band
 gaps. Their internal per-atom features, however, encode the local chemistry and geometry very
@@ -9,9 +10,15 @@ well. A property head is a small neural network trained ON TOP of those frozen f
 Each backbone family gets its own head, so a band-gap claim can still be backed by several
 independent model families, exactly like the battery voltages.
 
-Training data is the public Matbench ``matbench_mp_gap`` task (106,113 Materials Project PBE
-band gaps), split with the official Matbench protocol (5-fold, shuffle, seed 18012019), so the
-test error is directly comparable with the Matbench leaderboard. Fold 0's test set is never
+Properties (``PROPERTIES``), each with its own public training set:
+
+* ``band_gap``          Matbench ``matbench_mp_gap`` (106,113 Materials Project PBE band gaps, eV)
+* ``refractive_index``  Matbench ``matbench_dielectric`` (4,764 DFPT refractive indices n; ε∞ = n²)
+* ``permittivity``      Materials Project dielectric data (DFPT ε_total = ε∞ + ε_ionic), learned as
+                        log10 ε_total; downloaded once with a free MP key
+
+Every dataset is split with the official Matbench protocol (5-fold, shuffle, seed 18012019), so
+test errors are directly comparable with the Matbench leaderboard. Fold 0's test set is never
 used for training or model selection.
 
 Heads are small (well under 1 MB) and ship with the package in ``ttp_arena/heads/``.
@@ -29,6 +36,21 @@ import numpy as np
 
 MATBENCH_URL = "https://ml.materialsproject.org/projects/{task}.json.gz"
 MATBENCH_SEED = 18012019
+
+PROPERTIES: dict[str, dict] = {
+    "band_gap": {
+        "dataset": "matbench_mp_gap", "column": "band_gap_eV", "unit": "eV", "within": (0.3, 0.5), "n_train": 30000,
+        "label": "band_gap_eV (PBE, Materials Project)",
+    },
+    "refractive_index": {
+        "dataset": "matbench_dielectric", "column": "refractive_index", "unit": "n", "within": (0.1, 0.25), "n_train": None,
+        "label": "refractive index n (DFPT, Petousis et al. via Matbench); eps_inf = n^2",
+    },
+    "permittivity": {
+        "dataset": "mp_dielectric", "column": "log10_eps_r", "unit": "log10", "within": (0.1, 0.2), "n_train": None,
+        "label": "log10 of the static relative permittivity eps_total = eps_inf + eps_ionic (DFPT, Materials Project)",
+    },
+}  # fmt: skip
 
 
 # ----------------------------------------------------------------------------- data
@@ -62,6 +84,47 @@ def load_matbench(task: str, cache_dir: str | Path) -> tuple[list[str], list[dic
     with gzip.open(cache, "rt") as fh:
         d = json.load(fh)
     return list(d["index"]), [row[0] for row in d["data"]], np.asarray([row[1] for row in d["data"]], dtype=float)
+
+
+MP_DIELECTRIC_RANGE = (1.0, 300.0)  # DFPT outliers (soft modes, metals) outside this range are dropped
+
+
+def load_mp_dielectric(cache_dir: str | Path) -> tuple[list[str], list[dict], np.ndarray]:
+    """Materials Project DFPT permittivities as (ids, structure dicts, log10 eps_total), cached in the
+    Matbench file format so that the same fold protocol applies. Needs a free MP API key once."""
+    cache = Path(cache_dir) / "mp_dielectric.json.gz"
+    if not cache.exists():
+        from .mp_data import get_mpr
+
+        with get_mpr() as mpr:
+            docs = mpr.materials.dielectric.search(fields=["material_id", "e_total", "e_ionic", "e_electronic", "n"])
+            def get(d, k):
+                return d.get(k) if isinstance(d, dict) else getattr(d, k, None)
+
+            keep = {str(get(d, "material_id")): float(get(d, "e_total")) for d in docs
+                    if get(d, "e_total") is not None and MP_DIELECTRIC_RANGE[0] <= float(get(d, "e_total")) <= MP_DIELECTRIC_RANGE[1]}  # fmt: skip
+            ids = sorted(keep, key=lambda m: (len(m), m))
+            structures = {}
+            for k in range(0, len(ids), 1000):
+                for d in mpr.materials.summary.search(material_ids=ids[k : k + 1000], fields=["material_id", "structure"]):
+                    st = get(d, "structure")
+                    structures[str(get(d, "material_id"))] = st if isinstance(st, dict) else st.as_dict()
+        ids = [m for m in ids if m in structures]
+        payload = {"index": ids, "columns": ["structure", "log10_eps_total"],
+                   "data": [[structures[m], float(np.log10(keep[m]))] for m in ids],
+                   "source": "Materials Project dielectric collection (DFPT), CC BY 4.0", "range": MP_DIELECTRIC_RANGE}  # fmt: skip
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        with gzip.open(cache, "wt") as fh:
+            json.dump(payload, fh)
+    with gzip.open(cache, "rt") as fh:
+        d = json.load(fh)
+    return list(d["index"]), [row[0] for row in d["data"]], np.asarray([row[1] for row in d["data"]], dtype=float)
+
+
+def load_dataset(name: str, cache_dir: str | Path) -> tuple[list[str], list[dict], np.ndarray]:
+    if name == "mp_dielectric":
+        return load_mp_dielectric(cache_dir)
+    return load_matbench(name, cache_dir)
 
 
 # ----------------------------------------------------------------------------- features
@@ -100,12 +163,38 @@ def feature_extractor(spec: str, device: str | None = None, calc=None):
         block.register_forward_pre_hook(lambda m, args: captured.__setitem__("x", args[0]["x"].detach()))
 
         def sevenn_features(atoms):
-            a = atoms.copy()
-            a.calc = calc
-            a.get_potential_energy()
+            from ase.calculators.calculator import all_changes
+
+            calc.calculate(atoms.copy(), ["energy"], all_changes)  # never served from the calculator's cache
             return captured["x"].float().cpu().numpy()
 
         return sevenn_features
+
+    if family == "chgnet":
+        from pymatgen.io.ase import AseAtomsAdaptor
+
+        chg = calc.model
+
+        def chgnet_features(atoms):
+            with torch.no_grad():
+                out = chg.predict_structure(AseAtomsAdaptor.get_structure(atoms), task="e", return_atom_feas=True)
+            return np.asarray(out["atom_fea"], dtype=np.float32)
+
+        return chgnet_features
+
+    if family == "mattersim":
+        from ase.calculators.calculator import all_changes
+
+        captured: dict = {}
+        net = calc.potential.model
+        net.final.register_forward_pre_hook(lambda m, args: captured.__setitem__("x", args[0].detach()))
+
+        def mattersim_features(atoms):
+            a = atoms.copy()
+            calc.calculate(a, ["energy"], all_changes)  # never served from the calculator's cache
+            return captured["x"].float().cpu().numpy()
+
+        return mattersim_features
 
     raise ValueError(f"No feature extractor for model family '{family}' yet (contributions welcome).")
 
@@ -224,14 +313,14 @@ def head_path(spec: str, prop: str = "band_gap") -> Path:
 class PropertyHead:
     """Load a trained head and predict a property for pymatgen structures."""
 
-    def __init__(self, spec: str, prop: str = "band_gap", device: str | None = None, path: Path | None = None, calc=None):
+    def __init__(self, spec: str, prop: str = "band_gap", device: str | None = None, path: Path | None = None, calc=None, features=None):
         import torch
 
         self.spec, self.prop = spec, prop
         p = Path(path) if path else head_path(spec, prop)
         if not p.exists():
             raise FileNotFoundError(
-                f"No {prop} head for {spec} at {p}. Train one: ttp-arena train-head --model {spec}"
+                f"No {prop} head for {spec} at {p}. Train one: ttp-arena train-head --model {spec} --property {prop}"
             )
         ck = torch.load(p, map_location="cpu", weights_only=False)
         self.meta = ck["meta"]
@@ -244,14 +333,35 @@ class PropertyHead:
 
             calc = load_calculator(spec, device)
         self.calc = calc
-        self._features = feature_extractor(spec, device, calc)
+        self._features = features or feature_extractor(spec, device, calc)
 
-    def predict_atoms(self, atoms) -> float:
+    def predict_pooled(self, pooled: np.ndarray) -> float:
         import torch
 
-        x = (pool(self._features(atoms)) - self.mu) / self.sigma
+        x = (pooled - self.mu) / self.sigma
         with torch.no_grad():
             return float(self.net(torch.tensor(x[None], dtype=torch.float32)).squeeze())
+
+    def predict_atoms(self, atoms) -> float:
+        return self.predict_pooled(pool(self._features(atoms)))
+
+
+class HeadSet:
+    """Several property heads on ONE backbone: features are computed once per structure and the
+    backbone also serves as the force field for relaxations and phonons (``.calc``)."""
+
+    def __init__(self, spec: str, props: list[str], device: str | None = None):
+        from .calculators import load_calculator
+
+        self.spec = spec
+        self.calc = load_calculator(spec, device)
+        self._features = feature_extractor(spec, device, self.calc)
+        self.heads = {p: PropertyHead(spec, p, device, calc=self.calc, features=self._features) for p in props}
+        self.meta = {p: h.meta for p, h in self.heads.items()}
+
+    def predict_atoms(self, atoms) -> dict[str, float]:
+        x = pool(self._features(atoms))
+        return {PROPERTIES[p]["column"]: h.predict_pooled(x) for p, h in self.heads.items()}
 
 
 def predict_matrix(head_file: Path, X: np.ndarray) -> np.ndarray:
@@ -271,17 +381,21 @@ def run_train_head(
     spec: str,
     cache_dir: Path,
     out: Path | None = None,
-    task: str = "matbench_mp_gap",
-    n_train: int | None = 40000,
+    prop: str = "band_gap",
+    n_train: int | None = -1,
     fold: int = 0,
     device: str | None = None,
     epochs: int = 300,
 ) -> dict:
-    """Featurize, train on the Matbench training folds, score on the held-out test fold, save."""
+    """Featurize, train on the training folds, score on the held-out test fold, save."""
     from .calculators import model_tag
     from .metrics import regression_metrics
 
-    ids, structures, y = load_matbench(task, cache_dir)
+    cfg = PROPERTIES[prop]
+    task = cfg["dataset"]
+    if n_train == -1:
+        n_train = cfg["n_train"]
+    ids, structures, y = load_dataset(task, cache_dir)
     folds = matbench_folds(len(ids))
     test = np.sort(folds[fold])
     train_pool = np.sort(np.concatenate([f for k, f in enumerate(folds) if k != fold]))
@@ -294,19 +408,21 @@ def run_train_head(
     X = featurize(spec, [structures[i] for i in use], [ids[i] for i in use], feats, device)
     Xtr, Xte = X[: len(train)], X[len(train) :]
     head = train_head(Xtr, y[train], epochs=epochs, device=device)
-    out = Path(out) if out else head_path(spec)
+    out = Path(out) if out else head_path(spec, prop)
     meta = {
         "model": spec,
-        "property": "band_gap_eV (PBE, Materials Project)",
+        "property": cfg["label"],
+        "column": cfg["column"],
+        "unit": cfg["unit"],
         "dataset": task,
-        "protocol": f"Matbench 5-fold KFold(shuffle=True, random_state={MATBENCH_SEED}); trained on a seeded "
-        f"subset of the other folds, tested on fold {fold}",
+        "protocol": f"Matbench 5-fold KFold(shuffle=True, random_state={MATBENCH_SEED}); trained on "
+        f"{'a seeded subset of ' if n_train else ''}the other folds, tested on fold {fold}",
         "n_train": int(len(train)),
         "n_test": int(len(test)),
-        "val_mae_eV": head["val_mae"],
+        "val_mae": head["val_mae"],
     }
     save_head(out, head, meta)
     pred = predict_matrix(out, Xte)
-    meta["test_metrics"] = regression_metrics(y[test], pred, unit="eV", within=(0.3, 0.5))
+    meta["test_metrics"] = regression_metrics(y[test], pred, unit=cfg["unit"], within=cfg["within"])
     save_head(out, head, meta)  # store the test score inside the head file too
     return meta

@@ -76,7 +76,7 @@ class AtomsRelaxer:
         self._cache[key] = rec
         self.cache_path.parent.mkdir(parents=True, exist_ok=True)
         with self.cache_path.open("a") as fh:
-            fh.write(json.dumps(rec) + "\n")
+            fh.write(json.dumps(rec, default=lambda o: o.item() if hasattr(o, "item") else o.tolist()) + "\n")
         return rec
 
 
@@ -125,7 +125,11 @@ def elemental_energy_per_atom(r: AtomsRelaxer, symbol: str) -> float:
 def molecule_energy(r: AtomsRelaxer, name: str) -> float:
     from ase import Atoms
 
-    geo = {"H2": ("H2", [[0, 0, 0], [0, 0, 0.74]]), "CO": ("CO", [[0, 0, 0], [0, 0, 1.13]])}[name]
+    geo = {
+        "H2": ("H2", [[0, 0, 0], [0, 0, 0.74]]),
+        "CO": ("CO", [[0, 0, 0], [0, 0, 1.13]]),
+        "H2O": ("OH2", [[0, 0, 0], [0.757, 0.586, 0], [-0.757, 0.586, 0]]),
+    }[name]
     m = Atoms(geo[0], positions=geo[1], cell=[12, 12.5, 13], pbc=True)
     m.center()
     return r.run(m)["energy"]
@@ -217,4 +221,158 @@ def her_descriptors(r: AtomsRelaxer, host: str, dopant: str | None = None) -> di
         out["segregation_energy_eV"] = 0.0
     out["dG_H_eV"] = out["e_slab_H_eV"] - e_slab - 0.5 * e_h2 + 0.24
     out["dE_CO_eV"] = e_slab_co - e_slab - e_co
+    return out
+
+
+# ----------------------------------------------------------------------------- ORR (fuel-cell cathodes)
+# Free-energy corrections (ZPE - TS, 298 K) of Norskov et al., J. Phys. Chem. B 108, 17886 (2004).
+ORR_CORR = {"O": 0.05, "OH": 0.35, "OOH": 0.40}
+E_ORR = 1.23  # V, equilibrium potential of O2 + 4(H+ + e-) -> 2 H2O
+
+
+def l12_bulk(host: str, solute: str, a: float):
+    """L1_2 host3-solute conventional cell (Cu3Au structure): solute on the corners."""
+    from ase import Atoms
+
+    return Atoms(
+        [solute, host, host, host],
+        scaled_positions=[[0, 0, 0], [0, 0.5, 0.5], [0.5, 0, 0.5], [0.5, 0.5, 0]],
+        cell=[a, a, a],
+        pbc=True,
+    )
+
+
+def _place_l12_layers(slab, solute: str, layers: list[int]) -> None:
+    """Put one solute atom per 2x2 layer so that no two solute atoms are nearest neighbours,
+    which is the L1_2 arrangement of the (111) planes."""
+    from itertools import product
+
+    by_layer = {t: [at.index for at in slab if at.tag == t] for t in layers}
+    nn = 1.15 * float(np.linalg.norm(slab.positions[by_layer[layers[0]][0]] - slab.positions[by_layer[layers[0]][1]]))
+    best, best_bad = None, None
+    for choice in product(*[by_layer[t] for t in layers]):
+        bad = 0
+        for i in range(len(choice)):
+            dd = slab.get_distances(choice[i], [c for c in choice if c != choice[i]], mic=True)
+            bad += int((dd < nn).sum())
+        if best_bad is None or bad < best_bad:
+            best, best_bad = choice, bad
+        if bad == 0:
+            break
+    for i in best:
+        slab[i].symbol = solute
+
+
+def make_skin_slab(host: str, a: float, solute: str | None = None, skin: bool = True):
+    """fcc(111) 2x2x4 slab of a host3-solute L1_2 alloy whose top layer is pure host (a "Pt-skin").
+    With ``skin=False`` the same slab has its first-subsurface solute swapped with the top-layer
+    atom above it (same composition, solute segregated to the surface)."""
+    from ase.build import fcc111
+    from ase.constraints import FixAtoms
+
+    slab = fcc111(host, size=(2, 2, 4), a=a, vacuum=10.0)
+    slab.info = {}
+    slab.pbc = True  # 20 Å of vacuum: z-periodicity is irrelevant, and some models (Orb) require full periodicity
+    slab.set_constraint(FixAtoms(indices=[at.index for at in slab if at.tag >= 3]))
+    if solute:
+        _place_l12_layers(slab, solute, [2, 3, 4])
+        if not skin:
+            i = next(at.index for at in slab if at.tag == 2 and at.symbol == solute)
+            top = [at.index for at in slab if at.tag == 1]
+            j = top[int(np.argmin(slab.get_distances(i, top, mic=True)))]
+            slab[i].symbol, slab[j].symbol = host, solute
+    return slab
+
+
+def _orr_adsorbate(slab, species: str, xy: np.ndarray):
+    from ase import Atoms
+
+    s = slab.copy()
+    z = max(at.position[2] for at in s if at.tag == 1)
+    x, y = xy
+    if species == "O":
+        s += Atoms("O", positions=[[x, y, z + 1.2]])
+    elif species == "OH":
+        s += Atoms("OH", positions=[[x, y, z + 2.0], [x, y, z + 2.97]])
+    elif species == "OOH":
+        s += Atoms("OOH", positions=[[x, y, z + 2.0], [x + 1.0, y, z + 2.9], [x + 1.9, y, z + 2.6]])
+    return s
+
+
+def _o_o_distance(rec: dict) -> float:
+    pos = np.asarray(rec["positions"])
+    nums = np.asarray(rec["numbers"])
+    o = np.where(nums == 8)[0][-2:]
+    return float(np.linalg.norm(pos[o[0]] - pos[o[1]])) if len(o) == 2 else float("nan")
+
+
+def orr_adsorption(r: AtomsRelaxer, slab) -> dict:
+    """Most stable O*, OH* (ontop, fcc) and OOH* (ontop) energies on the surface's top layer."""
+    top = [at.index for at in slab if at.tag == 1]
+    center = slab.cell.array[:2, :2].sum(0) / 2
+    site = min(top, key=lambda i: np.linalg.norm(slab.positions[i, :2] - center))
+    xy_top = slab.positions[site, :2]
+    xy_fcc = _site_xy(slab, site, "fcc")
+    out = {}
+    out["e_slab_O_eV"] = min(r.run(_orr_adsorbate(slab, "O", xy))["energy"] for xy in (xy_fcc,))
+    out["e_slab_OH_eV"] = min(r.run(_orr_adsorbate(slab, "OH", xy))["energy"] for xy in (xy_top, xy_fcc))
+    rec = r.run(_orr_adsorbate(slab, "OOH", xy_top))
+    out["e_slab_OOH_eV"] = rec["energy"]
+    out["ooh_o_o_A"] = _o_o_distance(rec)
+    return out
+
+
+def orr_free_energies(row: dict) -> dict:
+    """dG_O*, dG_OH*, dG_OOH* (vs H2O/H2, U = 0) and the limiting potential U_L of the 4e- path."""
+    e, h2o, h2 = row["e_slab_eV"], row["e_H2O_eV"], row["e_H2_eV"]
+    g_o = row["e_slab_O_eV"] - e - (h2o - h2) + ORR_CORR["O"]
+    g_oh = row["e_slab_OH_eV"] - e - (h2o - 0.5 * h2) + ORR_CORR["OH"]
+    g_ooh = row["e_slab_OOH_eV"] - e - (2 * h2o - 1.5 * h2) + ORR_CORR["OOH"]
+    steps = [4 * E_ORR - g_ooh, g_ooh - g_o, g_o - g_oh, g_oh]
+    return {"dG_O_eV": g_o, "dG_OH_eV": g_oh, "dG_OOH_eV": g_ooh, "limiting_potential_V": min(steps)}
+
+
+def orr_descriptors(r: AtomsRelaxer, host: str, solute: str | None = None, ref: str = "Pt") -> dict:
+    """Every raw energy the `orr-pt-alloy-v1` target needs, plus diagnostics.
+
+    Activity is measured RELATIVE to Pt(111) computed by the same model in the same 2x2x4 cell,
+    so each model's systematic adsorption-energy bias cancels in ddG_OH*."""
+    from ase.build import bulk
+
+    a_ref, _ = relaxed_lattice_constant(r, ref)
+    ref_slab = make_skin_slab(ref, a_ref)
+    e_ref = r.run(ref_slab)["energy"]
+    e_ref_oh = orr_adsorption(r, ref_slab)["e_slab_OH_eV"]
+    if solute:
+        a0 = float(np.cbrt(abs(np.linalg.det(bulk(host, "fcc", cubic=True).cell.array))))
+        rec = r.run(l12_bulk(host, solute, a0), relax_cell=True)
+        a = float(np.cbrt(abs(np.linalg.det(np.asarray(rec["cell"])))))
+        _, eps_host = relaxed_lattice_constant(r, host)
+        e_form = (rec["energy"] - 3 * eps_host - elemental_energy_per_atom(r, solute)) / 4.0
+    else:
+        a, _ = relaxed_lattice_constant(r, host)
+        e_form = 0.0
+    slab = make_skin_slab(host, a, solute, skin=True)
+    srec = r.run(slab)
+    out = {
+        "a_model_A": a,
+        "e_slab_eV": srec["energy"],
+        "e_ref_slab_eV": e_ref,
+        "e_ref_slab_OH_eV": e_ref_oh,
+        "e_H2O_eV": molecule_energy(r, "H2O"),
+        "e_H2_eV": molecule_energy(r, "H2"),
+        "formation_energy_eV_per_atom": e_form,
+        "converged": bool(srec["converged"]),
+    }
+    out.update(orr_adsorption(r, slab))
+    if solute:  # skin stability: pure-host top layer vs the solute segregated to the surface
+        out["skin_segregation_eV"] = srec["energy"] - r.run(make_skin_slab(host, a, solute, skin=False))["energy"]
+    else:
+        out["skin_segregation_eV"] = 0.0
+    out.update(orr_free_energies(out))
+    bad = {k: out[k] for k in ("dG_O_eV", "dG_OH_eV", "dG_OOH_eV") if not -3.0 < out[k] < 8.0}
+    if bad or not -3.0 < out["e_slab_OH_eV"] - out["e_slab_eV"] - (e_ref_oh - e_ref) < 3.0:
+        # physical sanity bound: adsorption free energies outside it mean a diverged relaxation
+        raise ValueError(f"unphysical adsorption energies {bad or 'ddG_OH'}: relaxation diverged")
+    out["ddG_OH_vs_Pt_eV"] = (out["e_slab_OH_eV"] - out["e_slab_eV"]) - (e_ref_oh - e_ref)
     return out

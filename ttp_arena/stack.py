@@ -1,4 +1,4 @@
-"""The Industrial Intelligence Stack (Wissner-Gross, *Solve Everything*, ch. 3) as an executable audit.
+"""The Industrial Intelligence Stack as an executable audit.
 
     9  Distribution and Maintenance   deliver the solution reliably at scale
     8  Governance and Incentives      rules, funding, accountability and payment

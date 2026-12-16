@@ -1,6 +1,6 @@
 """Domain plugins: the science that sits on top of the shared TTP Arena core.
 
-Built in: battery (first application), superconductor, semiconductor, catalyst.
+Built in: battery (first application), superconductor, semiconductor, catalyst, capacitor, fuel_cell, insulator.
 Anyone can add a domain without touching this repository: publish a package that exposes a
 ``Domain`` object under the ``ttp_arena.domains`` entry-point group, e.g. in pyproject.toml
 
@@ -16,7 +16,7 @@ from importlib import import_module
 
 from .base import Domain, Observable, ReferenceData, Task
 
-BUILTIN = ["battery", "superconductor", "semiconductor", "catalyst"]
+BUILTIN = ["battery", "superconductor", "semiconductor", "catalyst", "capacitor", "fuel_cell", "insulator"]
 
 __all__ = ["Domain", "Observable", "ReferenceData", "Task", "BUILTIN", "all_domains", "get_domain", "domain_of_target"]
 

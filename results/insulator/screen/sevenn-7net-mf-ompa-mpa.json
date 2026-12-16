@@ -1,0 +1,37 @@
+{
+  "domain": "insulator",
+  "model": "sevenn:7net-mf-ompa/mpa",
+  "n_candidates": 69,
+  "control_log10_kappa_mae": 0.196,
+  "heads": {
+    "band_gap": {
+      "model": "sevenn:7net-mf-ompa/mpa",
+      "property": "band_gap_eV (PBE, Materials Project)",
+      "dataset": "matbench_mp_gap",
+      "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on a seeded subset of the other folds, tested on fold 0",
+      "n_train": 30000,
+      "n_test": 21223,
+      "val_mae_eV": 0.1681,
+      "test_metrics": {
+        "n": 21223,
+        "mae_eV": 0.173,
+        "mae_eV_ci95": [
+          0.1688,
+          0.1773
+        ],
+        "rmse_eV": 0.3642,
+        "bias_eV": 0.0065,
+        "spearman": 0.9246,
+        "pearson_r": 0.9735,
+        "frac_within_0.3eV": 0.8073,
+        "frac_within_0.5eV": 0.903
+      }
+    }
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 0.0,
+    "gpu_kwh": null,
+    "items": 69
+  }
+}

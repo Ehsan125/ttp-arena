@@ -1,0 +1,23 @@
+{
+  "target": "power-insulator-v1",
+  "domain": "insulator",
+  "models": [
+    "chgnet:0.3.0",
+    "mace:medium-mpa-0",
+    "mattersim:MatterSim-v1.0.0-5M.pth",
+    "orb:orb_v3_conservative_inf_mpa",
+    "sevenn:7net-mf-ompa/mpa"
+  ],
+  "n_candidates": 58,
+  "n_passing": 0,
+  "gate_failure_counts": {
+    "thermal_conductivity": 68,
+    "dynamical_stability": 64,
+    "thermodynamic_stability": 55,
+    "log10_kappa_W_mK_models_agree": 46,
+    "band_gap_eV_models_agree": 34,
+    "breakdown_field": 33,
+    "wide_gap": 30,
+    "no_forbidden_elements": 1
+  }
+}

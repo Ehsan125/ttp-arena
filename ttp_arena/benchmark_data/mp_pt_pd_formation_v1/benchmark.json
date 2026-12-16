@@ -1,0 +1,15 @@
+{
+  "name": "mp-pt-pd-formation-v1",
+  "version": 1,
+  "domain": "fuel_cell",
+  "quantity": "formation_energy_eV_per_atom",
+  "unit": "eV/atom",
+  "kind": "dft",
+  "source": "Materials Project GGA formation energies of every Pt-M and Pd-M compound on the convex hull (<= 16 sites), M in the fuel-cell solute list (Jain et al., APL Mater. 1, 011002 (2013), doi:10.1063/1.4812323)",
+  "license": "CC BY 4.0 (Materials Project data)",
+  "evaluator": "formation_energy",
+  "covers": [
+    "alloy_stability"
+  ],
+  "description": "Formation energies of 94 Pt and Pd intermetallics; the model relaxes the MP structure."
+}

@@ -71,4 +71,7 @@ def markdown(results: Path, domains: list[str] | None = None) -> str:
             ci = f"{r['ci95'][0]}–{r['ci95'][1]}" if r["ci95"] else ""
             lines.append(f"| {i} | `{r['model']}` | {r['primary']} | {ci} | {r['n']} | {r['spearman']} | {r['wall_s']} |")
         lines.append("")
-    return "\n".join(lines)
+    from .benchmarks import markdown as registry_markdown
+
+    reg = registry_markdown(Path(results))
+    return "\n".join(lines) + ("\n" + reg if reg else "")

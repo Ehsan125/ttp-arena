@@ -1,0 +1,42 @@
+{
+  "benchmark": "mamun2019-h-v1",
+  "version": 1,
+  "domain": "catalyst",
+  "quantity": "dE_H_eV",
+  "kind": "dft",
+  "reference_sha256": "ddb3c2d5dba05ea901381a40bf5435a3b4a11cbcdea1a46464e67944b4c004d2",
+  "locked": true,
+  "model": "mace:medium-mpa-0",
+  "family": 1,
+  "metrics": {
+    "n": 7035,
+    "n_failed": 0,
+    "unit": "eV",
+    "mae": 0.215323,
+    "mae_ci95": [
+      0.211163,
+      0.219459
+    ],
+    "rmse": 0.280797,
+    "bias": -0.166101,
+    "spearman": 0.9459,
+    "pearson_r": 0.9334
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 429.6,
+    "gpu_kwh": 0.015246266944444444,
+    "items": 7035,
+    "items_per_kwh": 461424.4
+  },
+  "certificate": {
+    "benchmark": "mamun2019-h-v1",
+    "model": "mace:medium-mpa-0",
+    "lean_file": "lean-claims/Claims/Bench_df9ee4dd0340.lean",
+    "n": 7035,
+    "sum_abs_micro": 1514800369,
+    "certified_mae": 0.215324,
+    "python_mae": 0.215323,
+    "lean_build_ok": true
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "benchmark": "mamun2019-h-v1",
+  "version": 1,
+  "domain": "catalyst",
+  "quantity": "dE_H_eV",
+  "kind": "dft",
+  "reference_sha256": "ddb3c2d5dba05ea901381a40bf5435a3b4a11cbcdea1a46464e67944b4c004d2",
+  "locked": true,
+  "model": "orb:orb_v3_conservative_inf_mpa",
+  "family": 2,
+  "metrics": {
+    "n": 7035,
+    "n_failed": 0,
+    "unit": "eV",
+    "mae": 0.156667,
+    "mae_ci95": [
+      0.152875,
+      0.160378
+    ],
+    "rmse": 0.225525,
+    "bias": -0.131464,
+    "spearman": 0.9701,
+    "pearson_r": 0.9566
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 384.3,
+    "gpu_kwh": null,
+    "items": 7035
+  },
+  "certificate": {
+    "benchmark": "mamun2019-h-v1",
+    "model": "orb:orb_v3_conservative_inf_mpa",
+    "lean_file": "lean-claims/Claims/Bench_400ea6fa61d2.lean",
+    "n": 7035,
+    "sum_abs_micro": 1102149449,
+    "certified_mae": 0.156667,
+    "python_mae": 0.156667,
+    "lean_build_ok": true
+  }
+}

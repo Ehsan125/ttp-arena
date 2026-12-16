@@ -1,0 +1,31 @@
+{
+  "domain": "fuel_cell",
+  "model": "sevenn:7net-mf-ompa/mpa",
+  "n_candidates": 40,
+  "controls_limiting_potential_V": {
+    "Pt": 0.208,
+    "Pd": 0.601,
+    "Au": 0.094,
+    "Ag": 0.14,
+    "Ir": -0.003,
+    "Rh": 0.231,
+    "Cu": 0.3,
+    "Ni": -0.325
+  },
+  "controls_ddG_OH_vs_Pt_eV": {
+    "Pt": 0.0,
+    "Pd": -0.466,
+    "Au": 0.352,
+    "Ag": -0.432,
+    "Ir": -0.473,
+    "Rh": -0.922,
+    "Cu": -0.989,
+    "Ni": 1.978
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 0.0,
+    "gpu_kwh": null,
+    "items": 40
+  }
+}

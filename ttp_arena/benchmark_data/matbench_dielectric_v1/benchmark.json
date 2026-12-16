@@ -1,0 +1,15 @@
+{
+  "name": "matbench-dielectric-v1",
+  "version": 1,
+  "domain": "capacitor",
+  "quantity": "refractive_index",
+  "unit": "n",
+  "kind": "dft",
+  "source": "Matbench matbench_dielectric fold-0 test set (DFPT, Petousis et al., Sci. Data 4, 160134 (2017), doi:10.1038/sdata.2016.134)",
+  "license": "CC BY 4.0 (Materials Project data)",
+  "evaluator": "head:refractive_index",
+  "covers": [
+    "permittivity"
+  ],
+  "description": "DFPT refractive indices of 953 crystals held out from training (Matbench fold 0)."
+}

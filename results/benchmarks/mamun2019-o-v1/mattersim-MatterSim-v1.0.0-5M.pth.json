@@ -1,0 +1,41 @@
+{
+  "benchmark": "mamun2019-o-v1",
+  "version": 1,
+  "domain": "fuel_cell",
+  "quantity": "dE_O_eV",
+  "kind": "dft",
+  "reference_sha256": "9ad462fe06c651257e3065327323c0841a8f8ebef3cbc6f79a8e36ffe2dc452e",
+  "locked": true,
+  "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+  "family": 4,
+  "metrics": {
+    "n": 5662,
+    "n_failed": 0,
+    "unit": "eV",
+    "mae": 6.570337,
+    "mae_ci95": [
+      6.264342,
+      6.85095
+    ],
+    "rmse": 12.971703,
+    "bias": 6.528772,
+    "spearman": 0.3075,
+    "pearson_r": -0.0506
+  },
+  "energy": {
+    "gpu": null,
+    "wall_seconds": 394.2,
+    "gpu_kwh": null,
+    "items": 5662
+  },
+  "certificate": {
+    "benchmark": "mamun2019-o-v1",
+    "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+    "lean_file": "lean-claims/Claims/Bench_c306bfd3b2cc.lean",
+    "n": 5662,
+    "sum_abs_micro": 37201247622,
+    "certified_mae": 6.570337,
+    "python_mae": 6.570337,
+    "lean_build_ok": true
+  }
+}

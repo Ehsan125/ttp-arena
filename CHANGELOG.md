@@ -1,5 +1,67 @@
 # Changelog
 
+## 0.3.0
+
+Three new domains, two new independent model families, and an open **benchmark registry** whose
+scores are Lean theorems.
+
+* **Domains** (seven in total):
+  * **Capacitor** (`capacitor`): dielectric energy storage. Permittivity and refractive-index heads
+    on frozen backbone features (Materials Project DFPT, Matbench `matbench_dielectric`). Model
+    phonons give the cutoff frequency. Breakdown field from the Kim–Pilania–Ramprasad law,
+    E_b = 24.442·exp(0.315·√(E_g·ω_max)). Stored energy U = ½ε₀ε_rE_b². Target
+    `dielectric-capacitor-v1`, with lab gates for ε_r, breakdown, energy density, efficiency and tan δ.
+  * **Fuel cell** (`fuel_cell`): oxygen-reduction catalysts. Pt- and Pd-skin L1₂ alloys,
+    O*/OH*/OOH* free energies (computational hydrogen electrode), limiting potential, ΔG_OH* vs
+    Pt(111), skin segregation and alloy formation energy. Target `orr-pt-alloy-v1`, with DOE 2025
+    lab gates for mass activity, specific activity, durability and H₂O₂ yield.
+  * **Insulator** (`insulator`): thermally conductive electrical insulators. Quasi-harmonic
+    Grüneisen parameter from phonons at ±2 % volume, plus the Debye temperature, give the
+    Morelli–Slack κ(300 K). Breakdown field from the gap. Target `power-insulator-v1`, with lab
+    gates for κ, dielectric strength, resistivity and tan δ.
+* **Model families:** CHGNet (`[chgnet]`, family 6) and MatterSim (family 4), now in every
+  domain. Property heads are trained for all five families: band gap, refractive index and
+  permittivity, 15 heads in total.
+* **Benchmark registry** (`ttp_arena/benchmark_data/`, `ttp-arena benchmark list|run|certify|verify|check|lock|new`):
+  * Hash-locked, sourced (DOI) and licensed reference sets. `scripts/build_benchmarks.py`
+    rebuilds them byte-identically.
+  * Nine benchmarks ship:
+    * Matbench `mp_gap`, `dielectric` and `phonons`;
+    * Materials Project DFPT permittivity;
+    * measured κ(300 K) of 19 crystals;
+    * Materials Project Pt/Pd alloy formation energies;
+    * Mamun et al. (2019) OH*, O* and H* adsorption energies (CatBench, Zenodo; MD5-verified
+      input). Mislabelled rows are removed by a model-independent geometry filter.
+  * Every score is a Lean theorem (`TtpArena/Bench.lean`): sharded exact error sums
+    (`decide +kernel`), `total_from_shards`, and a tight `mae_is`. Certificates are committed
+    next to each result.
+  * `coverage_needs` / `covers` tags tie benchmarks to the maturity criterion *coverage*. The
+    catalyst and fuel-cell domains are now calibrated on activity.
+  * Contributors can add benchmarks: `ttp-arena benchmark new`; see docs/BENCHMARKS.md.
+* **Leaderboard:** registered benchmarks (with failure counts and Lean marks) are appended to
+  `docs/LEADERBOARD.md`.
+* **Physics corrections found by the benchmarks:**
+  * Slack κ now uses the acoustic Debye temperature θ_a (second moment of the three lowest
+    bands) and an acoustic γ = −d ln θ_a / d ln V. The full-spectrum version put molecular-ion
+    salts (nitrates, azides) at 1,000+ W/(m·K). κ(300 K) log10 MAE on 19 measured crystals:
+    Orb 0.19, SevenNet 0.23, MatterSim 0.26, MACE 0.27, CHGNet 1.32.
+  * The Kim–Pilania–Ramprasad law has an applicability domain: no H, and E_g·ω_max ≤ 350 eV·THz.
+    Outside it, E_b is NaN rather than an extrapolation (H₃F₂ previously came out at 729,000 MV/m).
+  * GGA+U: `mamun2019-o-v1` shows every MP-trained potential is off by eV for O* on surfaces
+    containing Co, Cr, Fe, Mn, Mo, Ni, V or W. The fuel-cell recheck refuses such solutes,
+    and the leaderboard reports MAE with and without them.
+* **Results (all honest negatives):** capacitor 0 of 73 candidates pass (HfO₂ fails only on
+  soft modes of −4 to −7 meV); fuel cell 0 of 40; insulator 0 of 69. In the insulator screen
+  even the diamond, c-BN, AlN, SiC and BeO controls fail at least one gate.
+* **Fixes:**
+  * Out-of-memory and CUDA errors are re-raised instead of being recorded as model failures.
+  * Slabs are fully periodic, which Orb requires.
+  * Unphysical adsorption energies from diverged relaxations are rejected.
+  * Relaxation caches serialize NumPy scalars (CHGNet).
+  * Lean certificate projects keep their checker library in step with the package.
+* **Docs:** credits and quotations of third-party books were removed throughout. The project
+  description is now domain-neutral ("materials for energy and electronics").
+
 ## 0.2.0
 
 TTP Arena becomes **the harness for verifiable scientific discovery**: a shared core plus domain

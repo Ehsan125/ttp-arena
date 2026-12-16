@@ -76,6 +76,10 @@ def lock_new_targets() -> list[str]:
 def audit(ledger: Path | None = None) -> dict:
     from .ledger import DEFAULT_LEDGER, verify_chain
 
+    from .benchmarks import check_benchmarks
+
     ok, msg = verify_chain(ledger or DEFAULT_LEDGER)
     problems = check_targets()
-    return {"targets_ok": not problems, "target_problems": problems, "ledger_ok": ok, "ledger": msg}
+    bproblems = check_benchmarks()
+    return {"targets_ok": not problems, "target_problems": problems, "benchmarks_ok": not bproblems,
+            "benchmark_problems": bproblems, "ledger_ok": ok, "ledger": msg}  # fmt: skip
