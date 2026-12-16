@@ -24,6 +24,7 @@ import pandas as pd
 
 
 HULL = "e_above_hull_eV_per_atom"
+HULL_CONTEXT = 10
 
 
 @dataclass
@@ -160,7 +161,11 @@ def run_screen(
             df["_rank"] = [screen.rank(r) if screen.rank else 0.0 for r in df.to_dict(orient="records")]
             df["_rank"] = df["_rank"].fillna(-math.inf)
             # rows that already pass every other gate come first, so that a missing hull never decides a candidate
-            df["_rank"] = df["_rank"].rank(method="first") - 1e6 * pd.Series([failed_before_hull(r, target) for r in df.to_dict(orient="records")], index=df.index)
+            failed = pd.Series([failed_before_hull(r, target) for r in df.to_dict(orient="records")], index=df.index)
+            df["_rank"] = df["_rank"].rank(method="first") - 1e6 * failed
+            # a hull energy cannot rescue a row that fails another gate: compute it for every row that could still pass,
+            # and for the next best ones up to HULL_CONTEXT as context. No verdict depends on this saving.
+            hull_top = max(int((failed == 0).sum()), min(hull_top, HULL_CONTEXT))
             df = add_hull(df, ctx.relaxer, Path(cache_dir), rank_col="_rank", top=hull_top)
         energy = meter.summary(len(df))
     df = add_novelty(df, Path(cache_dir), prior_art, context=screen.context)
