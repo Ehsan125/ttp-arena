@@ -1,0 +1,120 @@
+{
+  "name": "re-free-magnet-v1",
+  "domain": "magnetic",
+  "kind": "generic",
+  "description": "Rare-earth-free hard-magnet candidate: uniaxial crystal, saturation magnetization of at least 1 T in the ferromagnetic state for every model family, stable. Anisotropy and Curie temperature are lab gates: no interatomic potential predicts them.",
+  "raw": [
+    "mu0_Ms_T",
+    "uniaxial",
+    "e_above_hull_eV_per_atom",
+    "min_phonon_freq_meV"
+  ],
+  "gates": [
+    {
+      "gate": "magnetization",
+      "quantity": "mu0_Ms_T",
+      "min": 1.0,
+      "why": "theoretical energy product ceiling >= 199 kJ/m^3"
+    },
+    {
+      "gate": "easy_axis_possible",
+      "quantity": "uniaxial",
+      "min": 1.0,
+      "why": "hexagonal, trigonal or tetragonal"
+    },
+    {
+      "gate": "thermodynamic_stability",
+      "quantity": "e_above_hull_eV_per_atom",
+      "max": 0.05,
+      "why": "plausibly synthesizable"
+    },
+    {
+      "gate": "dynamical_stability",
+      "quantity": "min_phonon_freq_meV",
+      "min": -0.5,
+      "why": "no imaginary modes at 0 K"
+    }
+  ],
+  "spreads": [
+    {
+      "quantity": "mu0_Ms_T",
+      "max": 0.2,
+      "why": "models agree within 0.2 T"
+    }
+  ],
+  "min_models": 2,
+  "forbidden_elements": [
+    "Tc",
+    "Pm",
+    "Po",
+    "At",
+    "Rn",
+    "Fr",
+    "Ra",
+    "Ac",
+    "Th",
+    "Pa",
+    "U",
+    "Np",
+    "Pu",
+    "Pb",
+    "Cd",
+    "Hg",
+    "Tl",
+    "Be",
+    "La",
+    "Ce",
+    "Pr",
+    "Nd",
+    "Sm",
+    "Eu",
+    "Gd",
+    "Tb",
+    "Dy",
+    "Ho",
+    "Er",
+    "Tm",
+    "Yb",
+    "Lu",
+    "Y",
+    "Sc",
+    "Pt",
+    "Pd",
+    "Rh",
+    "Ir",
+    "Ru",
+    "Os",
+    "Au",
+    "Re"
+  ],
+  "lab_policy": {
+    "values": [
+      "mu0_Ms_T",
+      "anisotropy_K1_MJ_m3",
+      "curie_temperature_K",
+      "n_samples"
+    ],
+    "gates": [
+      {
+        "value": "mu0_Ms_T",
+        "min": 0.8,
+        "why": "measured at 300 K"
+      },
+      {
+        "value": "anisotropy_K1_MJ_m3",
+        "min": 1.0,
+        "why": "uniaxial anisotropy"
+      },
+      {
+        "value": "curie_temperature_K",
+        "min": 550.0,
+        "why": "motor operating range"
+      },
+      {
+        "value": "n_samples",
+        "min": 2,
+        "why": "independent samples or devices"
+      }
+    ]
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "name": "refractory-hea-v1",
+  "domain": "hea",
+  "kind": "generic",
+  "description": "Light refractory bcc high-entropy alloy: mixing enthalpy inside the solid-solution window, ideal-entropy free energy of mixing of at most -0.05 eV/atom at 1273 K (re-derived in Lean), bcc below fcc, ductile by the Pugh criterion, density of at most 8.5 g/cm^3, for every model family.",
+  "raw": [
+    "h_mix_eV_per_atom",
+    "ts_mix_1273K_eV_per_atom",
+    "e_bcc_eV_per_atom",
+    "e_fcc_eV_per_atom",
+    "density_g_cm3",
+    "pugh_G_over_K"
+  ],
+  "quantities": [
+    {
+      "name": "h_mix_eV_per_atom",
+      "terms": {
+        "h_mix_eV_per_atom": 1
+      }
+    },
+    {
+      "name": "g_mix_1273K_eV_per_atom",
+      "terms": {
+        "h_mix_eV_per_atom": 1,
+        "ts_mix_1273K_eV_per_atom": -1
+      },
+      "why": "dH - T dS"
+    },
+    {
+      "name": "bcc_minus_fcc_eV_per_atom",
+      "terms": {
+        "e_bcc_eV_per_atom": 1,
+        "e_fcc_eV_per_atom": -1
+      },
+      "why": "E(bcc) - E(fcc)"
+    },
+    {
+      "name": "density_g_cm3",
+      "terms": {
+        "density_g_cm3": 1
+      }
+    },
+    {
+      "name": "pugh_G_over_K",
+      "terms": {
+        "pugh_G_over_K": 1
+      }
+    }
+  ],
+  "gates": [
+    {
+      "gate": "mixing_enthalpy",
+      "quantity": "h_mix_eV_per_atom",
+      "min": -0.155,
+      "max": 0.052,
+      "why": "empirical solid-solution window -15 to +5 kJ/mol"
+    },
+    {
+      "gate": "entropy_stabilized",
+      "quantity": "g_mix_1273K_eV_per_atom",
+      "max": -0.05,
+      "why": "ideal free energy of mixing at 1273 K"
+    },
+    {
+      "gate": "bcc_preferred",
+      "quantity": "bcc_minus_fcc_eV_per_atom",
+      "max": 0.0,
+      "why": "bcc is the lower-energy lattice"
+    },
+    {
+      "gate": "light",
+      "quantity": "density_g_cm3",
+      "max": 8.5,
+      "why": "at or below nickel superalloys"
+    },
+    {
+      "gate": "ductile",
+      "quantity": "pugh_G_over_K",
+      "min": 0.0,
+      "max": 0.571,
+      "why": "Pugh criterion K/G >= 1.75"
+    }
+  ],
+  "spreads": [
+    {
+      "quantity": "density_g_cm3",
+      "max": 0.4,
+      "why": "models agree within 0.4 g/cm^3"
+    },
+    {
+      "quantity": "h_mix_eV_per_atom",
+      "max": 0.05,
+      "why": "models agree within 50 meV/atom"
+    }
+  ],
+  "min_models": 2,
+  "forbidden_elements": [
+    "Tc",
+    "Pm",
+    "Po",
+    "At",
+    "Rn",
+    "Fr",
+    "Ra",
+    "Ac",
+    "Th",
+    "Pa",
+    "U",
+    "Np",
+    "Pu",
+    "Pb",
+    "Cd",
+    "Hg",
+    "Tl",
+    "Be",
+    "Co",
+    "Re",
+    "Os"
+  ],
+  "lab_policy": {
+    "values": [
+      "single_bcc_phase_fraction_pct",
+      "density_g_cm3",
+      "compressive_yield_1273K_MPa",
+      "compressive_strain_298K_pct",
+      "n_samples"
+    ],
+    "gates": [
+      {
+        "value": "single_bcc_phase_fraction_pct",
+        "min": 98.0,
+        "why": "XRD + EBSD after homogenization"
+      },
+      {
+        "value": "density_g_cm3",
+        "max": 8.5,
+        "near_quantity": "density_g_cm3",
+        "tol": 0.3,
+        "why": "Archimedes"
+      },
+      {
+        "value": "compressive_yield_1273K_MPa",
+        "min": 300.0,
+        "why": "hot strength"
+      },
+      {
+        "value": "compressive_strain_298K_pct",
+        "min": 10.0,
+        "why": "room-temperature ductility"
+      },
+      {
+        "value": "n_samples",
+        "min": 2,
+        "why": "independent samples or devices"
+      }
+    ]
+  }
+}

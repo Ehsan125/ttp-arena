@@ -1,0 +1,104 @@
+{
+  "name": "pv-slme-v1",
+  "domain": "photovoltaic",
+  "kind": "generic",
+  "description": "Non-toxic thin-film absorber with a spectroscopic limited maximum efficiency (SLME, TBmBJ scale) of at least 20 % for every model family, stable.",
+  "raw": [
+    "slme_pct",
+    "band_gap_eV",
+    "e_above_hull_eV_per_atom",
+    "min_phonon_freq_meV"
+  ],
+  "gates": [
+    {
+      "gate": "efficiency",
+      "quantity": "slme_pct",
+      "min": 20.0,
+      "why": "radiative efficiency ceiling worth a device"
+    },
+    {
+      "gate": "band_gap_window",
+      "quantity": "band_gap_eV",
+      "min": 0.3,
+      "max": 1.7,
+      "why": "PBE-scale solar window (PBE underestimates gaps)"
+    },
+    {
+      "gate": "thermodynamic_stability",
+      "quantity": "e_above_hull_eV_per_atom",
+      "max": 0.05,
+      "why": "plausibly synthesizable"
+    },
+    {
+      "gate": "dynamical_stability",
+      "quantity": "min_phonon_freq_meV",
+      "min": -0.5,
+      "why": "no imaginary modes at 0 K"
+    }
+  ],
+  "spreads": [
+    {
+      "quantity": "slme_pct",
+      "max": 8.0,
+      "why": "models agree within 8 percentage points"
+    },
+    {
+      "quantity": "band_gap_eV",
+      "max": 0.4,
+      "why": "gap heads agree within 0.4 eV"
+    }
+  ],
+  "min_models": 2,
+  "forbidden_elements": [
+    "Tc",
+    "Pm",
+    "Po",
+    "At",
+    "Rn",
+    "Fr",
+    "Ra",
+    "Ac",
+    "Th",
+    "Pa",
+    "U",
+    "Np",
+    "Pu",
+    "Pb",
+    "Cd",
+    "Hg",
+    "Tl",
+    "Be",
+    "As"
+  ],
+  "lab_policy": {
+    "values": [
+      "optical_gap_eV",
+      "pce_pct",
+      "stability_hours",
+      "n_samples"
+    ],
+    "gates": [
+      {
+        "value": "optical_gap_eV",
+        "min": 1.0,
+        "max": 1.8,
+        "why": "Shockley-Queisser window"
+      },
+      {
+        "value": "pce_pct",
+        "min": 5.0,
+        "why": "AM1.5G, masked, both scan directions"
+      },
+      {
+        "value": "stability_hours",
+        "min": 100.0,
+        "why": "at maximum power point"
+      },
+      {
+        "value": "n_samples",
+        "min": 2,
+        "why": "independent samples or devices"
+      }
+    ]
+  }
+}
