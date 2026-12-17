@@ -30,7 +30,7 @@ for entry in "${MODELS[@]}"; do
   run "$fam" screen --model "$spec" --max-templates "$MAX_TEMPLATES"
 done
 
-# Multi-model agreement: only what independent models agree on survives.
+# Multi-model agreement: only what distinct model families agree on survives.
 TTP=".venv-mace/bin/ttp-arena"; [ -x "$TTP" ] || TTP="$(ls .venv-*/bin/ttp-arena | head -n1)"
 SCREENS=(results/screen/*-*.csv)
 "$TTP" committee "${SCREENS[@]}" --out results/screen/committee.csv

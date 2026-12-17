@@ -31,8 +31,13 @@ ttp-arena committee results/screen/*-*.csv
 ### 2. Seal (pre-register) BEFORE anyone validates
 
 ```bash
-ttp-arena commit results/screen/committee.csv results/screen/*-*.csv
+ttp-arena commit results/screen/committee.csv results/screen/*-*.csv \
+    results/screen/inputs.json.gz results/screen/target.json results/screen/checkpoints.json
 ```
+
+Since v0.4.0 a commitment also binds **every input structure** (`inputs.json.gz`), the exact target and the SHA-256 of each model
+checkpoint. `ttp-arena run` writes and commits all of them for you, and refuses to commit if two model families did not screen
+the byte-identical input file.
 
 This command writes two files:
 
@@ -59,7 +64,8 @@ submissions/2026-12-20_<your-github-user>_<short-name>/
     committee.csv          # the exact committed files, unedited
     mace-medium-mpa-0.csv
     orb-orb_v3_conservative_inf_mpa.csv
-    structures/            # optional: results/screen/structures/, so others can reproduce
+    inputs.json.gz         # the exact input structures, so others can reproduce
+    target.json  checkpoints.json
     lab/                   # optional: lab reports
 ```
 
@@ -136,11 +142,12 @@ ttp-arena check /tmp/lean/Claims/C*.lean                 # re-read each certific
 cd /tmp/lean && lake build && cd -                       # the Lean kernel checks the same claims
 # 4. Are the numbers real? Re-run the candidate yourself, with no cache (GPU recommended).
 ttp-arena reproduce --model mace:medium-mpa-0 --candidate "mp-12345:Mn->Fe" \
-    --against $S/*.csv --structures $S/structures
+    --against $S/*.csv --structures $S/inputs.json.gz
 ```
 
 Post the `reproduce` output in the claim's issue. Both `REPRODUCED` and `NOT_REPRODUCED` are useful.
-Two independent `REPRODUCED` reports from different people lift the claim to level 3.
+Two independent `REPRODUCED` reports from different people lift the claim to level 3. A maintainer's own re-run
+(`ttp-arena reproduce --domain D`) is recorded with `independent: false` and never counts.
 
 ---
 
@@ -166,7 +173,9 @@ claim. `#print axioms Claims.<id>.clears_target` reports **no axioms at all**. C
 
 ```text
 error: tactic 'decide' proved that the proposition ... .clears naCathodeV1 = true is false
-``` `Theorems.lean` proves general facts once for all claims. For example, a claim with too few
+```
+
+`Theorems.lean` proves general facts once for all claims. For example, a claim with too few
 models can never clear a target.
 
 **What it does not prove:** that the model energies are physically correct, that the hull energy was
@@ -184,7 +193,7 @@ The toolchain version is pinned in `lean-toolchain`. On first use, `lake` downlo
 
 ## Claims in other domains (generic certificates)
 
-Superconductor, semiconductor and catalyst claims use the same ladder and the same commands with
+Claims in all other domains use the same ladder and the same commands with
 `--domain`. Their certificates are checked by `TtpArena/Generic.lean`, which is domain-agnostic:
 
 * each model commits **raw outputs** (for HER: slab, slab+H and H₂ energies), scaled to integers;
@@ -209,4 +218,6 @@ compute (λ for superconductors) enter as committed evidence columns and are che
 
 Reproductions, DFT checks, publications and lab records are appended to `evidence/ledger.jsonl`
 (`ttp-arena ledger add`). Each record is hash-chained to the previous one and carries an evidence tier,
-so a prediction can never be mistaken for a discovery. `ttp-arena ledger verify` checks the chain.
+so a prediction is not mistaken for a discovery. The tiers fall into three classes that are never merged:
+**A** computational agreement, **B** independent computational validation (DFT), **C** experimental validation
+([RESEARCH_QUESTIONS.md](RESEARCH_QUESTIONS.md#evidence-classes-are-never-merged)). `ttp-arena ledger verify` checks the chain.

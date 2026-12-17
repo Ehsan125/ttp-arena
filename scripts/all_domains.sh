@@ -9,7 +9,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-DOMAINS="${DOMAINS:-capacitor fuel_cell insulator superconductor semiconductor catalyst battery}"
+DOMAINS="${DOMAINS:-capacitor fuel_cell insulator superconductor semiconductor catalyst battery hea mof two_d ferroelectric magnetic piezoelectric photovoltaic thermoelectric}"
 CONTRIBUTOR="${CONTRIBUTOR:-$(git config user.name || echo anonymous)}"
 TTP=".venv-mace/bin/ttp-arena"; [ -x "$TTP" ] || TTP="$(ls .venv-*/bin/ttp-arena | head -n1)"
 

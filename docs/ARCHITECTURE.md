@@ -14,7 +14,8 @@ ttp-arena maturity   # L0–L5, computed from evidence in this repository, never
 ```
 
 **TTP** stands for *time to property*: how long it takes to go from an idea to a verified material
-property. The arena exists to shrink that time for everyone.
+property. The arena is infrastructure to measure that time, and potentially to shrink it; whether it does is an open
+question ([TTP.md](TTP.md)).
 
 ---
 
@@ -73,7 +74,7 @@ experimental evidence and reproducible discoveries.
 | Leaderboards | `leaderboard.py`, per domain, primary metric + CI | `ttp-arena leaderboard` |
 | Dual verification | `TtpArena/Basic.lean` (battery), `TtpArena/Generic.lean` (all other domains), Python mirrors | `ttp-arena certify`, `check` |
 
-### The seven built-in domains
+### The fifteen built-in domains
 
 | Domain | Properties | Models (one virtualenv per family on the RTX 4090 box) | What the models cannot decide (committed evidence or lab) |
 |---|---|---|---|
@@ -84,6 +85,18 @@ experimental evidence and reproducible discoveries.
 | **Capacitor** | permittivity, breakdown field, energy density, stability | **dielectric heads** per family (refractive index on Matbench `dielectric`, ε_total on MP DFPT, band gap) on frozen MACE / Orb / SevenNet / CHGNet / MatterSim features; the same backbones for phonons (ω_max) and hull; intrinsic breakdown from the Kim–Pilania–Ramprasad law | ferroelectric/anharmonic ε, dielectric loss, extrinsic breakdown (lab) |
 | **Fuel cell** | ORR activity, 4e⁻ selectivity, skin and alloy stability | five uMLIP families on Pt-/Pd-skin L1₂ alloy slabs: ΔΔG_OH\* vs Pt with the same model, ΔG_O\*, ΔG_OOH\*, U_L, segregation and formation energies | solvent, potential and coverage effects; nanoparticle shape; MP-trained potentials fail for O/OH near GGA+U metals (measured, recheck refuses them) |
 | **Insulator** | band gap, breakdown field, thermal conductivity, stability | band-gap heads + **phonons at three volumes** per family: θ_D, Grüneisen γ, Slack κ(300 K); MatterSim (finite-T training) and CHGNet join the three original families | κ beyond the Slack model (phono3py/BTE work orders), extrinsic breakdown (lab) |
+
+| **Thermoelectric** | Seebeck coefficient, power factor, lattice κ | transport heads (JARVIS) + quasi-harmonic phonons (Slack κ) | relaxation time, dopability, zT (lab) |
+| **Photovoltaic** | SLME, band gap, stability | SLME and band-gap heads, hull, phonons | defects, contacts, device efficiency (lab) |
+| **Magnetic** | saturation magnetization, stability, uniaxial lattice | magnetization head, hull, phonons | anisotropy, Curie temperature, magnetic order |
+| **Piezoelectric** | largest e_ij, band gap, point group | piezo head (the weakest in the package), symmetry, hull, phonons | d₃₃, losses, depolarization |
+| **Ferroelectric** | double-well depth, polarization, stability | potentials on polar/non-polar pairs; point-charge polarization | Born charges, coercive field, T_C |
+| **MOF** | CO₂ working capacity, pore size, framework stability | capacity head (hMOF, GCMC), geometry of the model-relaxed framework | chemisorption, water stability, measured uptake |
+| **High-entropy alloy** | mixing free energy, bcc preference, density, elastic moduli | potentials on seeded quasi-random supercells | short-range order, intermetallics, yield strength |
+| **2D material** | exfoliation energy, monolayer gap, stability | exfoliation and 2D-gap heads, phonons | dispersion, quasi-particle gap, mobility |
+
+The eight domains from Thermoelectric on were added in v0.4.0 and run with all five families. They share one driver
+(`ttp_arena/domains/driver.py`).
 
 Every domain is a `Domain` object (`ttp_arena/domains/base.py`) that declares the layers of the
 stack below. Third parties publish their own domain through the `ttp_arena.domains` entry point.
@@ -135,6 +148,8 @@ need for real synthesis may keep some domains below it.
 
 ## 5. The AlphaFold template
 
+The table shows the seven older domains; `ttp-arena alphafold --domain D` prints it for all fifteen.
+
 AlphaFold's lesson is not its network; it is the process that made the breakthrough possible.
 Four ingredients came first, then scaled computation:
 
@@ -178,7 +193,7 @@ A scientific community configures a new domain with seven things, and the core s
 6. experimental validation protocols (a lab policy),
 7. public evidence and reproducibility standards.
 
-`ttp-arena new-domain thermoelectric` writes that package. Its stack audit and maturity start at L0
+`ttp-arena new-domain solid_electrolyte` writes that package. Its stack audit and maturity start at L0
 like everyone else's.
 
 ## 7. Why open verification matters now: the lock-in
@@ -215,7 +230,7 @@ open evidence, open code.
 | Horizon | Milestones |
 |---|---|
 | 2026–2027 | battery at L3 with external submissions; benchmarks from ≥ 5 families in every domain; λ evidence pipeline (EPW work orders); DOI-backed HER and ORR activity references; DFPT permittivity and BTE thermal-conductivity evidence for capacitor and insulator hits; first community plugin |
-| 2028–2029 | first lab-confirmed claims (L4 battery); independent verifier re-implementation; solid-oxide fuel-cell electrolytes, solid electrolytes and thermoelectrics plugins; outcome bounties paid against Lean predicates |
+| 2028–2029 | first lab-confirmed claims (L4 battery); independent verifier re-implementation; solid-oxide fuel-cell electrolytes, and solid-electrolyte plugins; outcome bounties paid against Lean predicates |
 | 2030–2032 | several independent operators and labs per domain (L4 across domains); self-driving-lab actuation through the work-order format; generative models as first-class candidate sources |
 | 2033–2035 | a widely adopted, interoperable verification utility (L5 where physics and regulation allow): any claim of an AI-discovered material arrives with a TTP commitment, certificate and evidence trail |
 
