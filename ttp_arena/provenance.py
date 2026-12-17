@@ -109,3 +109,33 @@ def read_inputs(path: str | Path) -> dict[str, dict]:
     with gzip.open(path, "rt") as fh:
         data = json.load(fh)
     return {cid: {role: Structure.from_dict(s) for role, s in roles.items()} for cid, roles in data.items()}
+
+
+def _same_inputs(a, b, tol: float = 1e-9) -> bool:
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(_same_inputs(a[k], b[k], tol) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(_same_inputs(x, y, tol) for x, y in zip(a, b))
+    if isinstance(a, float) or isinstance(b, float):
+        return isinstance(a, (int, float)) and isinstance(b, (int, float)) and abs(a - b) <= tol * max(1.0, abs(a))
+    return a == b
+
+
+def share_inputs(path: str | Path, inputs: dict[str, dict]) -> tuple[str, dict[str, dict]]:
+    """Save the inputs, or keep the file another model family already saved, and return (SHA-256, structures AS SAVED).
+
+    Each family lives in its own environment, and different numpy versions round the generated coordinates
+    differently in the last digit (up to 2e-15 relative). The first family therefore writes the file and every
+    family screens the structures read back from it, so "the same inputs" is true to the byte.
+    """
+    path = Path(path)
+    fresh = json.loads(json.dumps(inputs, default=float))
+    if path.exists():
+        try:
+            with gzip.open(path, "rt") as fh:
+                saved = json.load(fh)
+        except (OSError, EOFError, ValueError):
+            saved = None
+        if saved is not None and _same_inputs(saved, fresh):
+            return sha256_file(path), read_inputs(path)
+    return write_inputs(path, inputs), read_inputs(path)

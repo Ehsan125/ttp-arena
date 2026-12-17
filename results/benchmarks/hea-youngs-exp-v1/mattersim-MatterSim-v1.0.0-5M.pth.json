@@ -1,0 +1,33 @@
+{
+  "benchmark": "hea-youngs-exp-v1",
+  "version": 1,
+  "domain": "hea",
+  "quantity": "youngs_modulus_GPa",
+  "kind": "experimental",
+  "reference_sha256": "27b67d923a6b0b92ba308d7715df58606acb2be36d23bc266ec90b2dbeb8b73c",
+  "locked": true,
+  "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+  "family": 4,
+  "metrics": {
+    "n": 32,
+    "n_failed": 0,
+    "unit": "GPa",
+    "mae": 55.15372,
+    "mae_ci95": [
+      45.437576,
+      65.458256
+    ],
+    "rmse": 62.668189,
+    "bias": -46.843823,
+    "spearman": 0.5529,
+    "pearson_r": 0.6287
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 69.0,
+    "gpu_kwh": 0.002574580502919971,
+    "method": "nvidia-smi-power-sampling",
+    "items": 32,
+    "items_per_kwh": 12429.2
+  }
+}

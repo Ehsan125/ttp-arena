@@ -44,6 +44,7 @@ class GpuEnergyMeter:
         self._thread: threading.Thread | None = None
         self._start_mj: int | None = None
         self.method: str | None = None
+        self._done = False
 
     def __enter__(self):
         self._t0 = time.perf_counter()
@@ -90,6 +91,15 @@ class GpuEnergyMeter:
             time.sleep(self.interval)
 
     def __exit__(self, *exc):
+        self._finish()
+        return False
+
+    def _finish(self) -> None:
+        """Close the measurement once: on exit, or when the summary is read inside the `with` block.
+        (Until v0.4.0 a summary read inside the block silently reported 0 s and no energy.)"""
+        if self._done:
+            return
+        self._done = True
         self.seconds = time.perf_counter() - self._t0
         if self._nvml is None:
             if self._thread:
@@ -97,7 +107,7 @@ class GpuEnergyMeter:
                 self._thread.join()
                 self._samples.append((time.perf_counter(), self._samples[-1][1])) if self._samples else None
                 self.kwh = self._integrate() if len(self._samples) > 1 else None
-            return False
+            return
         if self._start_mj is not None:
             end_mj = self._nvml.nvmlDeviceGetTotalEnergyConsumption(self._handle)
             self.kwh = (end_mj - self._start_mj) / 3.6e9
@@ -110,12 +120,12 @@ class GpuEnergyMeter:
             self._nvml.nvmlShutdown()
         except Exception:
             pass
-        return False
 
     def _integrate(self) -> float:
         return sum(w * (t2 - t1) for (t1, w), (t2, _) in zip(self._samples, self._samples[1:])) / 3.6e6
 
     def summary(self, n_items: int) -> dict:
+        self._finish()
         out = {"gpu": self.gpu_name, "wall_seconds": round(self.seconds, 1), "gpu_kwh": self.kwh, "method": self.method, "items": n_items}
         if self.kwh:
             out["items_per_kwh"] = round(n_items / self.kwh, 1)

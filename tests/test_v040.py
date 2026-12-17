@@ -242,3 +242,29 @@ def test_desodiation_is_model_independent_and_exact():
         d, c = Structure.from_dict(v["discharged"]).composition, Structure.from_dict(v["charged"]).composition
         assert 1 - c["Na"] / d["Na"] == pytest.approx(ref.loc[k, "fraction_na_removed"], abs=0.02), k
         assert {e: n for e, n in d.items() if e.symbol != "Na"} == {e: n for e, n in c.items() if e.symbol != "Na"}
+
+
+def test_inputs_are_shared_to_the_byte(tmp_path):
+    from pymatgen.core import Lattice, Structure
+
+    from ttp_arena.provenance import share_inputs
+
+    def make(eps, a=4.2):
+        return {"x": {"bulk": Structure(Lattice.cubic(a), ["Na", "Cl"], [[0, 0, 0], [0.3 + eps, 0.5, 0.5]]).as_dict()}}
+
+    f = tmp_path / "inputs.json.gz"
+    h1, s1 = share_inputs(f, make(0.0))
+    h2, s2 = share_inputs(f, make(1e-15))  # another numpy
+    assert h1 == h2 and (s1["x"]["bulk"].frac_coords == s2["x"]["bulk"].frac_coords).all()
+    assert share_inputs(f, make(0.0, a=4.3))[0] != h1  # really different inputs replace the file
+
+
+def test_energy_summary_inside_the_block_is_measured():
+    import time
+
+    from ttp_arena.power import GpuEnergyMeter
+
+    with GpuEnergyMeter() as m:
+        time.sleep(0.15)
+        s = m.summary(3)
+    assert s["wall_seconds"] >= 0.1 and m.summary(3) == s

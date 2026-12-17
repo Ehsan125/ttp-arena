@@ -177,7 +177,7 @@ def run_screen(
     from .hull import e_above_hull, model_phase_diagram, structure_elements
     from .mp_data import fetch_electrodes, fetch_known_formulas, fetch_structures
     from .prior_art import prior_art_counts
-    from .provenance import INPUTS, load_with_checkpoints, software_record, write_inputs
+    from .provenance import INPUTS, load_with_checkpoints, share_inputs, software_record
     from .target import gate_report, load_target
 
     substituents = substituents or DEFAULT_SUBSTITUENTS
@@ -205,9 +205,10 @@ def run_screen(
             jobs.append((cand.candidate_id, e, cand.discharged, cand.charged, False, None))
 
     # Every exact input structure, saved BEFORE anything is computed: re-running never needs the Materials Project.
-    inputs_sha = write_inputs(
+    inputs_sha, shared = share_inputs(
         out_dir / "screen" / INPUTS, {cid: {"discharged": sd.as_dict(), "charged": sc.as_dict()} for cid, _, sd, sc, _, _ in jobs}
     )
+    jobs = [(cid, e, shared[cid]["discharged"], shared[cid]["charged"], ctrl, v) for cid, e, _, _, ctrl, v in jobs]
 
     rows = []
     with GpuEnergyMeter() as meter:

@@ -129,7 +129,7 @@ def run_screen(
 
     from ..calculators import model_tag
     from ..power import GpuEnergyMeter
-    from ..provenance import INPUTS, software_record, write_inputs
+    from ..provenance import INPUTS, share_inputs, software_record
     from .common import add_hull, add_novelty, results_dir, write_result
 
     if target is None:
@@ -143,7 +143,7 @@ def run_screen(
         rest = [c for c in cands if not c.control]
         cands = ctrl + random.Random(seed).sample(rest, min(len(rest), max(0, max_candidates - len(ctrl))))
     rdir = results_dir(out_dir, screen.domain, "screen")
-    digest = write_inputs(rdir / INPUTS, {c.id: {k: s.as_dict() for k, s in c.inputs.items()} for c in cands})
+    digest, shared = share_inputs(rdir / INPUTS, {c.id: {k: s.as_dict() for k, s in c.inputs.items()} for c in cands})
 
     rows = []
     with GpuEnergyMeter() as meter:
@@ -151,7 +151,7 @@ def run_screen(
         for c in tqdm(cands, desc=f"screen {screen.domain} {model}"):
             base = base_row(c, screen.domain)
             try:
-                rows.append({**base, "error": "", **screen.evaluate(ctx, c.inputs, base)})
+                rows.append({**base, "error": "", **screen.evaluate(ctx, shared[c.id], base)})
             except Exception as exc:  # failures are data too, unless the machine failed rather than the model
                 if infrastructure_error(exc):
                     raise

@@ -14,13 +14,14 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-34D399"></a>
 </p>
 
-<h3 align="center">AI proposes. Independent models agree. Lean proves. The lab confirms.</h3>
+<h3 align="center">AI proposes. Distinct models must agree. Lean checks. The lab decides.</h3>
 
 <p align="center">
-  <b>The open harness for verifiable scientific discovery</b>, for 🔋 batteries · 🧲 superconductors · 💡 semiconductors · ⚗️ catalysts ·<br>
-  🔌 capacitors · ⛽ fuel cells · 🧱 insulators.<br>
-  Screen materials with several independent AI models on one GPU, pre-register every prediction with a hash,<br>
-  and back every claim with a machine-checked proof, so anyone, anywhere, can check it.
+  <b>An open, executable audit trail for AI materials prediction</b>, in 15 material domains:<br>
+  🔋 batteries · 🧲 superconductors · 💡 semiconductors · ⚗️ catalysts · 🔌 capacitors · ⛽ fuel cells · 🧱 insulators ·<br>
+  ♨️ thermoelectrics · ☀️ photovoltaics · 🧭 magnets · 🎛️ piezoelectrics · 💾 ferroelectrics · 🕸️ MOFs · 🔩 high-entropy alloys · 📄 2D materials.<br>
+  Screen with several architecturally distinct AI models on one GPU, pre-register predictions, inputs and targets with one hash,<br>
+  and back every claim with a machine-checked certificate that anyone can re-check.
 </p>
 
 <p align="center">
@@ -50,13 +51,18 @@ are hard to trust:
 
 **TTP Arena** turns a claim like "my model found a better cathode" into something a stranger can check
 in minutes. **TTP stands for *time to property*:** how long it takes to go from an idea to a verified
-material property. The arena exists to make that time shorter.
+material property. The arena is infrastructure to *measure* that time, and potentially to shorten it. No speed-up is
+claimed: that needs a paired baseline nobody has run yet ([docs/TTP.md](docs/TTP.md)).
+
+> **Status of the evidence.** Everything here is **computational**. No candidate has been validated by DFT, reproduced by an
+> outside group or made in a laboratory. How this differs from MLIP Arena, Matbench Discovery, A-Lab and others is in
+> [docs/NOVELTY.md](docs/NOVELTY.md).
 
 | Problem | What TTP Arena does |
 |---|---|
-| One model's blind spots | **Multi-model agreement.** A candidate counts only if independent ML potentials (MACE, Orb, SevenNet, CHGNet, MatterSim, UMA) agree on it. Every gate is applied to the *worst* model. |
+| One model's blind spots | **Multi-model agreement.** A candidate counts only if architecturally distinct ML potentials (MACE, Orb, SevenNet, CHGNet, MatterSim, UMA) agree on it. Every gate is applied to the *worst* model. Their errors are correlated, and we measure how much ([INDEPENDENCE](docs/INDEPENDENCE.md)). |
 | Self-made yardsticks | **An open benchmark registry.** Hash-locked reference sets from Matbench, the Materials Project, Mamun et al. and measured data; every model is scored the same way, and every score is a Lean theorem. Anyone can add a benchmark. |
-| Predictions edited later | **Pre-registration.** `ttp-arena commit` publishes a salted SHA-256 of every prediction *before* anyone validates them. |
+| Predictions edited later | **Pre-registration.** `ttp-arena commit` publishes a salted SHA-256 of every prediction, **input structure, target and model checkpoint** *before* anyone validates them. |
 | "Trust me" arithmetic | **Lean-checked claims.** Every claim compiles to a [Lean 4](https://lean-lang.org) theorem. The Lean kernel re-derives voltage, capacity, energy and volume change in exact integer arithmetic and checks every gate. |
 | Unreproducible runs | **Reproducibility bundle.** Exact package versions, GPU, driver and a SHA-256 manifest. `ttp-arena reproduce` re-runs any candidate from scratch. |
 | Hidden calibration | **Built-in controls.** Every screen re-predicts known Materials Project electrodes, so its error bar is always visible. |
@@ -66,27 +72,37 @@ material property. The arena exists to make that time shorter.
 > that allows anyone, anywhere, to discover materials, and prove that those discoveries are real."*
 >
 > TTP Arena is organized as an Industrial Intelligence Stack with an L0–L5 maturation curve.
-> Batteries were the first application; the same core now runs seven domains, and anyone can add an eighth.
+> Batteries were the first application; the same core now runs 15 domains, and anyone can add another.
 > See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## 🧩 Domains
 
 | Domain | Question | Models | Benchmark | Target |
 |---|---|---|---|---|
-| 🔋 **Battery** (first application) | voltage, capacity, stability, swelling | MACE, Orb, SevenNet uMLIPs | 396 MP Na electrodes | [`na-cathode-v1`](TARGET.md) |
+| 🔋 **Battery** (first application) | voltage, capacity, stability, swelling | five uMLIP families | 396 MP Na electrodes; 6 **measured** voltages | [`na-cathode-v1`](TARGET.md) |
 | 🧲 **Superconductor** | Tc, pressure, critical field, current | the same uMLIPs as phonon engines (θ_D, ω_log, stability under pressure) + Allen–Dynes | Debye temperatures of 26 elements vs experiment | [`sc-phonon-prescreen-v1`, `sc-conventional-v1`](docs/TARGETS.md) |
 | 💡 **Semiconductor** | band gap, mobility, stability | band-gap heads on frozen MACE / Orb / SevenNet features (shipped) | Matbench `mp_gap` fold 0 (21k crystals) | [`pv-absorber-v1`](docs/TARGETS.md) |
 | ⚗️ **Catalyst** | activity, selectivity, stability | uMLIPs on single-atom-alloy slabs: ΔG_H\*, ΔE_CO\*, substitution, segregation | fcc lattice constants vs experiment; H\* adsorption, Mamun et al. (7,035 DFT reactions) | [`her-saa-v1`](docs/TARGETS.md) |
-| 🔌 **Capacitor** (new) | permittivity, breakdown field, energy density | permittivity and refractive-index heads on frozen backbones, model phonons; Kim–Pilania–Ramprasad breakdown law; U = ½ε₀ε_rE_b² | Materials Project DFPT ε (1,457), Matbench `dielectric` (953), Matbench `phonons` (167) | [`dielectric-capacitor-v1`](docs/TARGETS.md) |
-| ⛽ **Fuel cell** (new) | ORR activity, 4e⁻ selectivity, skin and alloy stability | Pt/Pd-skin L1₂ slabs: ΔG_O\*, ΔG_OH\*, ΔG_OOH\*, limiting potential, segregation | OH\*/O\* adsorption, Mamun et al. (1,211 / 5,662); Pt–M/Pd–M formation energies (94) | [`orr-pt-alloy-v1`](docs/TARGETS.md) |
-| 🧱 **Insulator** (new) | thermal conductivity, breakdown field, gap | phonons at three volumes → acoustic Debye temperature and Grüneisen γ → Morelli–Slack κ(300 K) | measured κ(300 K) of 19 crystals; Matbench `phonons` | [`power-insulator-v1`](docs/TARGETS.md) |
+| 🔌 **Capacitor** | permittivity, breakdown field, energy density | permittivity and refractive-index heads on frozen backbones, model phonons; Kim–Pilania–Ramprasad breakdown law; U = ½ε₀ε_rE_b² | Materials Project DFPT ε (1,457), Matbench `dielectric` (953), Matbench `phonons` (167) | [`dielectric-capacitor-v1`](docs/TARGETS.md) |
+| ⛽ **Fuel cell** | ORR activity, 4e⁻ selectivity, skin and alloy stability | Pt/Pd-skin L1₂ slabs: ΔG_O\*, ΔG_OH\*, ΔG_OOH\*, limiting potential, segregation | OH\*/O\* adsorption, Mamun et al. (1,211 / 5,662); Pt–M/Pd–M formation energies (94) | [`orr-pt-alloy-v1`](docs/TARGETS.md) |
+| 🧱 **Insulator** | thermal conductivity, breakdown field, gap | phonons at three volumes → acoustic Debye temperature and Grüneisen γ → Morelli–Slack κ(300 K) | measured κ(300 K) of 19 crystals; Matbench `phonons` | [`power-insulator-v1`](docs/TARGETS.md) |
+| ♨️ **Thermoelectric** (new) | Seebeck, power factor, lattice κ | transport heads + model phonons → Slack κ | JARVIS-DFT Seebeck and power factor (2,800 each) | [`thermoelectric-v1`](docs/TARGETS.md) |
+| ☀️ **Photovoltaic** (new) | efficiency limit (SLME), gap, stability | SLME and gap heads | JARVIS-DFT SLME (1,949) | [`pv-slme-v1`](docs/TARGETS.md) |
+| 🧭 **Magnetic** (new) | saturation magnetization, easy axis, no rare earths | magnetization head + symmetry | JARVIS-DFT magnetization (2,800) | [`re-free-magnet-v1`](docs/TARGETS.md) |
+| 🎛️ **Piezoelectric** (new) | stress coefficient, lead-free | piezo head + point-group gate | JARVIS-DFT tensors (501) | [`pb-free-piezo-v1`](docs/TARGETS.md) |
+| 💾 **Ferroelectric** (new) | double well, polarization, gap | native energies of polar and non-polar phases | Smidt et al. double wells and polarizations (45 each) | [`pb-free-ferroelectric-v1`](docs/TARGETS.md) |
+| 🕸️ **MOF** (new) | CO₂ working capacity, pore access, framework integrity | CO₂ head + pore geometry of the relaxed framework | GCMC uptake of 1,600 hypothetical MOFs | [`mof-co2-v1`](docs/TARGETS.md) |
+| 🔩 **High-entropy alloy** (new) | mixing free energy, density, ductility | native energies and stresses of quasi-random cells | **measured** density (22) and Young's modulus (32) | [`refractory-hea-v1`](docs/TARGETS.md) |
+| 📄 **2D material** (new) | exfoliation energy, monolayer gap | heads + monolayer phonons and hull | Matbench `jdft2d` (128), JARVIS 2D gaps (221) | [`channel-2d-v1`](docs/TARGETS.md) |
 
 ```bash
 ttp-arena domains                                   # every installed domain, including plugins
 ttp-arena run --domain catalyst --quick             # bench → screen → committee → commit → certify → work orders
 ttp-arena stack                                     # the 9-layer Industrial Intelligence Stack, audited per domain
 ttp-arena maturity                                  # L0–L5, computed from evidence in the repository
-ttp-arena new-domain thermoelectric                 # scaffold your own domain plugin
+ttp-arena ttp                                       # time to property: hours from registration to each class of evidence
+ttp-arena study correlation                         # are the models' errors independent? (also: committee, tamper, sensitivity, overlap)
+ttp-arena new-domain solid_electrolyte               # scaffold your own domain plugin
 ```
 
 The live reports: [STACK.md](docs/STACK.md) · [MATURITY.md](docs/MATURITY.md) · [LEADERBOARD.md](docs/LEADERBOARD.md) · [GOVERNANCE.md](GOVERNANCE.md).
@@ -165,7 +181,7 @@ Every command takes `--domain`; other domains' claims are checked by the generic
 
 A sodium-ion cathode made from earth-abundant elements, with no cobalt and no lithium. It must
 deliver 2.8 to 4.3 V and at least 350 Wh/kg, change volume by at most 8 %, sit within 50 meV/atom
-of the convex hull, and get agreement from at least 2 independent model families within 0.25 V.
+of the convex hull, and get agreement from at least 2 distinct model families within 0.25 V.
 See [TARGET.md](TARGET.md). Targets are versioned JSON, mirrored in Lean.
 
 ## ✅ Verify someone else's claim
@@ -177,7 +193,7 @@ Every claim moves up the same ladder. Each rung is something **you** can check.
 | 0 · Sealed | A hash was posted publicly, with a timestamp | The *Pre-registration* issue |
 | 1 · Revealed | The files match the hash exactly | `ttp-arena verify files... --reveal reveal.json` |
 | 2 · Certified | The numbers clear every gate, proved by the Lean kernel | `lake build` (CI does this on every PR) |
-| 3 · Reproduced | An independent GPU gets the same numbers | `ttp-arena reproduce --candidate ID --against *.csv` |
+| 3 · Reproduced | Someone outside the project gets the same numbers ([guide](docs/REPRODUCE.md)) | `ttp-arena reproduce --candidate ID --against *.csv` |
 | 4 · DFT-validated | Independent DFT agrees | inputs and outputs attached to the issue |
 | 5 · Lab-confirmed | Synthesized and cycled, inside the committed error band | a `lab_confirms` theorem in Lean |
 
@@ -243,7 +259,7 @@ contribute a benchmark are in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 ## 🏆 Leaderboard
 
-All results below were produced on **one RTX 4090** (Ubuntu 24.04) with five independent ML potential
+All results below were produced on **one RTX 4090** (Ubuntu 24.04) with five architecturally distinct ML potential
 families (MACE, Orb, SevenNet, CHGNet, MatterSim), one virtualenv each. Every number is re-generated by `ttp-arena leaderboard` from committed
 result files; the full tables with confidence intervals are in [docs/LEADERBOARD.md](docs/LEADERBOARD.md).
 
@@ -261,7 +277,7 @@ for every model in every domain above. Every model
 passes all 35 red-team probes (rotation, translation, permutation, extensivity, smoothness, force
 consistency, determinism, out-of-distribution, tamper resistance); reports in [`results/redteam/`](results/redteam/).
 
-### Screens: what independent models agreed on
+### Screens: what the model families agreed on
 
 | Domain | Target | Candidates | Pass every gate for every model | Notes |
 |---|---|---|---|---|

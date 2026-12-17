@@ -1,0 +1,43 @@
+{
+  "domain": "hea",
+  "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+  "benchmarks": [
+    "hea-density-exp-v1",
+    "hea-youngs-exp-v1"
+  ],
+  "metrics": {
+    "hea_density_exp_v1": {
+      "n": 22,
+      "n_failed": 0,
+      "unit": "g/cm^3",
+      "mae": 0.288842,
+      "mae_ci95": [
+        0.160311,
+        0.466376
+      ],
+      "rmse": 0.459535,
+      "bias": 0.19217,
+      "spearman": 0.9774,
+      "pearson_r": 0.9906
+    },
+    "hea_youngs_exp_v1": {
+      "n": 32,
+      "n_failed": 0,
+      "unit": "GPa",
+      "mae": 55.15372,
+      "mae_ci95": [
+        45.437576,
+        65.458256
+      ],
+      "rmse": 62.668189,
+      "bias": -46.843823,
+      "spearman": 0.5529,
+      "pearson_r": 0.6287
+    }
+  },
+  "energy": {
+    "wall_seconds": 99.2,
+    "gpu_kwh": 0.0034231885680370403,
+    "items": 54
+  }
+}
