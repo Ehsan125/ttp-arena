@@ -44,6 +44,7 @@ An evidence framework that answers an external audit, and eight new material dom
   signed volume, so their stress had the wrong sign; variable-cell relaxations collapsed and the GPU ran out of memory. A first
   recorded ferroelectric run failed this way and was discarded unpublished; the recorded run is the one after the fix.
   MACE, ORB and SevenNet were unaffected, and no other domain or benchmark has left-handed inputs.
+* The red-team report no longer crashes on models that return float32 values (CHGNet, MatterSim).
 
 ## 0.3.0
 
