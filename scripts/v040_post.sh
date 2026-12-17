@@ -4,7 +4,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 TTP=.venv-mace/bin/ttp-arena
 CONTRIBUTOR="${CONTRIBUTOR:-$(git config user.name || echo anonymous)}"
-NEW="hea-density-exp-v1 hea-youngs-exp-v1 hmof-co2-v1 jarvis-2d-gap-v1 jarvis-magnetization-v1 jarvis-piezo-v1 jarvis-powerfactor-v1 jarvis-seebeck-v1 jarvis-slme-v1 matbench-jdft2d-v1 smidt-double-well-v1 smidt-polarization-v1 na-voltage-exp-v1"
+NEW="${NEW:-hea-density-exp-v1 hea-youngs-exp-v1 hmof-co2-v1 jarvis-2d-gap-v1 jarvis-magnetization-v1 jarvis-piezo-v1 jarvis-powerfactor-v1 jarvis-seebeck-v1 jarvis-slme-v1 matbench-jdft2d-v1 smidt-double-well-v1 smidt-polarization-v1 na-voltage-exp-v1}"
 BENCHMARKS="$NEW" bash scripts/run_benchmarks.sh
 for spec in mace:medium-mpa-0 orb:orb_v3_conservative_inf_mpa sevenn:7net-mf-ompa/mpa chgnet:0.3.0 mattersim:MatterSim-v1.0.0-5M.pth; do
   fam="${spec%%:*}"

@@ -31,11 +31,19 @@ An evidence framework that answers an external audit, and eight new material dom
   piezoelectric coefficient, CO2 working capacity, monolayer gap and exfoliation energy.
 * Native physics without heads for alloys (mixing enthalpy, density, elastic moduli) and ferroelectrics (double well, polarization).
 * Thirteen new locked benchmarks, three of them **measured**: alloy densities, alloy Young's moduli and sodium-cathode voltages.
+* **Recorded runs** (five families, committed before reveal): battery, high-entropy alloy, MOF, 2D, ferroelectric and magnetic.
+  Piezoelectric, photovoltaic and thermoelectric ship as code and heads, but **have no recorded run yet**, and their four
+  benchmarks (`jarvis-piezo-v1`, `jarvis-powerfactor-v1`, `jarvis-seebeck-v1`, `jarvis-slme-v1`) are not scored in this release.
+  Both follow in a later release.
 
 **Fixes**
 
 * Known compounds whose formula the Materials Project orders differently (PbTe is `TePb`) are no longer dropped from the controls.
 * The battery domain uses all five model families.
+* **Ferroelectric cells are right-handed.** The stored Smidt pairs have left-handed cells. CHGNet and MatterSim divide by the
+  signed volume, so their stress had the wrong sign; variable-cell relaxations collapsed and the GPU ran out of memory. A first
+  recorded ferroelectric run failed this way and was discarded unpublished; the recorded run is the one after the fix.
+  MACE, ORB and SevenNet were unaffected, and no other domain or benchmark has left-handed inputs.
 
 ## 0.3.0
 
