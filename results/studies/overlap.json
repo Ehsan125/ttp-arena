@@ -1,0 +1,215 @@
+{
+ "hmof-co2-v1": {
+  "n_test": 1600,
+  "row_overlap": 0,
+  "formula_overlap": 0.420625,
+  "mae": {
+   "chgnet": {
+    "formula_seen": 0.8183029011118873,
+    "formula_unseen": 0.9497583969279446
+   },
+   "mace": {
+    "formula_seen": 0.7039760745081384,
+    "formula_unseen": 0.8296391835903294
+   },
+   "mattersim": {
+    "formula_seen": 0.8703710531507179,
+    "formula_unseen": 1.016962642387372
+   },
+   "orb": {
+    "formula_seen": 0.5964661007455085,
+    "formula_unseen": 0.7319799389826529
+   },
+   "sevenn": {
+    "formula_seen": 0.617027193605051,
+    "formula_unseen": 0.7877090316283921
+   }
+  }
+ },
+ "jarvis-2d-gap-v1": {
+  "n_test": 221,
+  "row_overlap": 0,
+  "formula_overlap": 0.2398190045248869,
+  "mae": {
+   "chgnet": {
+    "formula_seen": 0.31587583356463794,
+    "formula_unseen": 0.5803805916086243
+   },
+   "mace": {
+    "formula_seen": 0.3212800148465401,
+    "formula_unseen": 0.47432659902540325
+   },
+   "mattersim": {
+    "formula_seen": 0.18406368508911308,
+    "formula_unseen": 0.44691886639703154
+   },
+   "orb": {
+    "formula_seen": 0.19936641004028094,
+    "formula_unseen": 0.3688728672817848
+   },
+   "sevenn": {
+    "formula_seen": 0.17700925248746793,
+    "formula_unseen": 0.49156578365446296
+   }
+  }
+ },
+ "jarvis-magnetization-v1": {
+  "n_test": 2800,
+  "row_overlap": 0,
+  "formula_overlap": 0.2507142857142857,
+  "mae": {
+   "chgnet": {
+    "formula_seen": 0.051336979387011,
+    "formula_unseen": 0.05643366979947064
+   },
+   "mace": {
+    "formula_seen": 0.049440861568725826,
+    "formula_unseen": 0.05534192800350897
+   },
+   "mattersim": {
+    "formula_seen": 0.0542943336231543,
+    "formula_unseen": 0.05192581983095754
+   },
+   "orb": {
+    "formula_seen": 0.051131257577300054,
+    "formula_unseen": 0.04829706832550607
+   },
+   "sevenn": {
+    "formula_seen": 0.05704432562119391,
+    "formula_unseen": 0.05841786570598364
+   }
+  }
+ },
+ "jarvis-piezo-v1": {
+  "n_test": 501,
+  "row_overlap": 0,
+  "formula_overlap": 0.3393213572854291,
+  "mae": {}
+ },
+ "jarvis-powerfactor-v1": {
+  "n_test": 2800,
+  "row_overlap": 0,
+  "formula_overlap": 0.23892857142857143,
+  "mae": {}
+ },
+ "jarvis-seebeck-v1": {
+  "n_test": 2800,
+  "row_overlap": 0,
+  "formula_overlap": 0.23892857142857143,
+  "mae": {}
+ },
+ "jarvis-slme-v1": {
+  "n_test": 1949,
+  "row_overlap": 0,
+  "formula_overlap": 0.39148281169830684,
+  "mae": {}
+ },
+ "matbench-dielectric-v1": {
+  "n_test": 953,
+  "row_overlap": 0,
+  "formula_overlap": 0.2266526757607555,
+  "mae": {
+   "chgnet": {
+    "formula_seen": 0.10352998293767153,
+    "formula_unseen": 0.19702468222790204
+   },
+   "mace": {
+    "formula_seen": 0.11602817406915734,
+    "formula_unseen": 0.19484803129604553
+   },
+   "mattersim": {
+    "formula_seen": 0.08868646580614868,
+    "formula_unseen": 0.1843920961808576
+   },
+   "orb": {
+    "formula_seen": 0.11785530512075072,
+    "formula_unseen": 0.15114997149825904
+   },
+   "sevenn": {
+    "formula_seen": 0.10070011539823034,
+    "formula_unseen": 0.20149451487375825
+   }
+  }
+ },
+ "matbench-jdft2d-v1": {
+  "n_test": 128,
+  "row_overlap": 0,
+  "formula_overlap": 0.1484375,
+  "mae": {
+   "chgnet": {
+    "formula_seen": 0.08681358821788591,
+    "formula_unseen": 0.13470796298686735
+   },
+   "mace": {
+    "formula_seen": 0.07150368935073047,
+    "formula_unseen": 0.13622102171227687
+   },
+   "mattersim": {
+    "formula_seen": 0.10074376935497066,
+    "formula_unseen": 0.1167607328409317
+   },
+   "orb": {
+    "formula_seen": 0.07815613306306532,
+    "formula_unseen": 0.1274557933240418
+   },
+   "sevenn": {
+    "formula_seen": 0.06876232120554068,
+    "formula_unseen": 0.12640815622277216
+   }
+  }
+ },
+ "matbench-mp-gap-v1": {
+  "n_test": 21223,
+  "row_overlap": 0,
+  "formula_overlap": 0.34057390566837864,
+  "mae": {
+   "chgnet": {
+    "formula_seen": 0.23633402250429195,
+    "formula_unseen": 0.2394630742072487
+   },
+   "mace": {
+    "formula_seen": 0.20093738363955052,
+    "formula_unseen": 0.20027724315200188
+   },
+   "mattersim": {
+    "formula_seen": 0.19192816826081552,
+    "formula_unseen": 0.1783958166763223
+   },
+   "orb": {
+    "formula_seen": 0.14980797489150052,
+    "formula_unseen": 0.1354958105028344
+   },
+   "sevenn": {
+    "formula_seen": 0.18197587395354392,
+    "formula_unseen": 0.1683871943253349
+   }
+  }
+ },
+ "mp-dfpt-permittivity-v1": {
+  "n_test": 1457,
+  "row_overlap": 0,
+  "formula_overlap": 0.16746739876458477,
+  "mae": {
+   "chgnet": {
+    "formula_seen": 0.1101025407244651,
+    "formula_unseen": 0.0973665126250551
+   },
+   "mace": {
+    "formula_seen": 0.10684361344624349,
+    "formula_unseen": 0.0932279697153527
+   },
+   "mattersim": {
+    "formula_seen": 0.10779813946067308,
+    "formula_unseen": 0.0885722489008939
+   },
+   "orb": {
+    "formula_seen": 0.10185339617458718,
+    "formula_unseen": 0.08448068305405997
+   },
+   "sevenn": {
+    "formula_seen": 0.11171432503473563,
+    "formula_unseen": 0.09947494752134181
+   }
+  }
+ }
+}

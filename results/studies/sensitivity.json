@@ -1,0 +1,1759 @@
+{
+ "ferroelectric": {
+  "target": "pb-free-ferroelectric-v1",
+  "n_candidates": 60,
+  "n_registered": 0,
+  "variants": [
+   {
+    "gate": "double_well",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "double_well",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "double_well",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "double_well",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "double_well",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "double_well",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "double_well",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "polarization",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "polarization",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "polarization",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "polarization",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "polarization",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "polarization",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "polarization",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "insulating",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "insulating",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "insulating",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "insulating",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "insulating",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "insulating",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "insulating",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "removed",
+    "n": 1,
+    "gained": 1,
+    "lost": 0
+   },
+   {
+    "gate": "double_well_meV_models_agree",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "double_well_meV_models_agree",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "double_well_meV_models_agree",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "double_well_meV_models_agree",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "double_well_meV_models_agree",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "double_well_meV_models_agree",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "double_well_meV_models_agree",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "polarization_uC_cm2_models_agree",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "polarization_uC_cm2_models_agree",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "polarization_uC_cm2_models_agree",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "polarization_uC_cm2_models_agree",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "polarization_uC_cm2_models_agree",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "polarization_uC_cm2_models_agree",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "polarization_uC_cm2_models_agree",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   }
+  ]
+ },
+ "hea": {
+  "target": "refractory-hea-v1",
+  "n_candidates": 50,
+  "n_registered": 0,
+  "variants": [
+   {
+    "gate": "mixing_enthalpy",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "mixing_enthalpy",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "mixing_enthalpy",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "mixing_enthalpy",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "mixing_enthalpy",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "mixing_enthalpy",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "mixing_enthalpy",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "entropy_stabilized",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "entropy_stabilized",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "entropy_stabilized",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "entropy_stabilized",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "entropy_stabilized",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "entropy_stabilized",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "entropy_stabilized",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "bcc_preferred",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "bcc_preferred",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "bcc_preferred",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "bcc_preferred",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "bcc_preferred",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "bcc_preferred",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "bcc_preferred",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "light",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "light",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "light",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "light",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "light",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "light",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "light",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "ductile",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "ductile",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "ductile",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "ductile",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "ductile",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "ductile",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "ductile",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "density_g_cm3_models_agree",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "density_g_cm3_models_agree",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "density_g_cm3_models_agree",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "density_g_cm3_models_agree",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "density_g_cm3_models_agree",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "density_g_cm3_models_agree",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "density_g_cm3_models_agree",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "h_mix_eV_per_atom_models_agree",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "h_mix_eV_per_atom_models_agree",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "h_mix_eV_per_atom_models_agree",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "h_mix_eV_per_atom_models_agree",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "h_mix_eV_per_atom_models_agree",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "h_mix_eV_per_atom_models_agree",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "h_mix_eV_per_atom_models_agree",
+    "change": "removed",
+    "n": 4,
+    "gained": 4,
+    "lost": 0
+   }
+  ]
+ },
+ "magnetic": {
+  "target": "re-free-magnet-v1",
+  "n_candidates": 60,
+  "n_registered": 0,
+  "variants": [
+   {
+    "gate": "magnetization",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "magnetization",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "magnetization",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "magnetization",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "magnetization",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "magnetization",
+    "change": "50 % looser",
+    "n": 1,
+    "gained": 1,
+    "lost": 0
+   },
+   {
+    "gate": "magnetization",
+    "change": "removed",
+    "n": 1,
+    "gained": 1,
+    "lost": 0
+   },
+   {
+    "gate": "easy_axis_possible",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "easy_axis_possible",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "easy_axis_possible",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "easy_axis_possible",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "easy_axis_possible",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "easy_axis_possible",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "easy_axis_possible",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "mu0_Ms_T_models_agree",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "mu0_Ms_T_models_agree",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "mu0_Ms_T_models_agree",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "mu0_Ms_T_models_agree",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "mu0_Ms_T_models_agree",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "mu0_Ms_T_models_agree",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "mu0_Ms_T_models_agree",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   }
+  ]
+ },
+ "mof": {
+  "target": "mof-co2-v1",
+  "n_candidates": 50,
+  "n_registered": 0,
+  "variants": [
+   {
+    "gate": "capacity",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "capacity",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "capacity",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "capacity",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "capacity",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "capacity",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "capacity",
+    "change": "removed",
+    "n": 5,
+    "gained": 5,
+    "lost": 0
+   },
+   {
+    "gate": "pore_access",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "pore_access",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "pore_access",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "pore_access",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "pore_access",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "pore_access",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "pore_access",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "framework_integrity",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "framework_integrity",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "framework_integrity",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "framework_integrity",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "framework_integrity",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "framework_integrity",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "framework_integrity",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "co2_working_capacity_mol_kg_models_agree",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "co2_working_capacity_mol_kg_models_agree",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "co2_working_capacity_mol_kg_models_agree",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "co2_working_capacity_mol_kg_models_agree",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "co2_working_capacity_mol_kg_models_agree",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "co2_working_capacity_mol_kg_models_agree",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "co2_working_capacity_mol_kg_models_agree",
+    "change": "removed",
+    "n": 2,
+    "gained": 2,
+    "lost": 0
+   }
+  ]
+ },
+ "battery": {
+  "target": "na-cathode-v1",
+  "n_candidates": 370,
+  "n_registered": 6,
+  "variants": [
+   {
+    "gate": "voltage_min_V",
+    "change": "10 % tighter",
+    "n": 6,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "voltage_min_V",
+    "change": "10 % looser",
+    "n": 7,
+    "gained": 1,
+    "lost": 0
+   },
+   {
+    "gate": "voltage_min_V",
+    "change": "25 % tighter",
+    "n": 5,
+    "gained": 0,
+    "lost": 1
+   },
+   {
+    "gate": "voltage_min_V",
+    "change": "25 % looser",
+    "n": 7,
+    "gained": 1,
+    "lost": 0
+   },
+   {
+    "gate": "voltage_min_V",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 6
+   },
+   {
+    "gate": "voltage_min_V",
+    "change": "50 % looser",
+    "n": 7,
+    "gained": 1,
+    "lost": 0
+   },
+   {
+    "gate": "voltage_min_V",
+    "change": "removed",
+    "n": 7,
+    "gained": 1,
+    "lost": 0
+   },
+   {
+    "gate": "specific_energy_min_Wh_per_kg",
+    "change": "10 % tighter",
+    "n": 2,
+    "gained": 0,
+    "lost": 4
+   },
+   {
+    "gate": "specific_energy_min_Wh_per_kg",
+    "change": "10 % looser",
+    "n": 11,
+    "gained": 5,
+    "lost": 0
+   },
+   {
+    "gate": "specific_energy_min_Wh_per_kg",
+    "change": "25 % tighter",
+    "n": 2,
+    "gained": 0,
+    "lost": 4
+   },
+   {
+    "gate": "specific_energy_min_Wh_per_kg",
+    "change": "25 % looser",
+    "n": 11,
+    "gained": 5,
+    "lost": 0
+   },
+   {
+    "gate": "specific_energy_min_Wh_per_kg",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 6
+   },
+   {
+    "gate": "specific_energy_min_Wh_per_kg",
+    "change": "50 % looser",
+    "n": 11,
+    "gained": 5,
+    "lost": 0
+   },
+   {
+    "gate": "specific_energy_min_Wh_per_kg",
+    "change": "removed",
+    "n": 11,
+    "gained": 5,
+    "lost": 0
+   },
+   {
+    "gate": "voltage_max_V",
+    "change": "10 % tighter",
+    "n": 6,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "voltage_max_V",
+    "change": "10 % looser",
+    "n": 7,
+    "gained": 1,
+    "lost": 0
+   },
+   {
+    "gate": "voltage_max_V",
+    "change": "25 % tighter",
+    "n": 6,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "voltage_max_V",
+    "change": "25 % looser",
+    "n": 7,
+    "gained": 1,
+    "lost": 0
+   },
+   {
+    "gate": "voltage_max_V",
+    "change": "50 % tighter",
+    "n": 3,
+    "gained": 0,
+    "lost": 3
+   },
+   {
+    "gate": "voltage_max_V",
+    "change": "50 % looser",
+    "n": 7,
+    "gained": 1,
+    "lost": 0
+   },
+   {
+    "gate": "voltage_max_V",
+    "change": "removed",
+    "n": 7,
+    "gained": 1,
+    "lost": 0
+   },
+   {
+    "gate": "delta_volume_max",
+    "change": "10 % tighter",
+    "n": 6,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "delta_volume_max",
+    "change": "10 % looser",
+    "n": 6,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "delta_volume_max",
+    "change": "25 % tighter",
+    "n": 6,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "delta_volume_max",
+    "change": "25 % looser",
+    "n": 9,
+    "gained": 3,
+    "lost": 0
+   },
+   {
+    "gate": "delta_volume_max",
+    "change": "50 % tighter",
+    "n": 3,
+    "gained": 0,
+    "lost": 3
+   },
+   {
+    "gate": "delta_volume_max",
+    "change": "50 % looser",
+    "n": 9,
+    "gained": 3,
+    "lost": 0
+   },
+   {
+    "gate": "delta_volume_max",
+    "change": "removed",
+    "n": 9,
+    "gained": 3,
+    "lost": 0
+   },
+   {
+    "gate": "ehull_max_eV_per_atom",
+    "change": "10 % tighter",
+    "n": 6,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "ehull_max_eV_per_atom",
+    "change": "10 % looser",
+    "n": 6,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "ehull_max_eV_per_atom",
+    "change": "25 % tighter",
+    "n": 6,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "ehull_max_eV_per_atom",
+    "change": "25 % looser",
+    "n": 6,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "ehull_max_eV_per_atom",
+    "change": "50 % tighter",
+    "n": 5,
+    "gained": 0,
+    "lost": 1
+   },
+   {
+    "gate": "ehull_max_eV_per_atom",
+    "change": "50 % looser",
+    "n": 6,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "ehull_max_eV_per_atom",
+    "change": "removed",
+    "n": 7,
+    "gained": 1,
+    "lost": 0
+   },
+   {
+    "gate": "committee_voltage_spread_max_V",
+    "change": "10 % tighter",
+    "n": 6,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "committee_voltage_spread_max_V",
+    "change": "10 % looser",
+    "n": 6,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "committee_voltage_spread_max_V",
+    "change": "25 % tighter",
+    "n": 5,
+    "gained": 0,
+    "lost": 1
+   },
+   {
+    "gate": "committee_voltage_spread_max_V",
+    "change": "25 % looser",
+    "n": 7,
+    "gained": 1,
+    "lost": 0
+   },
+   {
+    "gate": "committee_voltage_spread_max_V",
+    "change": "50 % tighter",
+    "n": 3,
+    "gained": 0,
+    "lost": 3
+   },
+   {
+    "gate": "committee_voltage_spread_max_V",
+    "change": "50 % looser",
+    "n": 7,
+    "gained": 1,
+    "lost": 0
+   },
+   {
+    "gate": "committee_voltage_spread_max_V",
+    "change": "removed",
+    "n": 7,
+    "gained": 1,
+    "lost": 0
+   }
+  ]
+ },
+ "two_d": {
+  "target": "channel-2d-v1",
+  "n_candidates": 60,
+  "n_registered": 0,
+  "variants": [
+   {
+    "gate": "exfoliable",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "exfoliable",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "exfoliable",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "exfoliable",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "exfoliable",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "exfoliable",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "exfoliable",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "channel_gap",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "channel_gap",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "channel_gap",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "channel_gap",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "channel_gap",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "channel_gap",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "channel_gap",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "thermodynamic_stability",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "dynamical_stability",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "log10_exfoliation_meV_atom_models_agree",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "log10_exfoliation_meV_atom_models_agree",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "log10_exfoliation_meV_atom_models_agree",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "log10_exfoliation_meV_atom_models_agree",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "log10_exfoliation_meV_atom_models_agree",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "log10_exfoliation_meV_atom_models_agree",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "log10_exfoliation_meV_atom_models_agree",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "band_gap_2d_eV_models_agree",
+    "change": "10 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "band_gap_2d_eV_models_agree",
+    "change": "10 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "band_gap_2d_eV_models_agree",
+    "change": "25 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "band_gap_2d_eV_models_agree",
+    "change": "25 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "band_gap_2d_eV_models_agree",
+    "change": "50 % tighter",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "band_gap_2d_eV_models_agree",
+    "change": "50 % looser",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   },
+   {
+    "gate": "band_gap_2d_eV_models_agree",
+    "change": "removed",
+    "n": 0,
+    "gained": 0,
+    "lost": 0
+   }
+  ]
+ }
+}

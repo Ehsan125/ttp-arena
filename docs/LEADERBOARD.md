@@ -8,9 +8,11 @@ Benchmark: Voltage MAE, Spearman and bootstrap CI against every Materials Projec
 
 | rank | model | vs_mp_dft.mae_V | 95% CI | n | Spearman | wall time (s) |
 |---|---|---|---|---|---|---|
-| 1 | `orb:orb_v3_conservative_inf_mpa` | 0.1346 | 0.1066–0.1679 | 396 | 0.9699 | 142.0 |
-| 2 | `sevenn:7net-mf-ompa/mpa` | 0.1367 | 0.1073–0.172 | 396 | 0.9658 | 641.4 |
-| 3 | `mace:medium-mpa-0` | 0.1753 | 0.1429–0.211 | 396 | 0.9566 | 259.7 |
+| 1 | `orb:orb_v3_conservative_inf_mpa` | 0.1343 | 0.1063–0.1676 | 396 | 0.97 | 295.8 |
+| 2 | `sevenn:7net-mf-ompa/mpa` | 0.1367 | 0.1073–0.1719 | 396 | 0.9658 | 1351.9 |
+| 3 | `mattersim:MatterSim-v1.0.0-5M.pth` | 0.1607 | 0.13–0.1974 | 396 | 0.9681 | 518.6 |
+| 4 | `mace:medium-mpa-0` | 0.1753 | 0.1429–0.2111 | 396 | 0.9566 | 505.7 |
+| 5 | `chgnet:0.3.0` | 0.2249 | 0.1962–0.2562 | 396 | 0.9634 | 520.3 |
 
 ## Superconducting materials (`superconductor`)
 
@@ -78,9 +80,147 @@ Benchmark: log10 κ(300 K) MAE against experiment for 19 crystals spanning four 
 | 4 | `mace:medium-mpa-0` | 0.2722 | 0.1815–0.3825 | 19 | 0.9342 | 4.5 |
 | 5 | `chgnet:0.3.0` | 1.3221 | 0.9277–1.7132 | 12 | 0.4098 | 1.9 |
 
+## Thermoelectrics (`thermoelectric`)
+
+Benchmark: |S| and log10 power factor on a held-out fifth of 14,000 JARVIS-DFT crystals; κ against 19 measured crystals.
+
+_No results yet: run `ttp-arena bench --domain thermoelectric` and open a pull request._
+
+## Photovoltaics (`photovoltaic`)
+
+Benchmark: SLME on a held-out fifth of 9,743 JARVIS-DFT crystals (TBmBJ).
+
+_No results yet: run `ttp-arena bench --domain photovoltaic` and open a pull request._
+
+## Magnetic materials (`magnetic`)
+
+Benchmark: µ0·M on a held-out fifth of 14,000 JARVIS-DFT crystals (70 % magnetic).
+
+| rank | model | jarvis_magnetization_v1.mae | 95% CI | n | Spearman | wall time (s) |
+|---|---|---|---|---|---|---|
+| 1 | `orb:orb_v3_conservative_inf_mpa` | 0.049008 | 0.045716–0.052604 | 2800 | 0.9269 | 1.9 |
+| 2 | `mattersim:MatterSim-v1.0.0-5M.pth` | 0.05252 | 0.048576–0.056683 | 2800 | 0.9143 | 1.9 |
+| 3 | `mace:medium-mpa-0` | 0.053862 | 0.04984–0.058037 | 2800 | 0.9106 | 1.8 |
+| 4 | `chgnet:0.3.0` | 0.055156 | 0.051597–0.058882 | 2800 | 0.907 | 1.8 |
+| 5 | `sevenn:7net-mf-ompa/mpa` | 0.058073 | 0.05425–0.062191 | 2800 | 0.9018 | 1.8 |
+
+## Piezoelectrics (`piezoelectric`)
+
+Benchmark: log10 max|e_ij| on a held-out fifth of 2,501 JARVIS-DFT crystals in piezoelectric classes.
+
+_No results yet: run `ttp-arena bench --domain piezoelectric` and open a pull request._
+
+## Ferroelectrics (`ferroelectric`)
+
+Benchmark: Double-well depth and polarization of the curated Smidt et al. pairs, against DFT energies and Berry phases.
+
+| rank | model | smidt_double_well_v1.mae | 95% CI | n | Spearman | wall time (s) |
+|---|---|---|---|---|---|---|
+| 1 | `sevenn:7net-mf-ompa/mpa` | 6.16101 | 2.392026–11.355995 | 45 | 0.8349 | 260.2 |
+| 2 | `orb:orb_v3_conservative_inf_mpa` | 6.736538 | 3.189418–11.636446 | 45 | 0.8381 | 74.2 |
+| 3 | `mattersim:MatterSim-v1.0.0-5M.pth` | 6.764713 | 3.522842–11.306571 | 45 | 0.8149 | 99.6 |
+| 4 | `mace:medium-mpa-0` | 7.427766 | 3.558904–12.644836 | 45 | 0.804 | 103.2 |
+| 5 | `chgnet:0.3.0` | 13.28417 | 7.755805–19.640846 | 45 | 0.8112 | 113.2 |
+
+## MOFs and porous materials (`mof`)
+
+Benchmark: CO2 working capacity (GCMC) on a held-out fifth of 8,000 hypothetical MOFs.
+
+| rank | model | hmof_co2_v1.mae | 95% CI | n | Spearman | wall time (s) |
+|---|---|---|---|---|---|---|
+| 1 | `orb:orb_v3_conservative_inf_mpa` | 0.674979 | 0.637633–0.713879 | 1600 | 0.9162 | 2.9 |
+| 2 | `sevenn:7net-mf-ompa/mpa` | 0.715916 | 0.675606–0.757376 | 1600 | 0.9056 | 2.9 |
+| 3 | `mace:medium-mpa-0` | 0.776782 | 0.734047–0.824568 | 1600 | 0.8839 | 2.9 |
+| 4 | `chgnet:0.3.0` | 0.894465 | 0.848272–0.942596 | 1600 | 0.8537 | 2.9 |
+| 5 | `mattersim:MatterSim-v1.0.0-5M.pth` | 0.955303 | 0.905392–1.007757 | 1600 | 0.8232 | 3.0 |
+
+## High-entropy alloys (`hea`)
+
+Benchmark: MEASURED densities (22 alloys) and Young's moduli (32 alloys) of single-phase bcc/fcc alloys.
+
+| rank | model | hea_density_exp_v1.mae | 95% CI | n | Spearman | wall time (s) |
+|---|---|---|---|---|---|---|
+| 1 | `mattersim:MatterSim-v1.0.0-5M.pth` | 0.288842 | 0.160311–0.466376 | 22 | 0.9774 | 99.2 |
+| 2 | `chgnet:0.3.0` | 0.298033 | 0.167433–0.475536 | 22 | 0.9763 | 242.8 |
+| 3 | `sevenn:7net-mf-ompa/mpa` | 0.299651 | 0.17755–0.46903 | 22 | 0.974 | 459.0 |
+| 4 | `orb:orb_v3_conservative_inf_mpa` | 0.309916 | 0.188674–0.478117 | 22 | 0.9797 | 110.1 |
+| 5 | `mace:medium-mpa-0` | 0.313609 | 0.19303–0.478298 | 22 | 0.9752 | 100.5 |
+
+## 2D materials (`two_d`)
+
+Benchmark: Exfoliation energies (Matbench jdft2d fold 0, 128 crystals) and gaps of 221 held-out monolayers.
+
+| rank | model | matbench_jdft2d_v1.mae | 95% CI | n | Spearman | wall time (s) |
+|---|---|---|---|---|---|---|
+| 1 | `mattersim:MatterSim-v1.0.0-5M.pth` | 0.114383 | 0.083749–0.152923 | 128 | 0.7402 | 1.0 |
+| 2 | `sevenn:7net-mf-ompa/mpa` | 0.117851 | 0.086509–0.156787 | 128 | 0.7398 | 1.1 |
+| 3 | `orb:orb_v3_conservative_inf_mpa` | 0.120138 | 0.088117–0.157991 | 128 | 0.7822 | 1.1 |
+| 4 | `mace:medium-mpa-0` | 0.126615 | 0.096999–0.165324 | 128 | 0.6909 | 1.0 |
+| 5 | `chgnet:0.3.0` | 0.127599 | 0.093986–0.171108 | 128 | 0.6186 | 1.1 |
+
 ## Registered benchmarks
 
 Hash-locked reference sets (`ttp_arena/benchmark_data/`), scored identically for every model. ✔ = the MAE is a Lean theorem (`TtpArena/Bench.lean`, `lean-claims/Claims/Bench_*.lean`). Add your own: `ttp-arena benchmark new`.
+
+### `hea-density-exp-v1` (hea, experimental): density_g_cm3 [g/cm^3]
+
+Source: Borg et al., Expanded dataset of mechanical properties and observed phases of multi-principal element alloys, Sci. Data 7, 430 (2020), doi:10.1038/s41597-020-00768-9; per-row DOIs of the original measurements
+
+| rank | model | n | failed | MAE | 95 % CI | Spearman | Lean |
+|---|---|---|---|---|---|---|---|
+| 1 | mattersim:MatterSim-v1.0.0-5M.pth | 22 | 0 | 0.2888 | 0.1603–0.4664 | 0.9774 | ✔ |
+| 2 | chgnet:0.3.0 | 22 | 0 | 0.298 | 0.1674–0.4755 | 0.9763 | ✔ |
+| 3 | sevenn:7net-mf-ompa/mpa | 22 | 0 | 0.2996 | 0.1775–0.469 | 0.974 | ✔ |
+| 4 | orb:orb_v3_conservative_inf_mpa | 22 | 0 | 0.3098 | 0.1887–0.4774 | 0.9797 | ✔ |
+| 5 | mace:medium-mpa-0 | 22 | 0 | 0.3128 | 0.193–0.4758 | 0.9752 | ✔ |
+
+### `hea-youngs-exp-v1` (hea, experimental): youngs_modulus_GPa [GPa]
+
+Source: Borg et al., Expanded dataset of mechanical properties and observed phases of multi-principal element alloys, Sci. Data 7, 430 (2020), doi:10.1038/s41597-020-00768-9; per-row DOIs of the original measurements
+
+| rank | model | n | failed | MAE | 95 % CI | Spearman | Lean |
+|---|---|---|---|---|---|---|---|
+| 1 | orb:orb_v3_conservative_inf_mpa | 32 | 0 | 34.39 | 23.61–47.05 | 0.5547 | ✔ |
+| 2 | mace:medium-mpa-0 | 32 | 0 | 36.15 | 24.47–50.27 | 0.5699 | ✔ |
+| 3 | sevenn:7net-mf-ompa/mpa | 32 | 0 | 37.1 | 25.6–51.4 | 0.5621 | ✔ |
+| 4 | chgnet:0.3.0 | 32 | 0 | 53.87 | 44.8–63.54 | 0.5144 | ✔ |
+| 5 | mattersim:MatterSim-v1.0.0-5M.pth | 32 | 0 | 55.16 | 45.44–65.46 | 0.5529 | ✔ |
+
+### `hmof-co2-v1` (mof, literature): co2_working_capacity_mol_kg [mol/kg]
+
+Source: hMOF (Bobbitt et al., J. Phys. Chem. C 120, 27328 (2016), doi:10.1021/acs.jpcc.6b08729), JARVIS mirror on Figshare, file 30972655
+
+| rank | model | n | failed | MAE | 95 % CI | Spearman | Lean |
+|---|---|---|---|---|---|---|---|
+| 1 | orb:orb_v3_conservative_inf_mpa | 1600 | 0 | 0.675 | 0.6376–0.7139 | 0.9162 | ✔ |
+| 2 | sevenn:7net-mf-ompa/mpa | 1600 | 0 | 0.7159 | 0.6756–0.7574 | 0.9056 | ✔ |
+| 3 | mace:medium-mpa-0 | 1600 | 0 | 0.7768 | 0.734–0.8246 | 0.8839 | ✔ |
+| 4 | chgnet:0.3.0 | 1600 | 0 | 0.8945 | 0.8483–0.9426 | 0.8537 | ✔ |
+| 5 | mattersim:MatterSim-v1.0.0-5M.pth | 1600 | 0 | 0.9553 | 0.9054–1.008 | 0.8232 | ✔ |
+
+### `jarvis-2d-gap-v1` (two_d, dft): band_gap_2d_eV [eV]
+
+Source: JARVIS-DFT 2D, release 12-12-2022, Figshare doi:10.6084/m9.figshare.6815705
+
+| rank | model | n | failed | MAE | 95 % CI | Spearman | Lean |
+|---|---|---|---|---|---|---|---|
+| 1 | orb:orb_v3_conservative_inf_mpa | 221 | 0 | 0.3282 | 0.2683–0.3916 | 0.9052 | ✔ |
+| 2 | mattersim:MatterSim-v1.0.0-5M.pth | 221 | 0 | 0.3839 | 0.3112–0.4596 | 0.8925 | ✔ |
+| 3 | sevenn:7net-mf-ompa/mpa | 221 | 0 | 0.4161 | 0.3402–0.5014 | 0.8716 | ✔ |
+| 4 | mace:medium-mpa-0 | 221 | 0 | 0.4376 | 0.3629–0.5149 | 0.853 | ✔ |
+| 5 | chgnet:0.3.0 | 221 | 0 | 0.5169 | 0.4326–0.608 | 0.7944 | ✔ |
+
+### `jarvis-magnetization-v1` (magnetic, dft): mu0_Ms_T [T]
+
+Source: JARVIS-DFT 3D, release 12-12-2022, Figshare doi:10.6084/m9.figshare.6815699 (Choudhary et al., npj Comput. Mater. 6, 173 (2020), doi:10.1038/s41524-020-00440-1)
+
+| rank | model | n | failed | MAE | 95 % CI | Spearman | Lean |
+|---|---|---|---|---|---|---|---|
+| 1 | orb:orb_v3_conservative_inf_mpa | 2800 | 0 | 0.04901 | 0.04572–0.0526 | 0.9269 | ✔ |
+| 2 | mattersim:MatterSim-v1.0.0-5M.pth | 2800 | 0 | 0.05252 | 0.04858–0.05668 | 0.9143 | ✔ |
+| 3 | mace:medium-mpa-0 | 2800 | 0 | 0.05386 | 0.04984–0.05804 | 0.9106 | ✔ |
+| 4 | chgnet:0.3.0 | 2800 | 0 | 0.05516 | 0.0516–0.05888 | 0.907 | ✔ |
+| 5 | sevenn:7net-mf-ompa/mpa | 2800 | 0 | 0.05807 | 0.05425–0.06219 | 0.9018 | ✔ |
 
 ### `kappa-300k-exp-v1` (insulator, experimental): log10_kappa_W_mK [log10 W/(m K)]
 
@@ -142,6 +282,18 @@ Source: Matbench matbench_dielectric fold-0 test set (DFPT, Petousis et al., Sci
 | 4 | mace:medium-mpa-0 | 953 | 0 | 0.177 | 0.1336–0.2328 | 0.9718 | ✔ |
 | 5 | sevenn:7net-mf-ompa/mpa | 953 | 0 | 0.1786 | 0.1407–0.2296 | 0.9605 | ✔ |
 
+### `matbench-jdft2d-v1` (two_d, dft): log10_exfoliation_meV_atom [log10 meV/atom]
+
+Source: Matbench matbench_jdft2d fold-0 test set (Dunn et al., npj Comput. Mater. 6, 138 (2020), doi:10.1038/s41524-020-00406-3)
+
+| rank | model | n | failed | MAE | 95 % CI | Spearman | Lean |
+|---|---|---|---|---|---|---|---|
+| 1 | mattersim:MatterSim-v1.0.0-5M.pth | 128 | 0 | 0.1144 | 0.08375–0.1529 | 0.7402 | ✔ |
+| 2 | sevenn:7net-mf-ompa/mpa | 128 | 0 | 0.1179 | 0.08651–0.1568 | 0.7398 | ✔ |
+| 3 | orb:orb_v3_conservative_inf_mpa | 128 | 0 | 0.1201 | 0.08812–0.158 | 0.7822 | ✔ |
+| 4 | mace:medium-mpa-0 | 128 | 0 | 0.1266 | 0.097–0.1653 | 0.6909 | ✔ |
+| 5 | chgnet:0.3.0 | 128 | 0 | 0.1276 | 0.09399–0.1711 | 0.6186 | ✔ |
+
 ### `matbench-mp-gap-v1` (semiconductor, dft): band_gap_eV [eV]
 
 Source: Matbench matbench_mp_gap fold-0 test set (Dunn et al., npj Comput. Mater. 6, 138 (2020), doi:10.1038/s41524-020-00406-3)
@@ -189,4 +341,40 @@ Source: Materials Project GGA formation energies of every Pt-M and Pd-M compound
 | 3 | orb:orb_v3_conservative_inf_mpa | 94 | 0 | 0.04511 | 0.03478–0.05735 | 0.985 | ✔ |
 | 4 | mattersim:MatterSim-v1.0.0-5M.pth | 94 | 0 | 0.05048 | 0.04068–0.0621 | 0.9856 | ✔ |
 | 5 | chgnet:0.3.0 | 94 | 0 | 0.06924 | 0.05613–0.08537 | 0.976 | ✔ |
+
+### `na-voltage-exp-v1` (battery, experimental): voltage_V [V]
+
+Source: Measured average voltages vs Na/Na+, quote-anchored compilation of K. T. Vepa, arXiv:2606.23725v2, Table 5, canonical rows (grades A and B); per-row DOIs of the measurements
+
+| rank | model | n | failed | MAE | 95 % CI | Spearman | Lean |
+|---|---|---|---|---|---|---|---|
+| 1 | sevenn:7net-mf-ompa/mpa | 6 | 0 | 0.292 | 0.1051–0.479 | 0.9856 | ✔ |
+| 2 | orb:orb_v3_conservative_inf_mpa | 6 | 0 | 0.308 | 0.1378–0.4783 | 0.8986 | ✔ |
+| 3 | mattersim:MatterSim-v1.0.0-5M.pth | 6 | 0 | 0.35 | 0.1653–0.5334 | 0.8117 | ✔ |
+| 4 | mace:medium-mpa-0 | 6 | 0 | 0.3803 | 0.1697–0.5891 | 0.8407 | ✔ |
+| 5 | chgnet:0.3.0 | 6 | 0 | 0.4014 | 0.1854–0.609 | 0.8986 | ✔ |
+
+### `smidt-double-well-v1` (ferroelectric, dft): double_well_meV [meV/atom]
+
+Source: Smidt et al., An automatically curated first-principles database of ferroelectrics, Sci. Data 7, 72 (2020), doi:10.1038/s41597-020-0407-9
+
+| rank | model | n | failed | MAE | 95 % CI | Spearman | Lean |
+|---|---|---|---|---|---|---|---|
+| 1 | sevenn:7net-mf-ompa/mpa | 45 | 0 | 6.161 | 2.392–11.36 | 0.8349 | ✔ |
+| 2 | orb:orb_v3_conservative_inf_mpa | 45 | 0 | 6.747 | 3.192–11.64 | 0.8433 | ✔ |
+| 3 | mattersim:MatterSim-v1.0.0-5M.pth | 45 | 0 | 6.765 | 3.523–11.31 | 0.8141 | ✔ |
+| 4 | mace:medium-mpa-0 | 45 | 0 | 7.435 | 3.572–12.65 | 0.8053 | ✔ |
+| 5 | chgnet:0.3.0 | 45 | 0 | 13.21 | 7.693–19.53 | 0.8113 | ✔ |
+
+### `smidt-polarization-v1` (ferroelectric, dft): polarization_uC_cm2 [uC/cm^2]
+
+Source: Smidt et al., An automatically curated first-principles database of ferroelectrics, Sci. Data 7, 72 (2020), doi:10.1038/s41597-020-0407-9
+
+| rank | model | n | failed | MAE | 95 % CI | Spearman | Lean |
+|---|---|---|---|---|---|---|---|
+| 1 | chgnet:0.3.0 | 45 | 0 | 9.093 | 6.526–12.02 | 0.9128 | ✔ |
+| 2 | mattersim:MatterSim-v1.0.0-5M.pth | 45 | 0 | 9.252 | 6.609–12.08 | 0.924 | ✔ |
+| 3 | mace:medium-mpa-0 | 45 | 0 | 9.51 | 6.726–12.53 | 0.8885 | ✔ |
+| 4 | sevenn:7net-mf-ompa/mpa | 45 | 0 | 9.956 | 7.145–12.9 | 0.8972 | ✔ |
+| 5 | orb:orb_v3_conservative_inf_mpa | 45 | 0 | 10.29 | 7.487–13.18 | 0.891 | ✔ |
 

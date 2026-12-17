@@ -24,10 +24,20 @@
   },
   "energy": {
     "gpu": "NVIDIA GeForce RTX 4090",
-    "wall_seconds": 1.9,
-    "gpu_kwh": 2.881444840774752e-05,
+    "wall_seconds": 1.7,
+    "gpu_kwh": 5.3968039816108e-06,
     "method": "nvidia-smi-power-sampling",
     "items": 2800,
-    "items_per_kwh": 97173472.2
+    "items_per_kwh": 518825588.2
+  },
+  "certificate": {
+    "benchmark": "jarvis-magnetization-v1",
+    "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+    "lean_file": "lean-claims/Claims/Bench_2c7771c784b6.lean",
+    "n": 2800,
+    "sum_abs_micro": 147055007,
+    "certified_mae": 0.05252,
+    "python_mae": 0.05252,
+    "lean_build_ok": true
   }
 }

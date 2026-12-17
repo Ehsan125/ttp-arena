@@ -15,19 +15,29 @@
     "mae": 0.298033,
     "mae_ci95": [
       0.167433,
-      0.475536
+      0.475537
     ],
     "rmse": 0.471462,
-    "bias": 0.21442,
+    "bias": 0.214421,
     "spearman": 0.9763,
     "pearson_r": 0.99
   },
   "energy": {
     "gpu": "NVIDIA GeForce RTX 4090",
-    "wall_seconds": 66.3,
-    "gpu_kwh": 0.0013117811313242134,
+    "wall_seconds": 61.7,
+    "gpu_kwh": 0.0012394182915949636,
     "method": "nvml-power-sampling",
     "items": 22,
-    "items_per_kwh": 16771.1
+    "items_per_kwh": 17750.3
+  },
+  "certificate": {
+    "benchmark": "hea-density-exp-v1",
+    "model": "chgnet:0.3.0",
+    "lean_file": "lean-claims/Claims/Bench_831f052c2072.lean",
+    "n": 22,
+    "sum_abs_micro": 6556731,
+    "certified_mae": 0.298034,
+    "python_mae": 0.298033,
+    "lean_build_ok": true
   }
 }

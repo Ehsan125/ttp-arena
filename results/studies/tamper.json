@@ -1,0 +1,109 @@
+{
+ "run": "results/screen",
+ "domain": "battery",
+ "commitment": "77da03bbe6a315743ab64e4a2ab3e42b4b039fa7a53c3a479e25e76deaec878f",
+ "control": {
+  "attack": "none (control)",
+  "layer": "hash",
+  "caught": false,
+  "expected": false
+ },
+ "attacks": [
+  {
+   "attack": "raise one model's voltage_V by 1e-5",
+   "layer": "commitment hash",
+   "caught": true,
+   "expected": true
+  },
+  {
+   "attack": "raise one model's capacity by 1 mAh/g",
+   "layer": "commitment hash",
+   "caught": true,
+   "expected": true
+  },
+  {
+   "attack": "raise a model's total energy output by 1 meV",
+   "layer": "commitment hash",
+   "caught": true,
+   "expected": true
+  },
+  {
+   "attack": "change the committee verdict of one candidate",
+   "layer": "commitment hash",
+   "caught": true,
+   "expected": true
+  },
+  {
+   "attack": "delete an unfavourable row",
+   "layer": "commitment hash",
+   "caught": true,
+   "expected": true
+  },
+  {
+   "attack": "move a target threshold",
+   "layer": "commitment hash",
+   "caught": true,
+   "expected": true
+  },
+  {
+   "attack": "stretch one input lattice vector by 0.001 \u00c5",
+   "layer": "commitment hash",
+   "caught": true,
+   "expected": true
+  },
+  {
+   "attack": "claim a different model checkpoint",
+   "layer": "commitment hash",
+   "caught": true,
+   "expected": true
+  },
+  {
+   "attack": "edit the predictions, then make a NEW commitment",
+   "layer": "commitment hash",
+   "caught": false,
+   "expected": false,
+   "note": "self-consistent by design; only the public timestamp of the first hash exposes it"
+  },
+  {
+   "attack": "fabricate a model output BEFORE committing",
+   "layer": "commitment hash",
+   "caught": false,
+   "expected": false,
+   "note": "a hash proves when, not whether a number is true; `ttp-arena reproduce` from inputs.json.gz exposes it"
+  },
+  {
+   "attack": "edit a released target file",
+   "layer": "target lock",
+   "caught": true,
+   "expected": true
+  },
+  {
+   "attack": "change a raw model number inside a Lean certificate so that a gate fails",
+   "layer": "Python re-check",
+   "caught": true,
+   "expected": true
+  },
+  {
+   "attack": "change a raw model number inside a Lean certificate so that a gate fails",
+   "layer": "Lean kernel",
+   "caught": true,
+   "expected": true
+  },
+  {
+   "attack": "rewrite an old ledger record",
+   "layer": "ledger hash chain",
+   "caught": true,
+   "expected": true
+  },
+  {
+   "attack": "drop the newest ledger record",
+   "layer": "ledger hash chain",
+   "caught": false,
+   "expected": false,
+   "note": "a truncated chain is still a valid chain; only a published head hash or the git history exposes it"
+  }
+ ],
+ "n_attacks": 15,
+ "n_caught": 12,
+ "as_expected": true
+}

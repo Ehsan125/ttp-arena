@@ -12,22 +12,32 @@
     "n": 45,
     "n_failed": 0,
     "unit": "meV/atom",
-    "mae": 13.28417,
+    "mae": 13.212029,
     "mae_ci95": [
-      7.755805,
-      19.640846
+      7.693041,
+      19.534181
     ],
-    "rmse": 23.866909,
-    "bias": -10.541455,
-    "spearman": 0.8112,
-    "pearson_r": 0.9696
+    "rmse": 23.805653,
+    "bias": -10.496495,
+    "spearman": 0.8113,
+    "pearson_r": 0.9698
   },
   "energy": {
     "gpu": "NVIDIA GeForce RTX 4090",
-    "wall_seconds": 112.7,
-    "gpu_kwh": 0.001960365064493322,
+    "wall_seconds": 112.3,
+    "gpu_kwh": 0.0018592979752537816,
     "method": "nvml-power-sampling",
     "items": 45,
-    "items_per_kwh": 22954.9
+    "items_per_kwh": 24202.7
+  },
+  "certificate": {
+    "benchmark": "smidt-double-well-v1",
+    "model": "chgnet:0.3.0",
+    "lean_file": "lean-claims/Claims/Bench_2cf965716dcd.lean",
+    "n": 45,
+    "sum_abs_micro": 594541299,
+    "certified_mae": 13.212029,
+    "python_mae": 13.212029,
+    "lean_build_ok": true
   }
 }

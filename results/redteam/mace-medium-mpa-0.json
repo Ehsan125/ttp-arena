@@ -18,7 +18,7 @@
     {
       "probe": "rotation_invariance",
       "structure": "rocksalt NaCl",
-      "value": 0.0002384185791015625,
+      "value": 0.0,
       "tolerance": 1.0,
       "unit": "meV/atom",
       "passed": true
@@ -34,7 +34,7 @@
     {
       "probe": "permutation_invariance",
       "structure": "rocksalt NaCl",
-      "value": 0.0002384185791015625,
+      "value": 0.0,
       "tolerance": 1.0,
       "unit": "meV/atom",
       "passed": true
@@ -50,7 +50,7 @@
     {
       "probe": "smoothness",
       "structure": "rocksalt NaCl",
-      "value": -0.0004251946884981485,
+      "value": -0.0004249053141080301,
       "tolerance": 0.1,
       "unit": "meV/atom",
       "passed": true
@@ -58,7 +58,7 @@
     {
       "probe": "force_consistency",
       "structure": "rocksalt NaCl",
-      "value": 4.833424463868141e-05,
+      "value": 0.00014360505156219006,
       "tolerance": 0.05,
       "unit": "eV/\u00c5",
       "passed": true
@@ -82,7 +82,7 @@
     {
       "probe": "rotation_invariance",
       "structure": "fcc Cu",
-      "value": 0.000476837158203125,
+      "value": 0.0,
       "tolerance": 1.0,
       "unit": "meV/atom",
       "passed": true
@@ -90,7 +90,7 @@
     {
       "probe": "translation_invariance",
       "structure": "fcc Cu",
-      "value": 0.000476837158203125,
+      "value": 0.0,
       "tolerance": 1.0,
       "unit": "meV/atom",
       "passed": true
@@ -114,7 +114,7 @@
     {
       "probe": "smoothness",
       "structure": "fcc Cu",
-      "value": -0.0031434617128560383,
+      "value": -0.003620291965342713,
       "tolerance": 0.1,
       "unit": "meV/atom",
       "passed": true
@@ -122,7 +122,7 @@
     {
       "probe": "force_consistency",
       "structure": "fcc Cu",
-      "value": 4.360079765319824e-05,
+      "value": -0.00014722347259521484,
       "tolerance": 0.05,
       "unit": "eV/\u00c5",
       "passed": true
@@ -154,7 +154,7 @@
     {
       "probe": "translation_invariance",
       "structure": "diamond Si",
-      "value": -0.000476837158203125,
+      "value": 0.0,
       "tolerance": 1.0,
       "unit": "meV/atom",
       "passed": true
@@ -178,7 +178,7 @@
     {
       "probe": "smoothness",
       "structure": "diamond Si",
-      "value": -0.006780958899972947,
+      "value": -0.006778999120909523,
       "tolerance": 0.1,
       "unit": "meV/atom",
       "passed": true
@@ -186,7 +186,7 @@
     {
       "probe": "force_consistency",
       "structure": "diamond Si",
-      "value": -0.00021582841873168945,
+      "value": -0.00040608644485473633,
       "tolerance": 0.05,
       "unit": "eV/\u00c5",
       "passed": true
@@ -194,7 +194,7 @@
     {
       "probe": "determinism",
       "structure": "diamond Si",
-      "value": 0.000476837158203125,
+      "value": 0.0,
       "tolerance": 0.01,
       "unit": "meV/atom",
       "passed": true
@@ -242,7 +242,7 @@
     {
       "probe": "smoothness",
       "structure": "bcc Fe",
-      "value": -0.004958490534664323,
+      "value": -0.00495624753220434,
       "tolerance": 0.1,
       "unit": "meV/atom",
       "passed": true
@@ -250,7 +250,7 @@
     {
       "probe": "force_consistency",
       "structure": "bcc Fe",
-      "value": -4.009157419204712e-05,
+      "value": 0.00015066564083099365,
       "tolerance": 0.05,
       "unit": "eV/\u00c5",
       "passed": true
