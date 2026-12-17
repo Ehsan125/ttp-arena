@@ -47,7 +47,7 @@ def model_probes(calc, seed: int = 0) -> list[dict]:
     out = []
 
     def rec(name, struct, value, tol, unit):
-        out.append({"probe": name, "structure": struct, "value": value, "tolerance": tol, "unit": unit,
+        out.append({"probe": name, "structure": struct, "value": float(value), "tolerance": float(tol), "unit": unit,
                     "passed": bool(math.isfinite(value) and abs(value) <= tol)})  # fmt: skip
 
     for label, (sym, kind, a0) in PROBE_STRUCTURES.items():
