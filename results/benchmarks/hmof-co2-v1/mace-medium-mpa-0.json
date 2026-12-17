@@ -1,0 +1,33 @@
+{
+  "benchmark": "hmof-co2-v1",
+  "version": 1,
+  "domain": "mof",
+  "quantity": "co2_working_capacity_mol_kg",
+  "kind": "literature",
+  "reference_sha256": "8ba90f3ebaeb0a891078dafc3ad082c08f903d48e893271c8c4f13d1c72023eb",
+  "locked": true,
+  "model": "mace:medium-mpa-0",
+  "family": 1,
+  "metrics": {
+    "n": 1600,
+    "n_failed": 0,
+    "unit": "mol/kg",
+    "mae": 0.776782,
+    "mae_ci95": [
+      0.734047,
+      0.824568
+    ],
+    "rmse": 1.213982,
+    "bias": -0.079646,
+    "spearman": 0.8839,
+    "pearson_r": 0.861
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 2.9,
+    "gpu_kwh": 9.379722222222222e-06,
+    "method": "nvml-energy-counter",
+    "items": 1600,
+    "items_per_kwh": 170580744.5
+  }
+}

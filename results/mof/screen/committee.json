@@ -1,0 +1,20 @@
+{
+  "target": "mof-co2-v1",
+  "domain": "mof",
+  "models": [
+    "chgnet:0.3.0",
+    "mace:medium-mpa-0",
+    "mattersim:MatterSim-v1.0.0-5M.pth",
+    "orb:orb_v3_conservative_inf_mpa",
+    "sevenn:7net-mf-ompa/mpa"
+  ],
+  "n_candidates": 50,
+  "n_passing": 0,
+  "gate_failure_counts": {
+    "capacity": 57,
+    "pore_access": 33,
+    "co2_working_capacity_mol_kg_models_agree": 29,
+    "framework_integrity": 10,
+    "no_forbidden_elements": 9
+  }
+}

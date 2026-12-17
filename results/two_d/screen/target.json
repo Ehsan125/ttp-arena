@@ -1,0 +1,109 @@
+{
+  "description": "Exfoliable monolayer semiconductor for transistor channels: exfoliation energy of at most 100 meV/atom, gap of 0.8 to 2.5 eV (semilocal scale), at most 150 meV/atom above the model's own bulk hull, no structural instability, for every model family.",
+  "domain": "two_d",
+  "forbidden_elements": [
+    "Tc",
+    "Pm",
+    "Po",
+    "At",
+    "Rn",
+    "Fr",
+    "Ra",
+    "Ac",
+    "Th",
+    "Pa",
+    "U",
+    "Np",
+    "Pu",
+    "Pb",
+    "Cd",
+    "Hg",
+    "Tl",
+    "Be",
+    "As"
+  ],
+  "gates": [
+    {
+      "gate": "exfoliable",
+      "max": 2.0,
+      "quantity": "log10_exfoliation_meV_atom",
+      "why": "<= 100 meV/atom: weakly bound layers"
+    },
+    {
+      "gate": "channel_gap",
+      "max": 2.5,
+      "min": 0.8,
+      "quantity": "band_gap_2d_eV",
+      "why": "on/off ratio without too large a supply voltage"
+    },
+    {
+      "gate": "thermodynamic_stability",
+      "max": 0.15,
+      "quantity": "e_above_hull_eV_per_atom",
+      "why": "free-standing monolayers known to exist lie below this"
+    },
+    {
+      "gate": "dynamical_stability",
+      "min": -2.0,
+      "quantity": "min_phonon_freq_meV",
+      "why": "the soft flexural branch of a 2D sheet is tolerated to -2 meV"
+    }
+  ],
+  "kind": "generic",
+  "lab_policy": {
+    "gates": [
+      {
+        "max": 1.5,
+        "value": "thickness_nm",
+        "why": "AFM step of a monolayer"
+      },
+      {
+        "min": 10.0,
+        "value": "mobility_cm2_Vs",
+        "why": "room temperature, contact resistance removed"
+      },
+      {
+        "min": 5.0,
+        "value": "log10_on_off_ratio",
+        "why": "switching"
+      },
+      {
+        "min": 90.0,
+        "value": "air_retention_pct",
+        "why": "PL or Raman after 24 h in air"
+      },
+      {
+        "min": 2,
+        "value": "n_samples",
+        "why": "independent samples or devices"
+      }
+    ],
+    "values": [
+      "thickness_nm",
+      "mobility_cm2_Vs",
+      "log10_on_off_ratio",
+      "air_retention_pct",
+      "n_samples"
+    ]
+  },
+  "min_models": 2,
+  "name": "channel-2d-v1",
+  "raw": [
+    "log10_exfoliation_meV_atom",
+    "band_gap_2d_eV",
+    "e_above_hull_eV_per_atom",
+    "min_phonon_freq_meV"
+  ],
+  "spreads": [
+    {
+      "max": 0.2,
+      "quantity": "log10_exfoliation_meV_atom",
+      "why": "models agree within a factor of 1.6"
+    },
+    {
+      "max": 0.6,
+      "quantity": "band_gap_2d_eV",
+      "why": "gap heads agree within 0.6 eV"
+    }
+  ]
+}

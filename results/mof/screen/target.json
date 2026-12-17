@@ -1,0 +1,91 @@
+{
+  "description": "Synthesized, non-toxic framework for CO2 capture: working capacity of at least 4 mol/kg between 0.1 and 2.5 bar at 298 K for every model family, pores that CO2 can enter after relaxation, framework volume kept within 5 %.",
+  "domain": "mof",
+  "forbidden_elements": [
+    "Tc",
+    "Pm",
+    "Po",
+    "At",
+    "Rn",
+    "Fr",
+    "Ra",
+    "Ac",
+    "Th",
+    "Pa",
+    "U",
+    "Np",
+    "Pu",
+    "Pb",
+    "Cd",
+    "Hg",
+    "Tl",
+    "Be",
+    "As"
+  ],
+  "gates": [
+    {
+      "gate": "capacity",
+      "min": 4.0,
+      "quantity": "co2_working_capacity_mol_kg",
+      "why": "twice a typical amine-free commercial sorbent swing"
+    },
+    {
+      "gate": "pore_access",
+      "min": 3.3,
+      "quantity": "pld_A",
+      "why": "kinetic diameter of CO2"
+    },
+    {
+      "gate": "framework_integrity",
+      "max": 5.0,
+      "min": -5.0,
+      "quantity": "volume_change_pct",
+      "why": "the framework survives relaxation"
+    }
+  ],
+  "kind": "generic",
+  "lab_policy": {
+    "gates": [
+      {
+        "min": 3.0,
+        "value": "co2_working_capacity_mol_kg",
+        "why": "isotherm 0.1 to 2.5 bar, 298 K"
+      },
+      {
+        "min": 500.0,
+        "value": "bet_area_m2_g",
+        "why": "pores are open after activation"
+      },
+      {
+        "min": 80.0,
+        "value": "humid_retention_pct",
+        "why": "capacity kept after 24 h at 80 % RH"
+      },
+      {
+        "min": 2,
+        "value": "n_samples",
+        "why": "independent samples or devices"
+      }
+    ],
+    "values": [
+      "co2_working_capacity_mol_kg",
+      "bet_area_m2_g",
+      "humid_retention_pct",
+      "n_samples"
+    ]
+  },
+  "min_models": 2,
+  "name": "mof-co2-v1",
+  "raw": [
+    "co2_working_capacity_mol_kg",
+    "pld_A",
+    "volume_change_pct"
+  ],
+  "spreads": [
+    {
+      "max": 1.5,
+      "quantity": "co2_working_capacity_mol_kg",
+      "why": "models agree within 1.5 mol/kg"
+    }
+  ]
+}

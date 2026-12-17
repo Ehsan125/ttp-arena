@@ -1,0 +1,449 @@
+[
+  {
+    "candidate": "qmof:CARFAD_FSR",
+    "independent": false,
+    "verdict": "REPRODUCED",
+    "by_model": {
+      "mace:medium-mpa-0": "REPRODUCED",
+      "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+      "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+      "chgnet:0.3.0": "REPRODUCED",
+      "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+    },
+    "details": {
+      "mace:medium-mpa-0": {
+        "candidate_id": "qmof:CARFAD_FSR",
+        "model": "mace:medium-mpa-0",
+        "inputs": "results/mof/screen/inputs.json.gz",
+        "inputs_sha256": "4549894c32ebacc310e270ec0d07cc5baed710178d53972c52933701f0a31c10",
+        "comparison": {
+          "co2_working_capacity_mol_kg": {
+            "reproduced": 1.8805606365203857,
+            "claimed": 1.8805559873580933,
+            "tolerance": 0.2,
+            "ok": true
+          },
+          "pld_A": {
+            "reproduced": 4.11729037422133,
+            "claimed": 4.117290428813201,
+            "tolerance": 0.3,
+            "ok": true
+          },
+          "volume_change_pct": {
+            "reproduced": -0.01459886539407762,
+            "claimed": -0.0145994088642242,
+            "tolerance": 1.0,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "orb:orb_v3_conservative_inf_mpa": {
+        "candidate_id": "qmof:CARFAD_FSR",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "inputs": "results/mof/screen/inputs.json.gz",
+        "inputs_sha256": "4549894c32ebacc310e270ec0d07cc5baed710178d53972c52933701f0a31c10",
+        "comparison": {
+          "co2_working_capacity_mol_kg": {
+            "reproduced": 2.1126503944396973,
+            "claimed": 2.1123769283294678,
+            "tolerance": 0.2,
+            "ok": true
+          },
+          "pld_A": {
+            "reproduced": 4.20923263972962,
+            "claimed": 4.20806622577315,
+            "tolerance": 0.3,
+            "ok": true
+          },
+          "volume_change_pct": {
+            "reproduced": 0.38971062543746715,
+            "claimed": 0.39167017431622764,
+            "tolerance": 1.0,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "sevenn:7net-mf-ompa/mpa": {
+        "candidate_id": "qmof:CARFAD_FSR",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "inputs": "results/mof/screen/inputs.json.gz",
+        "inputs_sha256": "4549894c32ebacc310e270ec0d07cc5baed710178d53972c52933701f0a31c10",
+        "comparison": {
+          "co2_working_capacity_mol_kg": {
+            "reproduced": 1.0300381183624268,
+            "claimed": 1.0300383567810059,
+            "tolerance": 0.2,
+            "ok": true
+          },
+          "pld_A": {
+            "reproduced": 4.018070908410877,
+            "claimed": 4.0180708348066005,
+            "tolerance": 0.3,
+            "ok": true
+          },
+          "volume_change_pct": {
+            "reproduced": 1.7054923680722922,
+            "claimed": 1.7054833547654358,
+            "tolerance": 1.0,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "chgnet:0.3.0": {
+        "candidate_id": "qmof:CARFAD_FSR",
+        "model": "chgnet:0.3.0",
+        "inputs": "results/mof/screen/inputs.json.gz",
+        "inputs_sha256": "4549894c32ebacc310e270ec0d07cc5baed710178d53972c52933701f0a31c10",
+        "comparison": {
+          "co2_working_capacity_mol_kg": {
+            "reproduced": 2.529109239578247,
+            "claimed": 2.529116630554199,
+            "tolerance": 0.2,
+            "ok": true
+          },
+          "pld_A": {
+            "reproduced": 4.067019587926932,
+            "claimed": 4.067042129563728,
+            "tolerance": 0.3,
+            "ok": true
+          },
+          "volume_change_pct": {
+            "reproduced": 0.18501694554544645,
+            "claimed": 0.18502578055263896,
+            "tolerance": 1.0,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "mattersim:MatterSim-v1.0.0-5M.pth": {
+        "candidate_id": "qmof:CARFAD_FSR",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "inputs": "results/mof/screen/inputs.json.gz",
+        "inputs_sha256": "4549894c32ebacc310e270ec0d07cc5baed710178d53972c52933701f0a31c10",
+        "comparison": {
+          "co2_working_capacity_mol_kg": {
+            "reproduced": 1.4415743350982666,
+            "claimed": 1.4415746927261353,
+            "tolerance": 0.2,
+            "ok": true
+          },
+          "pld_A": {
+            "reproduced": 4.213002320049513,
+            "claimed": 4.21300177071474,
+            "tolerance": 0.3,
+            "ok": true
+          },
+          "volume_change_pct": {
+            "reproduced": 2.208783943720949,
+            "claimed": 2.2087997768269085,
+            "tolerance": 1.0,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      }
+    }
+  },
+  {
+    "candidate": "qmof:COKPOJ_FSR",
+    "independent": false,
+    "verdict": "REPRODUCED",
+    "by_model": {
+      "mace:medium-mpa-0": "REPRODUCED",
+      "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+      "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+      "chgnet:0.3.0": "REPRODUCED",
+      "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+    },
+    "details": {
+      "mace:medium-mpa-0": {
+        "candidate_id": "qmof:COKPOJ_FSR",
+        "model": "mace:medium-mpa-0",
+        "inputs": "results/mof/screen/inputs.json.gz",
+        "inputs_sha256": "4549894c32ebacc310e270ec0d07cc5baed710178d53972c52933701f0a31c10",
+        "comparison": {
+          "co2_working_capacity_mol_kg": {
+            "reproduced": 1.5620950932770938e-07,
+            "claimed": 1.5622575233464889e-07,
+            "tolerance": 0.2,
+            "ok": true
+          },
+          "pld_A": {
+            "reproduced": 4.065923158686581,
+            "claimed": 4.065938882617237,
+            "tolerance": 0.3,
+            "ok": true
+          },
+          "volume_change_pct": {
+            "reproduced": 1.9280201758010485,
+            "claimed": 1.9280581739336444,
+            "tolerance": 1.0,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "orb:orb_v3_conservative_inf_mpa": {
+        "candidate_id": "qmof:COKPOJ_FSR",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "inputs": "results/mof/screen/inputs.json.gz",
+        "inputs_sha256": "4549894c32ebacc310e270ec0d07cc5baed710178d53972c52933701f0a31c10",
+        "comparison": {
+          "co2_working_capacity_mol_kg": {
+            "reproduced": 0.004217527341097593,
+            "claimed": 0.004288653377443552,
+            "tolerance": 0.2,
+            "ok": true
+          },
+          "pld_A": {
+            "reproduced": 4.071664556363048,
+            "claimed": 4.060959962286933,
+            "tolerance": 0.3,
+            "ok": true
+          },
+          "volume_change_pct": {
+            "reproduced": 1.1774324803558,
+            "claimed": 1.233413960720009,
+            "tolerance": 1.0,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "sevenn:7net-mf-ompa/mpa": {
+        "candidate_id": "qmof:COKPOJ_FSR",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "inputs": "results/mof/screen/inputs.json.gz",
+        "inputs_sha256": "4549894c32ebacc310e270ec0d07cc5baed710178d53972c52933701f0a31c10",
+        "comparison": {
+          "co2_working_capacity_mol_kg": {
+            "reproduced": 0.29133284091949463,
+            "claimed": 0.29104748368263245,
+            "tolerance": 0.2,
+            "ok": true
+          },
+          "pld_A": {
+            "reproduced": 4.183463490662097,
+            "claimed": 4.186989444731964,
+            "tolerance": 0.3,
+            "ok": true
+          },
+          "volume_change_pct": {
+            "reproduced": 1.2263289775157782,
+            "claimed": 1.2019810573859369,
+            "tolerance": 1.0,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "chgnet:0.3.0": {
+        "candidate_id": "qmof:COKPOJ_FSR",
+        "model": "chgnet:0.3.0",
+        "inputs": "results/mof/screen/inputs.json.gz",
+        "inputs_sha256": "4549894c32ebacc310e270ec0d07cc5baed710178d53972c52933701f0a31c10",
+        "comparison": {
+          "co2_working_capacity_mol_kg": {
+            "reproduced": 0.11105262488126755,
+            "claimed": 0.1110844761133194,
+            "tolerance": 0.2,
+            "ok": true
+          },
+          "pld_A": {
+            "reproduced": 3.942121090250249,
+            "claimed": 3.94077949293088,
+            "tolerance": 0.3,
+            "ok": true
+          },
+          "volume_change_pct": {
+            "reproduced": 1.150109905628116,
+            "claimed": 1.152147661285241,
+            "tolerance": 1.0,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "mattersim:MatterSim-v1.0.0-5M.pth": {
+        "candidate_id": "qmof:COKPOJ_FSR",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "inputs": "results/mof/screen/inputs.json.gz",
+        "inputs_sha256": "4549894c32ebacc310e270ec0d07cc5baed710178d53972c52933701f0a31c10",
+        "comparison": {
+          "co2_working_capacity_mol_kg": {
+            "reproduced": 0.01662072166800499,
+            "claimed": 0.01707366853952408,
+            "tolerance": 0.2,
+            "ok": true
+          },
+          "pld_A": {
+            "reproduced": 4.042581839499352,
+            "claimed": 4.0362389308740365,
+            "tolerance": 0.3,
+            "ok": true
+          },
+          "volume_change_pct": {
+            "reproduced": 1.6313208782164024,
+            "claimed": 1.6819869030043622,
+            "tolerance": 1.0,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      }
+    }
+  },
+  {
+    "candidate": "qmof:HADMAD01_FSR",
+    "independent": false,
+    "verdict": "REPRODUCED",
+    "by_model": {
+      "mace:medium-mpa-0": "REPRODUCED",
+      "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+      "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+      "chgnet:0.3.0": "REPRODUCED",
+      "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+    },
+    "details": {
+      "mace:medium-mpa-0": {
+        "candidate_id": "qmof:HADMAD01_FSR",
+        "model": "mace:medium-mpa-0",
+        "inputs": "results/mof/screen/inputs.json.gz",
+        "inputs_sha256": "4549894c32ebacc310e270ec0d07cc5baed710178d53972c52933701f0a31c10",
+        "comparison": {
+          "co2_working_capacity_mol_kg": {
+            "reproduced": 7.509400844573975,
+            "claimed": 7.509385585784912,
+            "tolerance": 0.2,
+            "ok": true
+          },
+          "pld_A": {
+            "reproduced": 9.128603441717257,
+            "claimed": 9.128621755426536,
+            "tolerance": 0.3,
+            "ok": true
+          },
+          "volume_change_pct": {
+            "reproduced": -0.6485826097361813,
+            "claimed": -0.6485471961613531,
+            "tolerance": 1.0,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "orb:orb_v3_conservative_inf_mpa": {
+        "candidate_id": "qmof:HADMAD01_FSR",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "inputs": "results/mof/screen/inputs.json.gz",
+        "inputs_sha256": "4549894c32ebacc310e270ec0d07cc5baed710178d53972c52933701f0a31c10",
+        "comparison": {
+          "co2_working_capacity_mol_kg": {
+            "reproduced": 4.054426670074463,
+            "claimed": 4.057084560394287,
+            "tolerance": 0.2,
+            "ok": true
+          },
+          "pld_A": {
+            "reproduced": 9.223570545558331,
+            "claimed": 9.223330965383607,
+            "tolerance": 0.3,
+            "ok": true
+          },
+          "volume_change_pct": {
+            "reproduced": 1.756525095077488,
+            "claimed": 1.758208884100032,
+            "tolerance": 1.0,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "sevenn:7net-mf-ompa/mpa": {
+        "candidate_id": "qmof:HADMAD01_FSR",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "inputs": "results/mof/screen/inputs.json.gz",
+        "inputs_sha256": "4549894c32ebacc310e270ec0d07cc5baed710178d53972c52933701f0a31c10",
+        "comparison": {
+          "co2_working_capacity_mol_kg": {
+            "reproduced": 6.922128677368164,
+            "claimed": 6.922128677368164,
+            "tolerance": 0.2,
+            "ok": true
+          },
+          "pld_A": {
+            "reproduced": 9.260707827912395,
+            "claimed": 9.26070784550982,
+            "tolerance": 0.3,
+            "ok": true
+          },
+          "volume_change_pct": {
+            "reproduced": 0.186090658109328,
+            "claimed": 0.18609091020884705,
+            "tolerance": 1.0,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "chgnet:0.3.0": {
+        "candidate_id": "qmof:HADMAD01_FSR",
+        "model": "chgnet:0.3.0",
+        "inputs": "results/mof/screen/inputs.json.gz",
+        "inputs_sha256": "4549894c32ebacc310e270ec0d07cc5baed710178d53972c52933701f0a31c10",
+        "comparison": {
+          "co2_working_capacity_mol_kg": {
+            "reproduced": 9.960079193115234,
+            "claimed": 9.960065841674805,
+            "tolerance": 0.2,
+            "ok": true
+          },
+          "pld_A": {
+            "reproduced": 9.076735972120495,
+            "claimed": 9.076713467643852,
+            "tolerance": 0.3,
+            "ok": true
+          },
+          "volume_change_pct": {
+            "reproduced": -2.7650205939615535,
+            "claimed": -2.76531613101203,
+            "tolerance": 1.0,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "mattersim:MatterSim-v1.0.0-5M.pth": {
+        "candidate_id": "qmof:HADMAD01_FSR",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "inputs": "results/mof/screen/inputs.json.gz",
+        "inputs_sha256": "4549894c32ebacc310e270ec0d07cc5baed710178d53972c52933701f0a31c10",
+        "comparison": {
+          "co2_working_capacity_mol_kg": {
+            "reproduced": 5.571565628051758,
+            "claimed": 5.571476459503174,
+            "tolerance": 0.2,
+            "ok": true
+          },
+          "pld_A": {
+            "reproduced": 9.157949235446189,
+            "claimed": 9.157921876062053,
+            "tolerance": 0.3,
+            "ok": true
+          },
+          "volume_change_pct": {
+            "reproduced": -1.1645674555037067,
+            "claimed": -1.164788395868066,
+            "tolerance": 1.0,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      }
+    }
+  }
+]

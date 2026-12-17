@@ -1,0 +1,449 @@
+[
+  {
+    "candidate": "JVASP-14451:Si3H",
+    "independent": false,
+    "verdict": "REPRODUCED",
+    "by_model": {
+      "mace:medium-mpa-0": "REPRODUCED",
+      "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+      "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+      "chgnet:0.3.0": "REPRODUCED",
+      "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+    },
+    "details": {
+      "mace:medium-mpa-0": {
+        "candidate_id": "JVASP-14451:Si3H",
+        "model": "mace:medium-mpa-0",
+        "inputs": "results/two_d/screen/inputs.json.gz",
+        "inputs_sha256": "ba646956c750c233bb759867d77763f051937fd6f80f5e14fc23aad58f8c6eb1",
+        "comparison": {
+          "log10_exfoliation_meV_atom": {
+            "reproduced": 1.5966365337371826,
+            "claimed": 1.5966360569000244,
+            "tolerance": 0.03,
+            "ok": true
+          },
+          "band_gap_2d_eV": {
+            "reproduced": 1.02339768409729,
+            "claimed": 1.023396611213684,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 1.0608203842050237,
+            "claimed": 1.061521821542711,
+            "tolerance": 0.8,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "orb:orb_v3_conservative_inf_mpa": {
+        "candidate_id": "JVASP-14451:Si3H",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "inputs": "results/two_d/screen/inputs.json.gz",
+        "inputs_sha256": "ba646956c750c233bb759867d77763f051937fd6f80f5e14fc23aad58f8c6eb1",
+        "comparison": {
+          "log10_exfoliation_meV_atom": {
+            "reproduced": 1.3491493463516235,
+            "claimed": 1.3491379022598267,
+            "tolerance": 0.03,
+            "ok": true
+          },
+          "band_gap_2d_eV": {
+            "reproduced": 1.0119152069091797,
+            "claimed": 1.0117956399917603,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": -1.2226993043824264,
+            "claimed": -1.3953590036265133,
+            "tolerance": 0.8,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "sevenn:7net-mf-ompa/mpa": {
+        "candidate_id": "JVASP-14451:Si3H",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "inputs": "results/two_d/screen/inputs.json.gz",
+        "inputs_sha256": "ba646956c750c233bb759867d77763f051937fd6f80f5e14fc23aad58f8c6eb1",
+        "comparison": {
+          "log10_exfoliation_meV_atom": {
+            "reproduced": 1.745058536529541,
+            "claimed": 1.745058298110962,
+            "tolerance": 0.03,
+            "ok": true
+          },
+          "band_gap_2d_eV": {
+            "reproduced": 0.816050112247467,
+            "claimed": 0.8160496354103088,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 0.17451479415845506,
+            "claimed": 0.1742780311846944,
+            "tolerance": 0.8,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "chgnet:0.3.0": {
+        "candidate_id": "JVASP-14451:Si3H",
+        "model": "chgnet:0.3.0",
+        "inputs": "results/two_d/screen/inputs.json.gz",
+        "inputs_sha256": "ba646956c750c233bb759867d77763f051937fd6f80f5e14fc23aad58f8c6eb1",
+        "comparison": {
+          "log10_exfoliation_meV_atom": {
+            "reproduced": 1.4867349863052368,
+            "claimed": 1.486734390258789,
+            "tolerance": 0.03,
+            "ok": true
+          },
+          "band_gap_2d_eV": {
+            "reproduced": 1.7958223819732666,
+            "claimed": 1.7958217859268188,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 0.1009022946082975,
+            "claimed": 0.1007406623787802,
+            "tolerance": 0.8,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "mattersim:MatterSim-v1.0.0-5M.pth": {
+        "candidate_id": "JVASP-14451:Si3H",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "inputs": "results/two_d/screen/inputs.json.gz",
+        "inputs_sha256": "ba646956c750c233bb759867d77763f051937fd6f80f5e14fc23aad58f8c6eb1",
+        "comparison": {
+          "log10_exfoliation_meV_atom": {
+            "reproduced": 1.6151490211486816,
+            "claimed": 1.615148901939392,
+            "tolerance": 0.03,
+            "ok": true
+          },
+          "band_gap_2d_eV": {
+            "reproduced": 1.0417524576187134,
+            "claimed": 1.041752815246582,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 0.9159616571791268,
+            "claimed": 0.916609390267802,
+            "tolerance": 0.8,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      }
+    }
+  },
+  {
+    "candidate": "JVASP-6259:TmIO",
+    "independent": false,
+    "verdict": "REPRODUCED",
+    "by_model": {
+      "mace:medium-mpa-0": "REPRODUCED",
+      "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+      "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+      "chgnet:0.3.0": "REPRODUCED",
+      "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+    },
+    "details": {
+      "mace:medium-mpa-0": {
+        "candidate_id": "JVASP-6259:TmIO",
+        "model": "mace:medium-mpa-0",
+        "inputs": "results/two_d/screen/inputs.json.gz",
+        "inputs_sha256": "ba646956c750c233bb759867d77763f051937fd6f80f5e14fc23aad58f8c6eb1",
+        "comparison": {
+          "log10_exfoliation_meV_atom": {
+            "reproduced": 1.6352342367172241,
+            "claimed": 1.6352344751358032,
+            "tolerance": 0.03,
+            "ok": true
+          },
+          "band_gap_2d_eV": {
+            "reproduced": 3.162182569503784,
+            "claimed": 3.162184953689575,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 0.44037775068442164,
+            "claimed": 0.4407677541662644,
+            "tolerance": 0.8,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "orb:orb_v3_conservative_inf_mpa": {
+        "candidate_id": "JVASP-6259:TmIO",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "inputs": "results/two_d/screen/inputs.json.gz",
+        "inputs_sha256": "ba646956c750c233bb759867d77763f051937fd6f80f5e14fc23aad58f8c6eb1",
+        "comparison": {
+          "log10_exfoliation_meV_atom": {
+            "reproduced": 1.6856149435043335,
+            "claimed": 1.6856358051300049,
+            "tolerance": 0.03,
+            "ok": true
+          },
+          "band_gap_2d_eV": {
+            "reproduced": 3.606398344039917,
+            "claimed": 3.6056630611419678,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": -1.88335609701102,
+            "claimed": -1.475707547816705,
+            "tolerance": 0.8,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "sevenn:7net-mf-ompa/mpa": {
+        "candidate_id": "JVASP-6259:TmIO",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "inputs": "results/two_d/screen/inputs.json.gz",
+        "inputs_sha256": "ba646956c750c233bb759867d77763f051937fd6f80f5e14fc23aad58f8c6eb1",
+        "comparison": {
+          "log10_exfoliation_meV_atom": {
+            "reproduced": 1.6756154298782349,
+            "claimed": 1.6756154298782349,
+            "tolerance": 0.03,
+            "ok": true
+          },
+          "band_gap_2d_eV": {
+            "reproduced": 3.303866147994995,
+            "claimed": 3.303866386413574,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 0.35536763302292984,
+            "claimed": 0.3552867502020068,
+            "tolerance": 0.8,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "chgnet:0.3.0": {
+        "candidate_id": "JVASP-6259:TmIO",
+        "model": "chgnet:0.3.0",
+        "inputs": "results/two_d/screen/inputs.json.gz",
+        "inputs_sha256": "ba646956c750c233bb759867d77763f051937fd6f80f5e14fc23aad58f8c6eb1",
+        "comparison": {
+          "log10_exfoliation_meV_atom": {
+            "reproduced": 1.6547176837921143,
+            "claimed": 1.6547176837921143,
+            "tolerance": 0.03,
+            "ok": true
+          },
+          "band_gap_2d_eV": {
+            "reproduced": 3.206385850906372,
+            "claimed": 3.206388473510742,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": -1.0166552127571442,
+            "claimed": -1.0163330032719706,
+            "tolerance": 0.8,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "mattersim:MatterSim-v1.0.0-5M.pth": {
+        "candidate_id": "JVASP-6259:TmIO",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "inputs": "results/two_d/screen/inputs.json.gz",
+        "inputs_sha256": "ba646956c750c233bb759867d77763f051937fd6f80f5e14fc23aad58f8c6eb1",
+        "comparison": {
+          "log10_exfoliation_meV_atom": {
+            "reproduced": 1.6187005043029785,
+            "claimed": 1.618700385093689,
+            "tolerance": 0.03,
+            "ok": true
+          },
+          "band_gap_2d_eV": {
+            "reproduced": 3.559948444366455,
+            "claimed": 3.5599472522735596,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 0.2947509076238015,
+            "claimed": 0.2947741402637244,
+            "tolerance": 0.8,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      }
+    }
+  },
+  {
+    "candidate": "JVASP-6262:GaTeCl",
+    "independent": false,
+    "verdict": "REPRODUCED",
+    "by_model": {
+      "mace:medium-mpa-0": "REPRODUCED",
+      "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+      "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+      "chgnet:0.3.0": "REPRODUCED",
+      "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+    },
+    "details": {
+      "mace:medium-mpa-0": {
+        "candidate_id": "JVASP-6262:GaTeCl",
+        "model": "mace:medium-mpa-0",
+        "inputs": "results/two_d/screen/inputs.json.gz",
+        "inputs_sha256": "ba646956c750c233bb759867d77763f051937fd6f80f5e14fc23aad58f8c6eb1",
+        "comparison": {
+          "log10_exfoliation_meV_atom": {
+            "reproduced": 1.8886233568191528,
+            "claimed": 1.888627290725708,
+            "tolerance": 0.03,
+            "ok": true
+          },
+          "band_gap_2d_eV": {
+            "reproduced": 2.245507001876831,
+            "claimed": 2.2455179691314697,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 0.33042831036771336,
+            "claimed": 0.5619843517289647,
+            "tolerance": 0.8,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "orb:orb_v3_conservative_inf_mpa": {
+        "candidate_id": "JVASP-6262:GaTeCl",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "inputs": "results/two_d/screen/inputs.json.gz",
+        "inputs_sha256": "ba646956c750c233bb759867d77763f051937fd6f80f5e14fc23aad58f8c6eb1",
+        "comparison": {
+          "log10_exfoliation_meV_atom": {
+            "reproduced": 1.943396806716919,
+            "claimed": 1.9436023235321045,
+            "tolerance": 0.03,
+            "ok": true
+          },
+          "band_gap_2d_eV": {
+            "reproduced": 2.2266440391540527,
+            "claimed": 2.2265069484710693,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": -6.070531482436953,
+            "claimed": -5.930389855611499,
+            "tolerance": 0.8,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "sevenn:7net-mf-ompa/mpa": {
+        "candidate_id": "JVASP-6262:GaTeCl",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "inputs": "results/two_d/screen/inputs.json.gz",
+        "inputs_sha256": "ba646956c750c233bb759867d77763f051937fd6f80f5e14fc23aad58f8c6eb1",
+        "comparison": {
+          "log10_exfoliation_meV_atom": {
+            "reproduced": 1.833139181137085,
+            "claimed": 1.8331393003463745,
+            "tolerance": 0.03,
+            "ok": true
+          },
+          "band_gap_2d_eV": {
+            "reproduced": 2.272326707839966,
+            "claimed": 2.272326707839966,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 0.35411396616861845,
+            "claimed": 0.3526688210706627,
+            "tolerance": 0.8,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "chgnet:0.3.0": {
+        "candidate_id": "JVASP-6262:GaTeCl",
+        "model": "chgnet:0.3.0",
+        "inputs": "results/two_d/screen/inputs.json.gz",
+        "inputs_sha256": "ba646956c750c233bb759867d77763f051937fd6f80f5e14fc23aad58f8c6eb1",
+        "comparison": {
+          "log10_exfoliation_meV_atom": {
+            "reproduced": 1.9011362791061401,
+            "claimed": 1.9011367559432983,
+            "tolerance": 0.03,
+            "ok": true
+          },
+          "band_gap_2d_eV": {
+            "reproduced": 2.2849249839782715,
+            "claimed": 2.284924030303955,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": -1.5517204527950386,
+            "claimed": -1.488677756857303,
+            "tolerance": 0.8,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "mattersim:MatterSim-v1.0.0-5M.pth": {
+        "candidate_id": "JVASP-6262:GaTeCl",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "inputs": "results/two_d/screen/inputs.json.gz",
+        "inputs_sha256": "ba646956c750c233bb759867d77763f051937fd6f80f5e14fc23aad58f8c6eb1",
+        "comparison": {
+          "log10_exfoliation_meV_atom": {
+            "reproduced": 1.908930778503418,
+            "claimed": 1.9089324474334717,
+            "tolerance": 0.03,
+            "ok": true
+          },
+          "band_gap_2d_eV": {
+            "reproduced": 2.3651204109191895,
+            "claimed": 2.365116596221924,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": -0.09491005436630294,
+            "claimed": -0.4775411568327529,
+            "tolerance": 0.8,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      }
+    }
+  }
+]

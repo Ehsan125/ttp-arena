@@ -1,0 +1,33 @@
+{
+  "benchmark": "matbench-jdft2d-v1",
+  "version": 1,
+  "domain": "two_d",
+  "quantity": "log10_exfoliation_meV_atom",
+  "kind": "dft",
+  "reference_sha256": "0a50cc9a304f057ba850ef7a05baa5ca0b901d5a575dfda0e6567d0cd821663b",
+  "locked": true,
+  "model": "mace:medium-mpa-0",
+  "family": 1,
+  "metrics": {
+    "n": 128,
+    "n_failed": 0,
+    "unit": "log10 meV/atom",
+    "mae": 0.126615,
+    "mae_ci95": [
+      0.096999,
+      0.165324
+    ],
+    "rmse": 0.238558,
+    "bias": 0.016283,
+    "spearman": 0.6909,
+    "pearson_r": 0.5881
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 0.9,
+    "gpu_kwh": 9.720555555555556e-06,
+    "method": "nvml-energy-counter",
+    "items": 128,
+    "items_per_kwh": 13167971.7
+  }
+}

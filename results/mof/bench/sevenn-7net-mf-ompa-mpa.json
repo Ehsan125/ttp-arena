@@ -1,0 +1,28 @@
+{
+  "domain": "mof",
+  "model": "sevenn:7net-mf-ompa/mpa",
+  "benchmarks": [
+    "hmof-co2-v1"
+  ],
+  "metrics": {
+    "hmof_co2_v1": {
+      "n": 1600,
+      "n_failed": 0,
+      "unit": "mol/kg",
+      "mae": 0.715916,
+      "mae_ci95": [
+        0.675606,
+        0.757376
+      ],
+      "rmse": 1.109173,
+      "bias": -0.077312,
+      "spearman": 0.9056,
+      "pearson_r": 0.8856
+    }
+  },
+  "energy": {
+    "wall_seconds": 2.9,
+    "gpu_kwh": 9.980162250104796e-06,
+    "items": 1600
+  }
+}

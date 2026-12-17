@@ -1,0 +1,43 @@
+{
+  "domain": "two_d",
+  "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+  "benchmarks": [
+    "matbench-jdft2d-v1",
+    "jarvis-2d-gap-v1"
+  ],
+  "metrics": {
+    "matbench_jdft2d_v1": {
+      "n": 128,
+      "n_failed": 0,
+      "unit": "log10 meV/atom",
+      "mae": 0.114383,
+      "mae_ci95": [
+        0.083749,
+        0.152923
+      ],
+      "rmse": 0.230908,
+      "bias": 0.02768,
+      "spearman": 0.7402,
+      "pearson_r": 0.626
+    },
+    "jarvis_2d_gap_v1": {
+      "n": 221,
+      "n_failed": 0,
+      "unit": "eV",
+      "mae": 0.383881,
+      "mae_ci95": [
+        0.31116,
+        0.459577
+      ],
+      "rmse": 0.672387,
+      "bias": -0.029235,
+      "spearman": 0.8925,
+      "pearson_r": 0.8576
+    }
+  },
+  "energy": {
+    "wall_seconds": 1.0,
+    "gpu_kwh": 3.5568319202167915e-06,
+    "items": 349
+  }
+}

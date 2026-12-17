@@ -1,0 +1,28 @@
+{
+  "domain": "mof",
+  "model": "mace:medium-mpa-0",
+  "benchmarks": [
+    "hmof-co2-v1"
+  ],
+  "metrics": {
+    "hmof_co2_v1": {
+      "n": 1600,
+      "n_failed": 0,
+      "unit": "mol/kg",
+      "mae": 0.776782,
+      "mae_ci95": [
+        0.734047,
+        0.824568
+      ],
+      "rmse": 1.213982,
+      "bias": -0.079646,
+      "spearman": 0.8839,
+      "pearson_r": 0.861
+    }
+  },
+  "energy": {
+    "wall_seconds": 2.9,
+    "gpu_kwh": 9.379722222222222e-06,
+    "items": 1600
+  }
+}
