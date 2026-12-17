@@ -26,8 +26,31 @@ def pairs_file() -> Path:
 
 
 def load_pairs() -> dict[str, dict]:
+    """The pairs, every cell right-handed (the stored drawing data are left-handed; see `right_handed`)."""
+    from pymatgen.core import Structure
+
     with gzip.open(pairs_file(), "rt") as fh:
-        return json.load(fh)
+        pairs = json.load(fh)
+    for v in pairs.values():
+        for part in ("polar", "nonpolar"):
+            if np.linalg.det(np.asarray(v[part]["lattice"]["matrix"], dtype=float)) < 0:
+                v[part] = right_handed(Structure.from_dict(v[part])).as_dict()
+    return pairs
+
+
+def right_handed(structure):
+    """The same crystal with a right-handed cell: a and b swapped, every Cartesian position kept.
+
+    A left-handed cell has a negative determinant. Models that divide the strain derivative by the SIGNED
+    volume (CHGNet, MatterSim) then return the stress with the wrong sign, and a variable-cell relaxation
+    runs away from equilibrium until the cell collapses."""
+    from pymatgen.core import Lattice, Structure
+
+    m = np.asarray(structure.lattice.matrix, dtype=float)
+    if np.linalg.det(m) >= 0:
+        return structure
+    return Structure(Lattice(m[[1, 0, 2]]), structure.species, structure.cart_coords,
+                     coords_are_cartesian=True, site_properties=structure.site_properties or None)  # fmt: skip
 
 
 def structure_from_plot(d: dict):
@@ -48,7 +71,7 @@ def structure_from_plot(d: dict):
         for x, y, z in zip(a["x"], a["y"], a["z"]):
             sp.append(el)
             xyz.append([x, y, z])
-    return Structure(Lattice(edges), sp, xyz, coords_are_cartesian=True)
+    return right_handed(Structure(Lattice(edges), sp, xyz, coords_are_cartesian=True))
 
 
 def nominal_charges(structure) -> np.ndarray | None:

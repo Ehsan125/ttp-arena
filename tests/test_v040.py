@@ -231,6 +231,25 @@ def test_ferroelectric_pairs_are_site_matched():
         assert [x.specie for x in p] == [x.specie for x in n], k
 
 
+def test_ferroelectric_pairs_are_right_handed_and_unchanged():
+    """Left-handed cells flip the CHGNet/MatterSim stress sign and the cell collapses (v0.4.0 run, Dec 2026)."""
+    import numpy as np
+
+    from ttp_arena.ferroelectrics import load_pairs, pairs_file, right_handed
+
+    with gzip.open(pairs_file(), "rt") as fh:
+        raw = json.load(fh)
+    for k, v in load_pairs().items():
+        for part in ("polar", "nonpolar"):
+            s, r = Structure.from_dict(v[part]), Structure.from_dict(raw[k][part])
+            assert np.linalg.det(s.lattice.matrix) > 0, (k, part)
+            assert abs(s.volume - r.volume) < 1e-6 and np.allclose(s.cart_coords, r.cart_coords), (k, part)
+        p, n = Structure.from_dict(v["polar"]), Structure.from_dict(v["nonpolar"])
+        same = [np.sign(np.linalg.det(raw[k][x]["lattice"]["matrix"])) for x in ("polar", "nonpolar")]
+        assert same[0] == same[1], k  # both or neither re-based, so P compares like with like
+        assert right_handed(p) is p
+
+
 def test_desodiation_is_model_independent_and_exact():
     from ttp_arena.benchmarks import load
 
