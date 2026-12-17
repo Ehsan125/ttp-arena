@@ -1,0 +1,33 @@
+{
+  "model": "chgnet:0.3.0",
+  "relax": true,
+  "max_atoms": 80,
+  "seed": 0,
+  "limit": null,
+  "mu_Na_eV": -1.2889260053634644,
+  "metrics": {
+    "vs_mp_dft": {
+      "n": 396,
+      "mae_V": 0.2249,
+      "mae_V_ci95": [
+        0.1962,
+        0.2562
+      ],
+      "rmse_V": 0.3785,
+      "bias_V": -0.0174,
+      "spearman": 0.9634,
+      "pearson_r": 0.961,
+      "frac_within_0.2V": 0.6212,
+      "frac_within_0.5V": 0.9116
+    },
+    "frac_relax_converged": 0.9949
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 520.3,
+    "gpu_kwh": 0.009961591075746243,
+    "method": "nvml-power-sampling",
+    "items": 396,
+    "items_per_kwh": 39752.7
+  }
+}

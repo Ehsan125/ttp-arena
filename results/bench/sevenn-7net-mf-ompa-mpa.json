@@ -4,14 +4,14 @@
   "max_atoms": 80,
   "seed": 0,
   "limit": null,
-  "mu_Na_eV": -1.305669903755188,
+  "mu_Na_eV": -1.3056700229644775,
   "metrics": {
     "vs_mp_dft": {
       "n": 396,
       "mae_V": 0.1367,
       "mae_V_ci95": [
         0.1073,
-        0.172
+        0.1719
       ],
       "rmse_V": 0.3682,
       "bias_V": -0.0158,
@@ -23,9 +23,11 @@
     "frac_relax_converged": 0.9848
   },
   "energy": {
-    "gpu": null,
-    "wall_seconds": 641.4,
-    "gpu_kwh": null,
-    "items": 396
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 1351.9,
+    "gpu_kwh": 0.06365246245295882,
+    "method": "nvidia-smi-power-sampling",
+    "items": 396,
+    "items_per_kwh": 6221.3
   }
 }
