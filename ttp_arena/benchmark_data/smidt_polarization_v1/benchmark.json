@@ -1,0 +1,15 @@
+{
+  "name": "smidt-polarization-v1",
+  "version": 1,
+  "domain": "ferroelectric",
+  "kind": "dft",
+  "license": "MIT (repository blondegeek/ferroelectric_search_site)",
+  "source": "Smidt et al., An automatically curated first-principles database of ferroelectrics, Sci. Data 7, 72 (2020), doi:10.1038/s41597-020-0407-9",
+  "quantity": "polarization_uC_cm2",
+  "unit": "uC/cm^2",
+  "evaluator": "ferroelectric_pair:polarization",
+  "covers": [
+    "polarization"
+  ],
+  "description": "45 polar/non-polar pairs with a smooth polarization branch and at most 20 atoms. Berry-phase polarization, compared with the point-charge estimate (nominal oxidation states) on the model-relaxed pair."
+}

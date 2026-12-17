@@ -1,0 +1,16 @@
+{
+  "committee_voltage_spread_max_V": 0.25,
+  "delta_volume_max": 0.08,
+  "description": "Earth-abundant sodium-ion cathode. Model-predicted gates; a candidate that clears them is a hypothesis, not a discovery, until DFT and then a lab confirm it.",
+  "ehull_max_eV_per_atom": 0.05,
+  "forbidden_elements": [
+    "Co",
+    "Li"
+  ],
+  "min_models": 2,
+  "name": "na-cathode-v1",
+  "require_charge_balance": true,
+  "specific_energy_min_Wh_per_kg": 350,
+  "voltage_max_V": 4.3,
+  "voltage_min_V": 2.8
+}

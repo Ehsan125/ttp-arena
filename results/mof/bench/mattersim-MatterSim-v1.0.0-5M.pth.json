@@ -1,0 +1,28 @@
+{
+  "domain": "mof",
+  "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+  "benchmarks": [
+    "hmof-co2-v1"
+  ],
+  "metrics": {
+    "hmof_co2_v1": {
+      "n": 1600,
+      "n_failed": 0,
+      "unit": "mol/kg",
+      "mae": 0.955303,
+      "mae_ci95": [
+        0.905392,
+        1.007757
+      ],
+      "rmse": 1.409782,
+      "bias": -0.115921,
+      "spearman": 0.8232,
+      "pearson_r": 0.8084
+    }
+  },
+  "energy": {
+    "wall_seconds": 3.0,
+    "gpu_kwh": 1.1635069345884545e-05,
+    "items": 1600
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "benchmark": "jarvis-2d-gap-v1",
+  "version": 1,
+  "domain": "two_d",
+  "quantity": "band_gap_2d_eV",
+  "kind": "dft",
+  "reference_sha256": "f6bef3f99ee0efdf177d1c0a42d37105f251720911cc750e9aa2982bb2d5c069",
+  "locked": true,
+  "model": "chgnet:0.3.0",
+  "family": 6,
+  "metrics": {
+    "n": 221,
+    "n_failed": 0,
+    "unit": "eV",
+    "mae": 0.516947,
+    "mae_ci95": [
+      0.432631,
+      0.608041
+    ],
+    "rmse": 0.839192,
+    "bias": -0.095045,
+    "spearman": 0.7944,
+    "pearson_r": 0.7769
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 1.0,
+    "gpu_kwh": 1.6190614085880955e-06,
+    "method": "nvml-power-sampling",
+    "items": 221,
+    "items_per_kwh": 136498837.4
+  },
+  "certificate": {
+    "benchmark": "jarvis-2d-gap-v1",
+    "model": "chgnet:0.3.0",
+    "lean_file": "lean-claims/Claims/Bench_7349e969cd13.lean",
+    "n": 221,
+    "sum_abs_micro": 114245362,
+    "certified_mae": 0.516948,
+    "python_mae": 0.516947,
+    "lean_build_ok": true
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "domain": "magnetic",
+  "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+  "n_candidates": 60,
+  "n_controls": 8,
+  "seed": 0,
+  "inputs_sha256": "45c9978da13348144456b0e458115bb11fa2348cebf556bd8c2acac13df32938",
+  "checkpoints": {
+    "mattersim-v1.0.0-5M.pth": {
+      "sha256": "e3df9fa708725e3d453140646c7d1838324b347a3d1214cf1440522146f872b5",
+      "bytes": 91176875
+    },
+    "mattersim-MatterSim-v1.0.0-5M.pth__magnetization.pt": {
+      "sha256": "154a248742e5b56a2345ed7f0f4155c32d19efba46fb6e743d437081fced4aa0",
+      "bytes": 403659
+    }
+  },
+  "heads": {
+    "magnetization": {
+      "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+      "property": "mu0*M of the ferromagnetic DFT cell in tesla (OptB88vdW, JARVIS-DFT)",
+      "column": "mu0_Ms_T",
+      "unit": "T",
+      "dataset": "jarvis_magnetization",
+      "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+      "n_train": 11200,
+      "n_test": 2800,
+      "val_mae": 0.0546,
+      "test_metrics": {
+        "n": 2800,
+        "mae_T": 0.0525,
+        "mae_T_ci95": [
+          0.0486,
+          0.0567
+        ],
+        "rmse_T": 0.1183,
+        "bias_T": -0.0023,
+        "spearman": 0.9143,
+        "pearson_r": 0.9217,
+        "frac_within_0.05T": 0.7204,
+        "frac_within_0.1T": 0.8611
+      }
+    }
+  },
+  "software": {
+    "python": "3.11.14",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "packages": {
+      "ttp-arena": "0.4.0",
+      "torch": "2.15.0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "ase": "3.30.0",
+      "pymatgen": "2026.10.24",
+      "e3nn": "0.6.0",
+      "mace-torch": "0.3.17",
+      "sevenn": "0.13.0",
+      "mattersim": "1.2.3"
+    },
+    "gpu": "NVIDIA GeForce RTX 4090, 595.112.07, 24564 MiB",
+    "git_commit": "736ea422c06f3420a6b85b3c893d10a86d7a1430"
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 425.0,
+    "gpu_kwh": 0.009131925498361126,
+    "method": "nvidia-smi-power-sampling",
+    "items": 68,
+    "items_per_kwh": 7446.4
+  }
+}

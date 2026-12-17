@@ -394,7 +394,7 @@ def target_markdown(t: dict) -> str:
         out.append(f"| {g.get('gate', g['quantity'])} | `{g['quantity']}` | {_cell(g.get('min'))} | {_cell(g.get('max'))} | {g.get('why', '')} |")
     for s in t.get("spreads", []):
         out.append(f"| models agree | `{s['quantity']}` spread | | {s['max']} | {s.get('why', '')} |")
-    out.append("| independent models | distinct families | 2 | | one model's blind spot is not a discovery |")
+    out.append("| distinct models | architecturally distinct families | 2 | | one model's blind spot is not a discovery |")
     out.append(f"| forbidden elements | | | | {', '.join(t.get('forbidden_elements', []))} |")
     lab = t.get("lab_policy")
     if lab:

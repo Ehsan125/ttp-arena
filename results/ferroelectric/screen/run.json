@@ -1,0 +1,282 @@
+{
+  "domain": "ferroelectric",
+  "target": "pb-free-ferroelectric-v1",
+  "models": [
+    "mace:medium-mpa-0",
+    "orb:orb_v3_conservative_inf_mpa",
+    "sevenn:7net-mf-ompa/mpa",
+    "chgnet:0.3.0",
+    "mattersim:MatterSim-v1.0.0-5M.pth"
+  ],
+  "screens": [
+    "results/ferroelectric/screen/mace-medium-mpa-0.csv",
+    "results/ferroelectric/screen/orb-orb_v3_conservative_inf_mpa.csv",
+    "results/ferroelectric/screen/sevenn-7net-mf-ompa-mpa.csv",
+    "results/ferroelectric/screen/chgnet-0.3.0.csv",
+    "results/ferroelectric/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv"
+  ],
+  "committee": "results/ferroelectric/screen/committee.csv",
+  "commitment": "b623e2a2e81b595ba80bd741accba2b69ec18536696708a4138b94d889477964",
+  "registered_utc": "20261217T122742Z",
+  "committed_files": [
+    "checkpoints.json",
+    "chgnet-0.3.0.csv",
+    "committee.csv",
+    "inputs.json.gz",
+    "mace-medium-mpa-0.csv",
+    "mattersim-MatterSim-v1.0.0-5M.pth.csv",
+    "orb-orb_v3_conservative_inf_mpa.csv",
+    "sevenn-7net-mf-ompa-mpa.csv",
+    "target.json"
+  ],
+  "n_passing": 0,
+  "n_candidates": 60,
+  "certificates": [],
+  "work_orders": [],
+  "self_rerun": [
+    {
+      "candidate": "mp-12992_BaTiO3:Ba->Ca",
+      "independent": false,
+      "verdict": "REPRODUCED",
+      "by_model": {
+        "mace:medium-mpa-0": "REPRODUCED",
+        "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+        "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+        "chgnet:0.3.0": "REPRODUCED",
+        "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+      }
+    },
+    {
+      "candidate": "mp-5020_BaTiO3:Ba->Ca",
+      "independent": false,
+      "verdict": "REPRODUCED",
+      "by_model": {
+        "mace:medium-mpa-0": "REPRODUCED",
+        "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+        "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+        "chgnet:0.3.0": "REPRODUCED",
+        "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+      }
+    },
+    {
+      "candidate": "mp-560030_CaF2:Ca->Sr",
+      "independent": false,
+      "verdict": "REPRODUCED",
+      "by_model": {
+        "mace:medium-mpa-0": "REPRODUCED",
+        "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+        "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+        "chgnet:0.3.0": "REPRODUCED",
+        "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+      }
+    }
+  ],
+  "energy_by_model_kwh": {
+    "mace-medium-mpa-0": 0.018705054444444445,
+    "orb-orb_v3_conservative_inf_mpa": 0.017105180855707027,
+    "sevenn-7net-mf-ompa-mpa": 0.06715791036008187,
+    "chgnet-0.3.0": 0.02720699543499247,
+    "mattersim-MatterSim-v1.0.0-5M.pth": 0.02729646887241792
+  },
+  "energy_kwh": 0.15747160996764376,
+  "ok": true,
+  "steps": [
+    {
+      "stage": "bench",
+      "cmd": ".venv-mace/bin/ttp-arena bench --model mace:medium-mpa-0 --domain ferroelectric --out results --cache .cache/v040b",
+      "rc": 0,
+      "seconds": 104.1,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-mace/bin/ttp-arena screen --model mace:medium-mpa-0 --domain ferroelectric --out results --cache .cache/v040b --target pb_free_ferroelectric_v1",
+      "rc": 0,
+      "seconds": 1025.5,
+      "tail": ""
+    },
+    {
+      "stage": "bench",
+      "cmd": ".venv-orb/bin/ttp-arena bench --model orb:orb_v3_conservative_inf_mpa --domain ferroelectric --out results --cache .cache/v040b",
+      "rc": 0,
+      "seconds": 77.8,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-orb/bin/ttp-arena screen --model orb:orb_v3_conservative_inf_mpa --domain ferroelectric --out results --cache .cache/v040b --target pb_free_ferroelectric_v1",
+      "rc": 0,
+      "seconds": 896.0,
+      "tail": ""
+    },
+    {
+      "stage": "bench",
+      "cmd": ".venv-sevenn/bin/ttp-arena bench --model sevenn:7net-mf-ompa/mpa --domain ferroelectric --out results --cache .cache/v040b",
+      "rc": 0,
+      "seconds": 261.2,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-sevenn/bin/ttp-arena screen --model sevenn:7net-mf-ompa/mpa --domain ferroelectric --out results --cache .cache/v040b --target pb_free_ferroelectric_v1",
+      "rc": 0,
+      "seconds": 1789.8,
+      "tail": ""
+    },
+    {
+      "stage": "bench",
+      "cmd": ".venv-chgnet/bin/ttp-arena bench --model chgnet:0.3.0 --domain ferroelectric --out results --cache .cache/v040b",
+      "rc": 0,
+      "seconds": 114.0,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-chgnet/bin/ttp-arena screen --model chgnet:0.3.0 --domain ferroelectric --out results --cache .cache/v040b --target pb_free_ferroelectric_v1",
+      "rc": 0,
+      "seconds": 1579.9,
+      "tail": ""
+    },
+    {
+      "stage": "bench",
+      "cmd": ".venv-mattersim/bin/ttp-arena bench --model mattersim:MatterSim-v1.0.0-5M.pth --domain ferroelectric --out results --cache .cache/v040b",
+      "rc": 0,
+      "seconds": 100.7,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-mattersim/bin/ttp-arena screen --model mattersim:MatterSim-v1.0.0-5M.pth --domain ferroelectric --out results --cache .cache/v040b --target pb_free_ferroelectric_v1",
+      "rc": 0,
+      "seconds": 1572.2,
+      "tail": ""
+    },
+    {
+      "stage": "committee",
+      "cmd": "(in process)",
+      "rc": 0,
+      "seconds": 0.05,
+      "tail": ""
+    },
+    {
+      "stage": "commit",
+      "cmd": "(in process)",
+      "rc": 0,
+      "seconds": 0.03,
+      "tail": ""
+    },
+    {
+      "stage": "actuate",
+      "cmd": "(in process)",
+      "rc": 0,
+      "seconds": 0.03,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mace/bin/ttp-arena reproduce --domain ferroelectric --model mace:medium-mpa-0 --candidate mp-12992_BaTiO3:Ba->Ca --cache .cache/v040b --structures results/ferroelectric/screen/inputs.json.gz --json results/ferroelectric/screen/self_rerun/mace.json --against results/ferroelectric/screen/mace-medium-mpa-0.csv results/ferroelectric/screen/orb-orb_v3_conservative_inf_mpa.csv results/ferroelectric/screen/sevenn-7net-mf-ompa-mpa.csv results/ferroelectric/screen/chgnet-0.3.0.csv results/ferroelectric/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 11.2,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-orb/bin/ttp-arena reproduce --domain ferroelectric --model orb:orb_v3_conservative_inf_mpa --candidate mp-12992_BaTiO3:Ba->Ca --cache .cache/v040b --structures results/ferroelectric/screen/inputs.json.gz --json results/ferroelectric/screen/self_rerun/orb.json --against results/ferroelectric/screen/mace-medium-mpa-0.csv results/ferroelectric/screen/orb-orb_v3_conservative_inf_mpa.csv results/ferroelectric/screen/sevenn-7net-mf-ompa-mpa.csv results/ferroelectric/screen/chgnet-0.3.0.csv results/ferroelectric/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 66.8,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-sevenn/bin/ttp-arena reproduce --domain ferroelectric --model sevenn:7net-mf-ompa/mpa --candidate mp-12992_BaTiO3:Ba->Ca --cache .cache/v040b --structures results/ferroelectric/screen/inputs.json.gz --json results/ferroelectric/screen/self_rerun/sevenn.json --against results/ferroelectric/screen/mace-medium-mpa-0.csv results/ferroelectric/screen/orb-orb_v3_conservative_inf_mpa.csv results/ferroelectric/screen/sevenn-7net-mf-ompa-mpa.csv results/ferroelectric/screen/chgnet-0.3.0.csv results/ferroelectric/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 17.7,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-chgnet/bin/ttp-arena reproduce --domain ferroelectric --model chgnet:0.3.0 --candidate mp-12992_BaTiO3:Ba->Ca --cache .cache/v040b --structures results/ferroelectric/screen/inputs.json.gz --json results/ferroelectric/screen/self_rerun/chgnet.json --against results/ferroelectric/screen/mace-medium-mpa-0.csv results/ferroelectric/screen/orb-orb_v3_conservative_inf_mpa.csv results/ferroelectric/screen/sevenn-7net-mf-ompa-mpa.csv results/ferroelectric/screen/chgnet-0.3.0.csv results/ferroelectric/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 10.5,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mattersim/bin/ttp-arena reproduce --domain ferroelectric --model mattersim:MatterSim-v1.0.0-5M.pth --candidate mp-12992_BaTiO3:Ba->Ca --cache .cache/v040b --structures results/ferroelectric/screen/inputs.json.gz --json results/ferroelectric/screen/self_rerun/mattersim.json --against results/ferroelectric/screen/mace-medium-mpa-0.csv results/ferroelectric/screen/orb-orb_v3_conservative_inf_mpa.csv results/ferroelectric/screen/sevenn-7net-mf-ompa-mpa.csv results/ferroelectric/screen/chgnet-0.3.0.csv results/ferroelectric/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 11.1,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mace/bin/ttp-arena reproduce --domain ferroelectric --model mace:medium-mpa-0 --candidate mp-5020_BaTiO3:Ba->Ca --cache .cache/v040b --structures results/ferroelectric/screen/inputs.json.gz --json results/ferroelectric/screen/self_rerun/mace.json --against results/ferroelectric/screen/mace-medium-mpa-0.csv results/ferroelectric/screen/orb-orb_v3_conservative_inf_mpa.csv results/ferroelectric/screen/sevenn-7net-mf-ompa-mpa.csv results/ferroelectric/screen/chgnet-0.3.0.csv results/ferroelectric/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 20.6,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-orb/bin/ttp-arena reproduce --domain ferroelectric --model orb:orb_v3_conservative_inf_mpa --candidate mp-5020_BaTiO3:Ba->Ca --cache .cache/v040b --structures results/ferroelectric/screen/inputs.json.gz --json results/ferroelectric/screen/self_rerun/orb.json --against results/ferroelectric/screen/mace-medium-mpa-0.csv results/ferroelectric/screen/orb-orb_v3_conservative_inf_mpa.csv results/ferroelectric/screen/sevenn-7net-mf-ompa-mpa.csv results/ferroelectric/screen/chgnet-0.3.0.csv results/ferroelectric/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 27.1,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-sevenn/bin/ttp-arena reproduce --domain ferroelectric --model sevenn:7net-mf-ompa/mpa --candidate mp-5020_BaTiO3:Ba->Ca --cache .cache/v040b --structures results/ferroelectric/screen/inputs.json.gz --json results/ferroelectric/screen/self_rerun/sevenn.json --against results/ferroelectric/screen/mace-medium-mpa-0.csv results/ferroelectric/screen/orb-orb_v3_conservative_inf_mpa.csv results/ferroelectric/screen/sevenn-7net-mf-ompa-mpa.csv results/ferroelectric/screen/chgnet-0.3.0.csv results/ferroelectric/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 32.6,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-chgnet/bin/ttp-arena reproduce --domain ferroelectric --model chgnet:0.3.0 --candidate mp-5020_BaTiO3:Ba->Ca --cache .cache/v040b --structures results/ferroelectric/screen/inputs.json.gz --json results/ferroelectric/screen/self_rerun/chgnet.json --against results/ferroelectric/screen/mace-medium-mpa-0.csv results/ferroelectric/screen/orb-orb_v3_conservative_inf_mpa.csv results/ferroelectric/screen/sevenn-7net-mf-ompa-mpa.csv results/ferroelectric/screen/chgnet-0.3.0.csv results/ferroelectric/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 18.9,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mattersim/bin/ttp-arena reproduce --domain ferroelectric --model mattersim:MatterSim-v1.0.0-5M.pth --candidate mp-5020_BaTiO3:Ba->Ca --cache .cache/v040b --structures results/ferroelectric/screen/inputs.json.gz --json results/ferroelectric/screen/self_rerun/mattersim.json --against results/ferroelectric/screen/mace-medium-mpa-0.csv results/ferroelectric/screen/orb-orb_v3_conservative_inf_mpa.csv results/ferroelectric/screen/sevenn-7net-mf-ompa-mpa.csv results/ferroelectric/screen/chgnet-0.3.0.csv results/ferroelectric/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 19.2,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mace/bin/ttp-arena reproduce --domain ferroelectric --model mace:medium-mpa-0 --candidate mp-560030_CaF2:Ca->Sr --cache .cache/v040b --structures results/ferroelectric/screen/inputs.json.gz --json results/ferroelectric/screen/self_rerun/mace.json --against results/ferroelectric/screen/mace-medium-mpa-0.csv results/ferroelectric/screen/orb-orb_v3_conservative_inf_mpa.csv results/ferroelectric/screen/sevenn-7net-mf-ompa-mpa.csv results/ferroelectric/screen/chgnet-0.3.0.csv results/ferroelectric/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 11.3,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-orb/bin/ttp-arena reproduce --domain ferroelectric --model orb:orb_v3_conservative_inf_mpa --candidate mp-560030_CaF2:Ca->Sr --cache .cache/v040b --structures results/ferroelectric/screen/inputs.json.gz --json results/ferroelectric/screen/self_rerun/orb.json --against results/ferroelectric/screen/mace-medium-mpa-0.csv results/ferroelectric/screen/orb-orb_v3_conservative_inf_mpa.csv results/ferroelectric/screen/sevenn-7net-mf-ompa-mpa.csv results/ferroelectric/screen/chgnet-0.3.0.csv results/ferroelectric/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 21.9,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-sevenn/bin/ttp-arena reproduce --domain ferroelectric --model sevenn:7net-mf-ompa/mpa --candidate mp-560030_CaF2:Ca->Sr --cache .cache/v040b --structures results/ferroelectric/screen/inputs.json.gz --json results/ferroelectric/screen/self_rerun/sevenn.json --against results/ferroelectric/screen/mace-medium-mpa-0.csv results/ferroelectric/screen/orb-orb_v3_conservative_inf_mpa.csv results/ferroelectric/screen/sevenn-7net-mf-ompa-mpa.csv results/ferroelectric/screen/chgnet-0.3.0.csv results/ferroelectric/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 16.7,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-chgnet/bin/ttp-arena reproduce --domain ferroelectric --model chgnet:0.3.0 --candidate mp-560030_CaF2:Ca->Sr --cache .cache/v040b --structures results/ferroelectric/screen/inputs.json.gz --json results/ferroelectric/screen/self_rerun/chgnet.json --against results/ferroelectric/screen/mace-medium-mpa-0.csv results/ferroelectric/screen/orb-orb_v3_conservative_inf_mpa.csv results/ferroelectric/screen/sevenn-7net-mf-ompa-mpa.csv results/ferroelectric/screen/chgnet-0.3.0.csv results/ferroelectric/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 8.9,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mattersim/bin/ttp-arena reproduce --domain ferroelectric --model mattersim:MatterSim-v1.0.0-5M.pth --candidate mp-560030_CaF2:Ca->Sr --cache .cache/v040b --structures results/ferroelectric/screen/inputs.json.gz --json results/ferroelectric/screen/self_rerun/mattersim.json --against results/ferroelectric/screen/mace-medium-mpa-0.csv results/ferroelectric/screen/orb-orb_v3_conservative_inf_mpa.csv results/ferroelectric/screen/sevenn-7net-mf-ompa-mpa.csv results/ferroelectric/screen/chgnet-0.3.0.csv results/ferroelectric/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 10.4,
+      "tail": ""
+    }
+  ],
+  "finished_utc": "2026-12-17T12:32:47Z"
+}

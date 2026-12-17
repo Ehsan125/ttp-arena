@@ -50,7 +50,7 @@
     {
       "probe": "smoothness",
       "structure": "rocksalt NaCl",
-      "value": -0.0004857395932536578,
+      "value": -0.00048575695302423413,
       "tolerance": 0.1,
       "unit": "meV/atom",
       "passed": true
@@ -58,7 +58,7 @@
     {
       "probe": "force_consistency",
       "structure": "rocksalt NaCl",
-      "value": 6.373971700668335e-06,
+      "value": 6.399583071470261e-06,
       "tolerance": 0.05,
       "unit": "eV/\u00c5",
       "passed": true
@@ -114,7 +114,7 @@
     {
       "probe": "smoothness",
       "structure": "fcc Cu",
-      "value": -0.0028602571515768706,
+      "value": -0.0028605599915036174,
       "tolerance": 0.1,
       "unit": "meV/atom",
       "passed": true
@@ -122,7 +122,7 @@
     {
       "probe": "force_consistency",
       "structure": "fcc Cu",
-      "value": 8.504092693328857e-05,
+      "value": -0.00010570883750915527,
       "tolerance": 0.05,
       "unit": "eV/\u00c5",
       "passed": true
@@ -178,7 +178,7 @@
     {
       "probe": "smoothness",
       "structure": "diamond Si",
-      "value": 0.0022371001888255374,
+      "value": 0.0022370107587580193,
       "tolerance": 0.1,
       "unit": "meV/atom",
       "passed": true
@@ -186,7 +186,7 @@
     {
       "probe": "force_consistency",
       "structure": "diamond Si",
-      "value": -0.00018955767154693604,
+      "value": -0.0001893937587738037,
       "tolerance": 0.05,
       "unit": "eV/\u00c5",
       "passed": true
@@ -226,7 +226,7 @@
     {
       "probe": "permutation_invariance",
       "structure": "bcc Fe",
-      "value": 0.0,
+      "value": 0.00095367431640625,
       "tolerance": 1.0,
       "unit": "meV/atom",
       "passed": true
@@ -242,7 +242,7 @@
     {
       "probe": "smoothness",
       "structure": "bcc Fe",
-      "value": 0.006892616848949186,
+      "value": 0.007847612033913196,
       "tolerance": 0.1,
       "unit": "meV/atom",
       "passed": true
@@ -250,7 +250,7 @@
     {
       "probe": "force_consistency",
       "structure": "bcc Fe",
-      "value": 3.930181264877319e-05,
+      "value": 3.923475742340088e-05,
       "tolerance": 0.05,
       "unit": "eV/\u00c5",
       "passed": true
@@ -258,7 +258,7 @@
     {
       "probe": "determinism",
       "structure": "bcc Fe",
-      "value": 0.0,
+      "value": 0.00095367431640625,
       "tolerance": 0.01,
       "unit": "meV/atom",
       "passed": true

@@ -1,0 +1,282 @@
+{
+  "domain": "hea",
+  "target": "refractory-hea-v1",
+  "models": [
+    "mace:medium-mpa-0",
+    "orb:orb_v3_conservative_inf_mpa",
+    "sevenn:7net-mf-ompa/mpa",
+    "chgnet:0.3.0",
+    "mattersim:MatterSim-v1.0.0-5M.pth"
+  ],
+  "screens": [
+    "results/hea/screen/mace-medium-mpa-0.csv",
+    "results/hea/screen/orb-orb_v3_conservative_inf_mpa.csv",
+    "results/hea/screen/sevenn-7net-mf-ompa-mpa.csv",
+    "results/hea/screen/chgnet-0.3.0.csv",
+    "results/hea/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv"
+  ],
+  "committee": "results/hea/screen/committee.csv",
+  "commitment": "63a273586757767de752495209399e25e5af91bae243cba4d31bd6132fa952cf",
+  "registered_utc": "20261216T210925Z",
+  "committed_files": [
+    "checkpoints.json",
+    "chgnet-0.3.0.csv",
+    "committee.csv",
+    "inputs.json.gz",
+    "mace-medium-mpa-0.csv",
+    "mattersim-MatterSim-v1.0.0-5M.pth.csv",
+    "orb-orb_v3_conservative_inf_mpa.csv",
+    "sevenn-7net-mf-ompa-mpa.csv",
+    "target.json"
+  ],
+  "n_passing": 0,
+  "n_candidates": 50,
+  "certificates": [],
+  "work_orders": [],
+  "self_rerun": [
+    {
+      "candidate": "hea:Al1Cr1Hf1Nb1V1",
+      "independent": false,
+      "verdict": "REPRODUCED",
+      "by_model": {
+        "mace:medium-mpa-0": "REPRODUCED",
+        "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+        "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+        "chgnet:0.3.0": "REPRODUCED",
+        "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+      }
+    },
+    {
+      "candidate": "hea:Al1Cr1Hf1Ti1V1",
+      "independent": false,
+      "verdict": "REPRODUCED",
+      "by_model": {
+        "mace:medium-mpa-0": "REPRODUCED",
+        "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+        "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+        "chgnet:0.3.0": "REPRODUCED",
+        "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+      }
+    },
+    {
+      "candidate": "hea:Al1Cr1Mo1V1Zr1",
+      "independent": false,
+      "verdict": "REPRODUCED",
+      "by_model": {
+        "mace:medium-mpa-0": "REPRODUCED",
+        "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+        "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+        "chgnet:0.3.0": "REPRODUCED",
+        "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+      }
+    }
+  ],
+  "energy_by_model_kwh": {
+    "mace-medium-mpa-0": null,
+    "orb-orb_v3_conservative_inf_mpa": null,
+    "sevenn-7net-mf-ompa-mpa": null,
+    "chgnet-0.3.0": null,
+    "mattersim-MatterSim-v1.0.0-5M.pth": null
+  },
+  "energy_kwh": null,
+  "ok": true,
+  "steps": [
+    {
+      "stage": "bench",
+      "cmd": ".venv-mace/bin/ttp-arena bench --model mace:medium-mpa-0 --domain hea --out results --cache .cache/v040",
+      "rc": 0,
+      "seconds": 101.6,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-mace/bin/ttp-arena screen --model mace:medium-mpa-0 --domain hea --out results --cache .cache/v040 --target refractory_hea_v1",
+      "rc": 0,
+      "seconds": 391.3,
+      "tail": ""
+    },
+    {
+      "stage": "bench",
+      "cmd": ".venv-orb/bin/ttp-arena bench --model orb:orb_v3_conservative_inf_mpa --domain hea --out results --cache .cache/v040",
+      "rc": 0,
+      "seconds": 111.7,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-orb/bin/ttp-arena screen --model orb:orb_v3_conservative_inf_mpa --domain hea --out results --cache .cache/v040 --target refractory_hea_v1",
+      "rc": 0,
+      "seconds": 320.5,
+      "tail": ""
+    },
+    {
+      "stage": "bench",
+      "cmd": ".venv-sevenn/bin/ttp-arena bench --model sevenn:7net-mf-ompa/mpa --domain hea --out results --cache .cache/v040",
+      "rc": 0,
+      "seconds": 460.0,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-sevenn/bin/ttp-arena screen --model sevenn:7net-mf-ompa/mpa --domain hea --out results --cache .cache/v040 --target refractory_hea_v1",
+      "rc": 0,
+      "seconds": 1653.1,
+      "tail": ""
+    },
+    {
+      "stage": "bench",
+      "cmd": ".venv-chgnet/bin/ttp-arena bench --model chgnet:0.3.0 --domain hea --out results --cache .cache/v040",
+      "rc": 0,
+      "seconds": 244.1,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-chgnet/bin/ttp-arena screen --model chgnet:0.3.0 --domain hea --out results --cache .cache/v040 --target refractory_hea_v1",
+      "rc": 0,
+      "seconds": 667.4,
+      "tail": ""
+    },
+    {
+      "stage": "bench",
+      "cmd": ".venv-mattersim/bin/ttp-arena bench --model mattersim:MatterSim-v1.0.0-5M.pth --domain hea --out results --cache .cache/v040",
+      "rc": 0,
+      "seconds": 100.2,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-mattersim/bin/ttp-arena screen --model mattersim:MatterSim-v1.0.0-5M.pth --domain hea --out results --cache .cache/v040 --target refractory_hea_v1",
+      "rc": 0,
+      "seconds": 430.3,
+      "tail": ""
+    },
+    {
+      "stage": "committee",
+      "cmd": "(in process)",
+      "rc": 0,
+      "seconds": 0.04,
+      "tail": ""
+    },
+    {
+      "stage": "commit",
+      "cmd": "(in process)",
+      "rc": 0,
+      "seconds": 0.02,
+      "tail": ""
+    },
+    {
+      "stage": "actuate",
+      "cmd": "(in process)",
+      "rc": 0,
+      "seconds": 0.03,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mace/bin/ttp-arena reproduce --domain hea --model mace:medium-mpa-0 --candidate hea:Al1Cr1Hf1Nb1V1 --cache .cache/v040 --structures results/hea/screen/inputs.json.gz --json results/hea/screen/self_rerun/mace.json --against results/hea/screen/mace-medium-mpa-0.csv results/hea/screen/orb-orb_v3_conservative_inf_mpa.csv results/hea/screen/sevenn-7net-mf-ompa-mpa.csv results/hea/screen/chgnet-0.3.0.csv results/hea/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 20.1,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-orb/bin/ttp-arena reproduce --domain hea --model orb:orb_v3_conservative_inf_mpa --candidate hea:Al1Cr1Hf1Nb1V1 --cache .cache/v040 --structures results/hea/screen/inputs.json.gz --json results/hea/screen/self_rerun/orb.json --against results/hea/screen/mace-medium-mpa-0.csv results/hea/screen/orb-orb_v3_conservative_inf_mpa.csv results/hea/screen/sevenn-7net-mf-ompa-mpa.csv results/hea/screen/chgnet-0.3.0.csv results/hea/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 22.6,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-sevenn/bin/ttp-arena reproduce --domain hea --model sevenn:7net-mf-ompa/mpa --candidate hea:Al1Cr1Hf1Nb1V1 --cache .cache/v040 --structures results/hea/screen/inputs.json.gz --json results/hea/screen/self_rerun/sevenn.json --against results/hea/screen/mace-medium-mpa-0.csv results/hea/screen/orb-orb_v3_conservative_inf_mpa.csv results/hea/screen/sevenn-7net-mf-ompa-mpa.csv results/hea/screen/chgnet-0.3.0.csv results/hea/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 35.9,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-chgnet/bin/ttp-arena reproduce --domain hea --model chgnet:0.3.0 --candidate hea:Al1Cr1Hf1Nb1V1 --cache .cache/v040 --structures results/hea/screen/inputs.json.gz --json results/hea/screen/self_rerun/chgnet.json --against results/hea/screen/mace-medium-mpa-0.csv results/hea/screen/orb-orb_v3_conservative_inf_mpa.csv results/hea/screen/sevenn-7net-mf-ompa-mpa.csv results/hea/screen/chgnet-0.3.0.csv results/hea/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 26.6,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mattersim/bin/ttp-arena reproduce --domain hea --model mattersim:MatterSim-v1.0.0-5M.pth --candidate hea:Al1Cr1Hf1Nb1V1 --cache .cache/v040 --structures results/hea/screen/inputs.json.gz --json results/hea/screen/self_rerun/mattersim.json --against results/hea/screen/mace-medium-mpa-0.csv results/hea/screen/orb-orb_v3_conservative_inf_mpa.csv results/hea/screen/sevenn-7net-mf-ompa-mpa.csv results/hea/screen/chgnet-0.3.0.csv results/hea/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 20.1,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mace/bin/ttp-arena reproduce --domain hea --model mace:medium-mpa-0 --candidate hea:Al1Cr1Hf1Ti1V1 --cache .cache/v040 --structures results/hea/screen/inputs.json.gz --json results/hea/screen/self_rerun/mace.json --against results/hea/screen/mace-medium-mpa-0.csv results/hea/screen/orb-orb_v3_conservative_inf_mpa.csv results/hea/screen/sevenn-7net-mf-ompa-mpa.csv results/hea/screen/chgnet-0.3.0.csv results/hea/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 18.7,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-orb/bin/ttp-arena reproduce --domain hea --model orb:orb_v3_conservative_inf_mpa --candidate hea:Al1Cr1Hf1Ti1V1 --cache .cache/v040 --structures results/hea/screen/inputs.json.gz --json results/hea/screen/self_rerun/orb.json --against results/hea/screen/mace-medium-mpa-0.csv results/hea/screen/orb-orb_v3_conservative_inf_mpa.csv results/hea/screen/sevenn-7net-mf-ompa-mpa.csv results/hea/screen/chgnet-0.3.0.csv results/hea/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 30.4,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-sevenn/bin/ttp-arena reproduce --domain hea --model sevenn:7net-mf-ompa/mpa --candidate hea:Al1Cr1Hf1Ti1V1 --cache .cache/v040 --structures results/hea/screen/inputs.json.gz --json results/hea/screen/self_rerun/sevenn.json --against results/hea/screen/mace-medium-mpa-0.csv results/hea/screen/orb-orb_v3_conservative_inf_mpa.csv results/hea/screen/sevenn-7net-mf-ompa-mpa.csv results/hea/screen/chgnet-0.3.0.csv results/hea/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 42.5,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-chgnet/bin/ttp-arena reproduce --domain hea --model chgnet:0.3.0 --candidate hea:Al1Cr1Hf1Ti1V1 --cache .cache/v040 --structures results/hea/screen/inputs.json.gz --json results/hea/screen/self_rerun/chgnet.json --against results/hea/screen/mace-medium-mpa-0.csv results/hea/screen/orb-orb_v3_conservative_inf_mpa.csv results/hea/screen/sevenn-7net-mf-ompa-mpa.csv results/hea/screen/chgnet-0.3.0.csv results/hea/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 27.1,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mattersim/bin/ttp-arena reproduce --domain hea --model mattersim:MatterSim-v1.0.0-5M.pth --candidate hea:Al1Cr1Hf1Ti1V1 --cache .cache/v040 --structures results/hea/screen/inputs.json.gz --json results/hea/screen/self_rerun/mattersim.json --against results/hea/screen/mace-medium-mpa-0.csv results/hea/screen/orb-orb_v3_conservative_inf_mpa.csv results/hea/screen/sevenn-7net-mf-ompa-mpa.csv results/hea/screen/chgnet-0.3.0.csv results/hea/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 20.9,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mace/bin/ttp-arena reproduce --domain hea --model mace:medium-mpa-0 --candidate hea:Al1Cr1Mo1V1Zr1 --cache .cache/v040 --structures results/hea/screen/inputs.json.gz --json results/hea/screen/self_rerun/mace.json --against results/hea/screen/mace-medium-mpa-0.csv results/hea/screen/orb-orb_v3_conservative_inf_mpa.csv results/hea/screen/sevenn-7net-mf-ompa-mpa.csv results/hea/screen/chgnet-0.3.0.csv results/hea/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 20.7,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-orb/bin/ttp-arena reproduce --domain hea --model orb:orb_v3_conservative_inf_mpa --candidate hea:Al1Cr1Mo1V1Zr1 --cache .cache/v040 --structures results/hea/screen/inputs.json.gz --json results/hea/screen/self_rerun/orb.json --against results/hea/screen/mace-medium-mpa-0.csv results/hea/screen/orb-orb_v3_conservative_inf_mpa.csv results/hea/screen/sevenn-7net-mf-ompa-mpa.csv results/hea/screen/chgnet-0.3.0.csv results/hea/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 23.7,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-sevenn/bin/ttp-arena reproduce --domain hea --model sevenn:7net-mf-ompa/mpa --candidate hea:Al1Cr1Mo1V1Zr1 --cache .cache/v040 --structures results/hea/screen/inputs.json.gz --json results/hea/screen/self_rerun/sevenn.json --against results/hea/screen/mace-medium-mpa-0.csv results/hea/screen/orb-orb_v3_conservative_inf_mpa.csv results/hea/screen/sevenn-7net-mf-ompa-mpa.csv results/hea/screen/chgnet-0.3.0.csv results/hea/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 46.3,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-chgnet/bin/ttp-arena reproduce --domain hea --model chgnet:0.3.0 --candidate hea:Al1Cr1Mo1V1Zr1 --cache .cache/v040 --structures results/hea/screen/inputs.json.gz --json results/hea/screen/self_rerun/chgnet.json --against results/hea/screen/mace-medium-mpa-0.csv results/hea/screen/orb-orb_v3_conservative_inf_mpa.csv results/hea/screen/sevenn-7net-mf-ompa-mpa.csv results/hea/screen/chgnet-0.3.0.csv results/hea/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 27.6,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mattersim/bin/ttp-arena reproduce --domain hea --model mattersim:MatterSim-v1.0.0-5M.pth --candidate hea:Al1Cr1Mo1V1Zr1 --cache .cache/v040 --structures results/hea/screen/inputs.json.gz --json results/hea/screen/self_rerun/mattersim.json --against results/hea/screen/mace-medium-mpa-0.csv results/hea/screen/orb-orb_v3_conservative_inf_mpa.csv results/hea/screen/sevenn-7net-mf-ompa-mpa.csv results/hea/screen/chgnet-0.3.0.csv results/hea/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 18.8,
+      "tail": ""
+    }
+  ],
+  "finished_utc": "2026-12-16T21:16:07Z"
+}

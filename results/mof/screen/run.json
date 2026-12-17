@@ -1,0 +1,282 @@
+{
+  "domain": "mof",
+  "target": "mof-co2-v1",
+  "models": [
+    "mace:medium-mpa-0",
+    "orb:orb_v3_conservative_inf_mpa",
+    "sevenn:7net-mf-ompa/mpa",
+    "chgnet:0.3.0",
+    "mattersim:MatterSim-v1.0.0-5M.pth"
+  ],
+  "screens": [
+    "results/mof/screen/mace-medium-mpa-0.csv",
+    "results/mof/screen/orb-orb_v3_conservative_inf_mpa.csv",
+    "results/mof/screen/sevenn-7net-mf-ompa-mpa.csv",
+    "results/mof/screen/chgnet-0.3.0.csv",
+    "results/mof/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv"
+  ],
+  "committee": "results/mof/screen/committee.csv",
+  "commitment": "a1d5233b806ad82a0e8449469b8d25e243314a5bfaa273559545d88a120dc41b",
+  "registered_utc": "20261217T004750Z",
+  "committed_files": [
+    "checkpoints.json",
+    "chgnet-0.3.0.csv",
+    "committee.csv",
+    "inputs.json.gz",
+    "mace-medium-mpa-0.csv",
+    "mattersim-MatterSim-v1.0.0-5M.pth.csv",
+    "orb-orb_v3_conservative_inf_mpa.csv",
+    "sevenn-7net-mf-ompa-mpa.csv",
+    "target.json"
+  ],
+  "n_passing": 0,
+  "n_candidates": 50,
+  "certificates": [],
+  "work_orders": [],
+  "self_rerun": [
+    {
+      "candidate": "qmof:CARFAD_FSR",
+      "independent": false,
+      "verdict": "REPRODUCED",
+      "by_model": {
+        "mace:medium-mpa-0": "REPRODUCED",
+        "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+        "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+        "chgnet:0.3.0": "REPRODUCED",
+        "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+      }
+    },
+    {
+      "candidate": "qmof:COKPOJ_FSR",
+      "independent": false,
+      "verdict": "REPRODUCED",
+      "by_model": {
+        "mace:medium-mpa-0": "REPRODUCED",
+        "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+        "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+        "chgnet:0.3.0": "REPRODUCED",
+        "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+      }
+    },
+    {
+      "candidate": "qmof:HADMAD01_FSR",
+      "independent": false,
+      "verdict": "REPRODUCED",
+      "by_model": {
+        "mace:medium-mpa-0": "REPRODUCED",
+        "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+        "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+        "chgnet:0.3.0": "REPRODUCED",
+        "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+      }
+    }
+  ],
+  "energy_by_model_kwh": {
+    "mace-medium-mpa-0": 0.008520168611111111,
+    "orb-orb_v3_conservative_inf_mpa": 0.006238411456966549,
+    "sevenn-7net-mf-ompa-mpa": 0.056597118063851634,
+    "chgnet-0.3.0": 0.005009547051029575,
+    "mattersim-MatterSim-v1.0.0-5M.pth": 0.007088333181564664
+  },
+  "energy_kwh": 0.08345357836452354,
+  "ok": true,
+  "steps": [
+    {
+      "stage": "bench",
+      "cmd": ".venv-mace/bin/ttp-arena bench --model mace:medium-mpa-0 --domain mof --out results --cache .cache/v040b",
+      "rc": 0,
+      "seconds": 3.6,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-mace/bin/ttp-arena screen --model mace:medium-mpa-0 --domain mof --out results --cache .cache/v040b --target mof_co2_v1",
+      "rc": 0,
+      "seconds": 253.4,
+      "tail": ""
+    },
+    {
+      "stage": "bench",
+      "cmd": ".venv-orb/bin/ttp-arena bench --model orb:orb_v3_conservative_inf_mpa --domain mof --out results --cache .cache/v040b",
+      "rc": 0,
+      "seconds": 3.7,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-orb/bin/ttp-arena screen --model orb:orb_v3_conservative_inf_mpa --domain mof --out results --cache .cache/v040b --target mof_co2_v1",
+      "rc": 0,
+      "seconds": 218.3,
+      "tail": ""
+    },
+    {
+      "stage": "bench",
+      "cmd": ".venv-sevenn/bin/ttp-arena bench --model sevenn:7net-mf-ompa/mpa --domain mof --out results --cache .cache/v040b",
+      "rc": 0,
+      "seconds": 3.7,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-sevenn/bin/ttp-arena screen --model sevenn:7net-mf-ompa/mpa --domain mof --out results --cache .cache/v040b --target mof_co2_v1",
+      "rc": 0,
+      "seconds": 946.6,
+      "tail": ""
+    },
+    {
+      "stage": "bench",
+      "cmd": ".venv-chgnet/bin/ttp-arena bench --model chgnet:0.3.0 --domain mof --out results --cache .cache/v040b",
+      "rc": 0,
+      "seconds": 4.0,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-chgnet/bin/ttp-arena screen --model chgnet:0.3.0 --domain mof --out results --cache .cache/v040b --target mof_co2_v1",
+      "rc": 0,
+      "seconds": 315.5,
+      "tail": ""
+    },
+    {
+      "stage": "bench",
+      "cmd": ".venv-mattersim/bin/ttp-arena bench --model mattersim:MatterSim-v1.0.0-5M.pth --domain mof --out results --cache .cache/v040b",
+      "rc": 0,
+      "seconds": 3.7,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-mattersim/bin/ttp-arena screen --model mattersim:MatterSim-v1.0.0-5M.pth --domain mof --out results --cache .cache/v040b --target mof_co2_v1",
+      "rc": 0,
+      "seconds": 313.5,
+      "tail": ""
+    },
+    {
+      "stage": "committee",
+      "cmd": "(in process)",
+      "rc": 0,
+      "seconds": 0.03,
+      "tail": ""
+    },
+    {
+      "stage": "commit",
+      "cmd": "(in process)",
+      "rc": 0,
+      "seconds": 0.02,
+      "tail": ""
+    },
+    {
+      "stage": "actuate",
+      "cmd": "(in process)",
+      "rc": 0,
+      "seconds": 0.03,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mace/bin/ttp-arena reproduce --domain mof --model mace:medium-mpa-0 --candidate qmof:CARFAD_FSR --cache .cache/v040b --structures results/mof/screen/inputs.json.gz --json results/mof/screen/self_rerun/mace.json --against results/mof/screen/mace-medium-mpa-0.csv results/mof/screen/orb-orb_v3_conservative_inf_mpa.csv results/mof/screen/sevenn-7net-mf-ompa-mpa.csv results/mof/screen/chgnet-0.3.0.csv results/mof/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 6.4,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-orb/bin/ttp-arena reproduce --domain mof --model orb:orb_v3_conservative_inf_mpa --candidate qmof:CARFAD_FSR --cache .cache/v040b --structures results/mof/screen/inputs.json.gz --json results/mof/screen/self_rerun/orb.json --against results/mof/screen/mace-medium-mpa-0.csv results/mof/screen/orb-orb_v3_conservative_inf_mpa.csv results/mof/screen/sevenn-7net-mf-ompa-mpa.csv results/mof/screen/chgnet-0.3.0.csv results/mof/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 11.0,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-sevenn/bin/ttp-arena reproduce --domain mof --model sevenn:7net-mf-ompa/mpa --candidate qmof:CARFAD_FSR --cache .cache/v040b --structures results/mof/screen/inputs.json.gz --json results/mof/screen/self_rerun/sevenn.json --against results/mof/screen/mace-medium-mpa-0.csv results/mof/screen/orb-orb_v3_conservative_inf_mpa.csv results/mof/screen/sevenn-7net-mf-ompa-mpa.csv results/mof/screen/chgnet-0.3.0.csv results/mof/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 13.4,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-chgnet/bin/ttp-arena reproduce --domain mof --model chgnet:0.3.0 --candidate qmof:CARFAD_FSR --cache .cache/v040b --structures results/mof/screen/inputs.json.gz --json results/mof/screen/self_rerun/chgnet.json --against results/mof/screen/mace-medium-mpa-0.csv results/mof/screen/orb-orb_v3_conservative_inf_mpa.csv results/mof/screen/sevenn-7net-mf-ompa-mpa.csv results/mof/screen/chgnet-0.3.0.csv results/mof/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 3.8,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mattersim/bin/ttp-arena reproduce --domain mof --model mattersim:MatterSim-v1.0.0-5M.pth --candidate qmof:CARFAD_FSR --cache .cache/v040b --structures results/mof/screen/inputs.json.gz --json results/mof/screen/self_rerun/mattersim.json --against results/mof/screen/mace-medium-mpa-0.csv results/mof/screen/orb-orb_v3_conservative_inf_mpa.csv results/mof/screen/sevenn-7net-mf-ompa-mpa.csv results/mof/screen/chgnet-0.3.0.csv results/mof/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 7.9,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mace/bin/ttp-arena reproduce --domain mof --model mace:medium-mpa-0 --candidate qmof:COKPOJ_FSR --cache .cache/v040b --structures results/mof/screen/inputs.json.gz --json results/mof/screen/self_rerun/mace.json --against results/mof/screen/mace-medium-mpa-0.csv results/mof/screen/orb-orb_v3_conservative_inf_mpa.csv results/mof/screen/sevenn-7net-mf-ompa-mpa.csv results/mof/screen/chgnet-0.3.0.csv results/mof/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 11.3,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-orb/bin/ttp-arena reproduce --domain mof --model orb:orb_v3_conservative_inf_mpa --candidate qmof:COKPOJ_FSR --cache .cache/v040b --structures results/mof/screen/inputs.json.gz --json results/mof/screen/self_rerun/orb.json --against results/mof/screen/mace-medium-mpa-0.csv results/mof/screen/orb-orb_v3_conservative_inf_mpa.csv results/mof/screen/sevenn-7net-mf-ompa-mpa.csv results/mof/screen/chgnet-0.3.0.csv results/mof/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 15.0,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-sevenn/bin/ttp-arena reproduce --domain mof --model sevenn:7net-mf-ompa/mpa --candidate qmof:COKPOJ_FSR --cache .cache/v040b --structures results/mof/screen/inputs.json.gz --json results/mof/screen/self_rerun/sevenn.json --against results/mof/screen/mace-medium-mpa-0.csv results/mof/screen/orb-orb_v3_conservative_inf_mpa.csv results/mof/screen/sevenn-7net-mf-ompa-mpa.csv results/mof/screen/chgnet-0.3.0.csv results/mof/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 33.4,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-chgnet/bin/ttp-arena reproduce --domain mof --model chgnet:0.3.0 --candidate qmof:COKPOJ_FSR --cache .cache/v040b --structures results/mof/screen/inputs.json.gz --json results/mof/screen/self_rerun/chgnet.json --against results/mof/screen/mace-medium-mpa-0.csv results/mof/screen/orb-orb_v3_conservative_inf_mpa.csv results/mof/screen/sevenn-7net-mf-ompa-mpa.csv results/mof/screen/chgnet-0.3.0.csv results/mof/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 8.3,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mattersim/bin/ttp-arena reproduce --domain mof --model mattersim:MatterSim-v1.0.0-5M.pth --candidate qmof:COKPOJ_FSR --cache .cache/v040b --structures results/mof/screen/inputs.json.gz --json results/mof/screen/self_rerun/mattersim.json --against results/mof/screen/mace-medium-mpa-0.csv results/mof/screen/orb-orb_v3_conservative_inf_mpa.csv results/mof/screen/sevenn-7net-mf-ompa-mpa.csv results/mof/screen/chgnet-0.3.0.csv results/mof/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 12.1,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mace/bin/ttp-arena reproduce --domain mof --model mace:medium-mpa-0 --candidate qmof:HADMAD01_FSR --cache .cache/v040b --structures results/mof/screen/inputs.json.gz --json results/mof/screen/self_rerun/mace.json --against results/mof/screen/mace-medium-mpa-0.csv results/mof/screen/orb-orb_v3_conservative_inf_mpa.csv results/mof/screen/sevenn-7net-mf-ompa-mpa.csv results/mof/screen/chgnet-0.3.0.csv results/mof/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 7.7,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-orb/bin/ttp-arena reproduce --domain mof --model orb:orb_v3_conservative_inf_mpa --candidate qmof:HADMAD01_FSR --cache .cache/v040b --structures results/mof/screen/inputs.json.gz --json results/mof/screen/self_rerun/orb.json --against results/mof/screen/mace-medium-mpa-0.csv results/mof/screen/orb-orb_v3_conservative_inf_mpa.csv results/mof/screen/sevenn-7net-mf-ompa-mpa.csv results/mof/screen/chgnet-0.3.0.csv results/mof/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 45.3,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-sevenn/bin/ttp-arena reproduce --domain mof --model sevenn:7net-mf-ompa/mpa --candidate qmof:HADMAD01_FSR --cache .cache/v040b --structures results/mof/screen/inputs.json.gz --json results/mof/screen/self_rerun/sevenn.json --against results/mof/screen/mace-medium-mpa-0.csv results/mof/screen/orb-orb_v3_conservative_inf_mpa.csv results/mof/screen/sevenn-7net-mf-ompa-mpa.csv results/mof/screen/chgnet-0.3.0.csv results/mof/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 7.1,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-chgnet/bin/ttp-arena reproduce --domain mof --model chgnet:0.3.0 --candidate qmof:HADMAD01_FSR --cache .cache/v040b --structures results/mof/screen/inputs.json.gz --json results/mof/screen/self_rerun/chgnet.json --against results/mof/screen/mace-medium-mpa-0.csv results/mof/screen/orb-orb_v3_conservative_inf_mpa.csv results/mof/screen/sevenn-7net-mf-ompa-mpa.csv results/mof/screen/chgnet-0.3.0.csv results/mof/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 9.0,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mattersim/bin/ttp-arena reproduce --domain mof --model mattersim:MatterSim-v1.0.0-5M.pth --candidate qmof:HADMAD01_FSR --cache .cache/v040b --structures results/mof/screen/inputs.json.gz --json results/mof/screen/self_rerun/mattersim.json --against results/mof/screen/mace-medium-mpa-0.csv results/mof/screen/orb-orb_v3_conservative_inf_mpa.csv results/mof/screen/sevenn-7net-mf-ompa-mpa.csv results/mof/screen/chgnet-0.3.0.csv results/mof/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 6.8,
+      "tail": ""
+    }
+  ],
+  "finished_utc": "2026-12-17T00:51:09Z"
+}

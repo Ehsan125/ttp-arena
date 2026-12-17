@@ -1,0 +1,449 @@
+[
+  {
+    "candidate": "mp-12992_BaTiO3:Ba->Ca",
+    "independent": false,
+    "verdict": "REPRODUCED",
+    "by_model": {
+      "mace:medium-mpa-0": "REPRODUCED",
+      "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+      "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+      "chgnet:0.3.0": "REPRODUCED",
+      "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+    },
+    "details": {
+      "mace:medium-mpa-0": {
+        "candidate_id": "mp-12992_BaTiO3:Ba->Ca",
+        "model": "mace:medium-mpa-0",
+        "inputs": "results/ferroelectric/screen/inputs.json.gz",
+        "inputs_sha256": "aa2cc8c693e6eff59abd16e976edc42265085cdb1153eb71ef0a168664bd20c7",
+        "comparison": {
+          "double_well_meV": {
+            "reproduced": 25.7232666015625,
+            "claimed": 25.724029541015625,
+            "tolerance": 1.0,
+            "ok": true
+          },
+          "polarization_uC_cm2": {
+            "reproduced": 96.72330131757096,
+            "claimed": 96.72300056969516,
+            "tolerance": 3.0,
+            "ok": true
+          },
+          "band_gap_eV": {
+            "reproduced": 3.029784679412842,
+            "claimed": 3.0297791957855225,
+            "tolerance": 0.05,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "orb:orb_v3_conservative_inf_mpa": {
+        "candidate_id": "mp-12992_BaTiO3:Ba->Ca",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "inputs": "results/ferroelectric/screen/inputs.json.gz",
+        "inputs_sha256": "aa2cc8c693e6eff59abd16e976edc42265085cdb1153eb71ef0a168664bd20c7",
+        "comparison": {
+          "double_well_meV": {
+            "reproduced": 21.193695068359375,
+            "claimed": 21.445465087890625,
+            "tolerance": 1.0,
+            "ok": true
+          },
+          "polarization_uC_cm2": {
+            "reproduced": 88.40515262734247,
+            "claimed": 87.91488843541921,
+            "tolerance": 3.0,
+            "ok": true
+          },
+          "band_gap_eV": {
+            "reproduced": 2.6882283687591553,
+            "claimed": 2.690262794494629,
+            "tolerance": 0.05,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "sevenn:7net-mf-ompa/mpa": {
+        "candidate_id": "mp-12992_BaTiO3:Ba->Ca",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "inputs": "results/ferroelectric/screen/inputs.json.gz",
+        "inputs_sha256": "aa2cc8c693e6eff59abd16e976edc42265085cdb1153eb71ef0a168664bd20c7",
+        "comparison": {
+          "double_well_meV": {
+            "reproduced": 26.21307373046875,
+            "claimed": 26.21307373046875,
+            "tolerance": 1.0,
+            "ok": true
+          },
+          "polarization_uC_cm2": {
+            "reproduced": 93.81820268092112,
+            "claimed": 93.81842892019087,
+            "tolerance": 3.0,
+            "ok": true
+          },
+          "band_gap_eV": {
+            "reproduced": 2.9183127880096436,
+            "claimed": 2.9183154106140137,
+            "tolerance": 0.05,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "chgnet:0.3.0": {
+        "candidate_id": "mp-12992_BaTiO3:Ba->Ca",
+        "model": "chgnet:0.3.0",
+        "inputs": "results/ferroelectric/screen/inputs.json.gz",
+        "inputs_sha256": "aa2cc8c693e6eff59abd16e976edc42265085cdb1153eb71ef0a168664bd20c7",
+        "comparison": {
+          "double_well_meV": {
+            "reproduced": 24.2828369140625,
+            "claimed": 24.2828369140625,
+            "tolerance": 1.0,
+            "ok": true
+          },
+          "polarization_uC_cm2": {
+            "reproduced": 82.59504507110942,
+            "claimed": 82.59106053376053,
+            "tolerance": 3.0,
+            "ok": true
+          },
+          "band_gap_eV": {
+            "reproduced": 2.5703837871551514,
+            "claimed": 2.570350408554077,
+            "tolerance": 0.05,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "mattersim:MatterSim-v1.0.0-5M.pth": {
+        "candidate_id": "mp-12992_BaTiO3:Ba->Ca",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "inputs": "results/ferroelectric/screen/inputs.json.gz",
+        "inputs_sha256": "aa2cc8c693e6eff59abd16e976edc42265085cdb1153eb71ef0a168664bd20c7",
+        "comparison": {
+          "double_well_meV": {
+            "reproduced": 20.532989501953125,
+            "claimed": 20.507049560546875,
+            "tolerance": 1.0,
+            "ok": true
+          },
+          "polarization_uC_cm2": {
+            "reproduced": 83.1644476362436,
+            "claimed": 82.4959099085597,
+            "tolerance": 3.0,
+            "ok": true
+          },
+          "band_gap_eV": {
+            "reproduced": 2.8681554794311523,
+            "claimed": 2.8635923862457275,
+            "tolerance": 0.05,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      }
+    }
+  },
+  {
+    "candidate": "mp-5020_BaTiO3:Ba->Ca",
+    "independent": false,
+    "verdict": "REPRODUCED",
+    "by_model": {
+      "mace:medium-mpa-0": "REPRODUCED",
+      "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+      "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+      "chgnet:0.3.0": "REPRODUCED",
+      "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+    },
+    "details": {
+      "mace:medium-mpa-0": {
+        "candidate_id": "mp-5020_BaTiO3:Ba->Ca",
+        "model": "mace:medium-mpa-0",
+        "inputs": "results/ferroelectric/screen/inputs.json.gz",
+        "inputs_sha256": "aa2cc8c693e6eff59abd16e976edc42265085cdb1153eb71ef0a168664bd20c7",
+        "comparison": {
+          "double_well_meV": {
+            "reproduced": 8.777872721354166,
+            "claimed": 8.778889973958334,
+            "tolerance": 1.0,
+            "ok": true
+          },
+          "polarization_uC_cm2": {
+            "reproduced": 42.040722073607185,
+            "claimed": 42.04070513009914,
+            "tolerance": 3.0,
+            "ok": true
+          },
+          "band_gap_eV": {
+            "reproduced": 2.5136172771453857,
+            "claimed": 2.513615846633911,
+            "tolerance": 0.05,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "orb:orb_v3_conservative_inf_mpa": {
+        "candidate_id": "mp-5020_BaTiO3:Ba->Ca",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "inputs": "results/ferroelectric/screen/inputs.json.gz",
+        "inputs_sha256": "aa2cc8c693e6eff59abd16e976edc42265085cdb1153eb71ef0a168664bd20c7",
+        "comparison": {
+          "double_well_meV": {
+            "reproduced": 10.555521647135416,
+            "claimed": 10.557047526041666,
+            "tolerance": 1.0,
+            "ok": true
+          },
+          "polarization_uC_cm2": {
+            "reproduced": 42.410453108130305,
+            "claimed": 42.41245008858058,
+            "tolerance": 3.0,
+            "ok": true
+          },
+          "band_gap_eV": {
+            "reproduced": 2.5885488986968994,
+            "claimed": 2.5885093212127686,
+            "tolerance": 0.05,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "sevenn:7net-mf-ompa/mpa": {
+        "candidate_id": "mp-5020_BaTiO3:Ba->Ca",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "inputs": "results/ferroelectric/screen/inputs.json.gz",
+        "inputs_sha256": "aa2cc8c693e6eff59abd16e976edc42265085cdb1153eb71ef0a168664bd20c7",
+        "comparison": {
+          "double_well_meV": {
+            "reproduced": 10.379536946614584,
+            "claimed": 10.380045572916666,
+            "tolerance": 1.0,
+            "ok": true
+          },
+          "polarization_uC_cm2": {
+            "reproduced": 43.77479643620397,
+            "claimed": 43.774795047890876,
+            "tolerance": 3.0,
+            "ok": true
+          },
+          "band_gap_eV": {
+            "reproduced": 2.243058443069458,
+            "claimed": 2.243058204650879,
+            "tolerance": 0.05,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "chgnet:0.3.0": {
+        "candidate_id": "mp-5020_BaTiO3:Ba->Ca",
+        "model": "chgnet:0.3.0",
+        "inputs": "results/ferroelectric/screen/inputs.json.gz",
+        "inputs_sha256": "aa2cc8c693e6eff59abd16e976edc42265085cdb1153eb71ef0a168664bd20c7",
+        "comparison": {
+          "double_well_meV": {
+            "reproduced": 10.82763671875,
+            "claimed": 10.82763671875,
+            "tolerance": 1.0,
+            "ok": true
+          },
+          "polarization_uC_cm2": {
+            "reproduced": 43.7916522405111,
+            "claimed": 43.79162524816206,
+            "tolerance": 3.0,
+            "ok": true
+          },
+          "band_gap_eV": {
+            "reproduced": 2.3078062534332275,
+            "claimed": 2.307807207107544,
+            "tolerance": 0.05,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "mattersim:MatterSim-v1.0.0-5M.pth": {
+        "candidate_id": "mp-5020_BaTiO3:Ba->Ca",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "inputs": "results/ferroelectric/screen/inputs.json.gz",
+        "inputs_sha256": "aa2cc8c693e6eff59abd16e976edc42265085cdb1153eb71ef0a168664bd20c7",
+        "comparison": {
+          "double_well_meV": {
+            "reproduced": 10.120646158854166,
+            "claimed": 10.12115478515625,
+            "tolerance": 1.0,
+            "ok": true
+          },
+          "polarization_uC_cm2": {
+            "reproduced": 42.62777696104619,
+            "claimed": 42.627769360249225,
+            "tolerance": 3.0,
+            "ok": true
+          },
+          "band_gap_eV": {
+            "reproduced": 2.5254719257354736,
+            "claimed": 2.525470018386841,
+            "tolerance": 0.05,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      }
+    }
+  },
+  {
+    "candidate": "mp-560030_CaF2:Ca->Sr",
+    "independent": false,
+    "verdict": "REPRODUCED",
+    "by_model": {
+      "mace:medium-mpa-0": "REPRODUCED",
+      "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+      "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+      "chgnet:0.3.0": "REPRODUCED",
+      "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+    },
+    "details": {
+      "mace:medium-mpa-0": {
+        "candidate_id": "mp-560030_CaF2:Ca->Sr",
+        "model": "mace:medium-mpa-0",
+        "inputs": "results/ferroelectric/screen/inputs.json.gz",
+        "inputs_sha256": "aa2cc8c693e6eff59abd16e976edc42265085cdb1153eb71ef0a168664bd20c7",
+        "comparison": {
+          "double_well_meV": {
+            "reproduced": 23.659388224283855,
+            "claimed": 23.660024007161457,
+            "tolerance": 1.0,
+            "ok": true
+          },
+          "polarization_uC_cm2": {
+            "reproduced": 14.732771749210968,
+            "claimed": 14.732734979296373,
+            "tolerance": 3.0,
+            "ok": true
+          },
+          "band_gap_eV": {
+            "reproduced": 5.238735675811768,
+            "claimed": 5.238762378692627,
+            "tolerance": 0.05,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "orb:orb_v3_conservative_inf_mpa": {
+        "candidate_id": "mp-560030_CaF2:Ca->Sr",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "inputs": "results/ferroelectric/screen/inputs.json.gz",
+        "inputs_sha256": "aa2cc8c693e6eff59abd16e976edc42265085cdb1153eb71ef0a168664bd20c7",
+        "comparison": {
+          "double_well_meV": {
+            "reproduced": 32.758076985677086,
+            "claimed": 32.73200988769531,
+            "tolerance": 1.0,
+            "ok": true
+          },
+          "polarization_uC_cm2": {
+            "reproduced": 14.182475779928746,
+            "claimed": 14.182316846869414,
+            "tolerance": 3.0,
+            "ok": true
+          },
+          "band_gap_eV": {
+            "reproduced": 5.4136643409729,
+            "claimed": 5.41426420211792,
+            "tolerance": 0.05,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "sevenn:7net-mf-ompa/mpa": {
+        "candidate_id": "mp-560030_CaF2:Ca->Sr",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "inputs": "results/ferroelectric/screen/inputs.json.gz",
+        "inputs_sha256": "aa2cc8c693e6eff59abd16e976edc42265085cdb1153eb71ef0a168664bd20c7",
+        "comparison": {
+          "double_well_meV": {
+            "reproduced": 30.55254618326823,
+            "claimed": 30.553181966145832,
+            "tolerance": 1.0,
+            "ok": true
+          },
+          "polarization_uC_cm2": {
+            "reproduced": 14.221209553604867,
+            "claimed": 14.221208828996966,
+            "tolerance": 3.0,
+            "ok": true
+          },
+          "band_gap_eV": {
+            "reproduced": 6.33629035949707,
+            "claimed": 6.336291313171387,
+            "tolerance": 0.05,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "chgnet:0.3.0": {
+        "candidate_id": "mp-560030_CaF2:Ca->Sr",
+        "model": "chgnet:0.3.0",
+        "inputs": "results/ferroelectric/screen/inputs.json.gz",
+        "inputs_sha256": "aa2cc8c693e6eff59abd16e976edc42265085cdb1153eb71ef0a168664bd20c7",
+        "comparison": {
+          "double_well_meV": {
+            "reproduced": 28.46209208170573,
+            "claimed": 28.46209208170573,
+            "tolerance": 1.0,
+            "ok": true
+          },
+          "polarization_uC_cm2": {
+            "reproduced": 14.841443482541894,
+            "claimed": 14.841454223310283,
+            "tolerance": 3.0,
+            "ok": true
+          },
+          "band_gap_eV": {
+            "reproduced": 6.311896800994873,
+            "claimed": 6.311896800994873,
+            "tolerance": 0.05,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "mattersim:MatterSim-v1.0.0-5M.pth": {
+        "candidate_id": "mp-560030_CaF2:Ca->Sr",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "inputs": "results/ferroelectric/screen/inputs.json.gz",
+        "inputs_sha256": "aa2cc8c693e6eff59abd16e976edc42265085cdb1153eb71ef0a168664bd20c7",
+        "comparison": {
+          "double_well_meV": {
+            "reproduced": 32.67033894856771,
+            "claimed": 32.67097473144531,
+            "tolerance": 1.0,
+            "ok": true
+          },
+          "polarization_uC_cm2": {
+            "reproduced": 14.425773893656048,
+            "claimed": 14.42577125397821,
+            "tolerance": 3.0,
+            "ok": true
+          },
+          "band_gap_eV": {
+            "reproduced": 6.363022804260254,
+            "claimed": 6.363022804260254,
+            "tolerance": 0.05,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      }
+    }
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "domain": "magnetic",
+  "model": "sevenn:7net-mf-ompa/mpa",
+  "n_candidates": 60,
+  "n_controls": 8,
+  "seed": 0,
+  "inputs_sha256": "45c9978da13348144456b0e458115bb11fa2348cebf556bd8c2acac13df32938",
+  "checkpoints": {
+    "checkpoint_sevennet_mf_ompa.pth": {
+      "sha256": "7b7c97509f063cc49bcd4ce9205524a8ac937cbbbc453026eac14b8f4f1f91c8",
+      "bytes": 103285162
+    },
+    "sevenn-7net-mf-ompa-mpa__magnetization.pt": {
+      "sha256": "83b4bec692d4e34a22484e50914e7bd822683675e93bed48b31ea901301b618e",
+      "bytes": 270399
+    }
+  },
+  "heads": {
+    "magnetization": {
+      "model": "sevenn:7net-mf-ompa/mpa",
+      "property": "mu0*M of the ferromagnetic DFT cell in tesla (OptB88vdW, JARVIS-DFT)",
+      "column": "mu0_Ms_T",
+      "unit": "T",
+      "dataset": "jarvis_magnetization",
+      "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+      "n_train": 11200,
+      "n_test": 2800,
+      "val_mae": 0.0585,
+      "test_metrics": {
+        "n": 2800,
+        "mae_T": 0.0581,
+        "mae_T_ci95": [
+          0.0542,
+          0.0622
+        ],
+        "rmse_T": 0.1225,
+        "bias_T": -0.0054,
+        "spearman": 0.9018,
+        "pearson_r": 0.9158,
+        "frac_within_0.05T": 0.6886,
+        "frac_within_0.1T": 0.8282
+      }
+    }
+  },
+  "software": {
+    "python": "3.11.14",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "packages": {
+      "ttp-arena": "0.4.0",
+      "torch": "2.15.0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "ase": "3.30.0",
+      "pymatgen": "2026.10.24",
+      "e3nn": "0.6.0",
+      "mace-torch": "0.3.17",
+      "sevenn": "0.13.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 4090, 595.112.07, 24564 MiB",
+    "git_commit": "736ea422c06f3420a6b85b3c893d10a86d7a1430"
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 868.6,
+    "gpu_kwh": 0.03656162635819856,
+    "method": "nvidia-smi-power-sampling",
+    "items": 68,
+    "items_per_kwh": 1859.9
+  }
+}

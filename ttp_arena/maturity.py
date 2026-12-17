@@ -172,7 +172,7 @@ def _crit():
         Criterion(1, "benchmark", "A benchmark result is published", bench_published),
         Criterion(1, "coverage", "Every primary target quantity has a reference benchmark", no_blocking_gaps),
         Criterion(2, "taxonomy", "Task taxonomy is complete (input, output, success, command)", taxonomy_complete),
-        Criterion(2, "families", "Benchmarks from >= 2 independent model families", two_families),
+        Criterion(2, "families", "Benchmarks from >= 2 architecturally distinct model families", two_families),
         Criterion(2, "reproducible", "Screens are reproducible (inputs saved, re-runnable)", reproducible),
         Criterion(2, "protocol", "The lab confirmation protocol is fixed in advance", lab_protocol),
         Criterion(3, "automation", ">= 80 % of computational tasks run without a human", automated_share),

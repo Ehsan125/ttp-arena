@@ -1,0 +1,43 @@
+{
+  "benchmark": "smidt-double-well-v1",
+  "version": 1,
+  "domain": "ferroelectric",
+  "quantity": "double_well_meV",
+  "kind": "dft",
+  "reference_sha256": "d84cb74b0ffddfe4092933c6a77c400f76ef90a1499566bc968d39952901cc03",
+  "locked": true,
+  "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+  "family": 4,
+  "metrics": {
+    "n": 45,
+    "n_failed": 0,
+    "unit": "meV/atom",
+    "mae": 6.76487,
+    "mae_ci95": [
+      3.52324,
+      11.308444
+    ],
+    "rmse": 15.181587,
+    "bias": -5.014282,
+    "spearman": 0.8141,
+    "pearson_r": 0.9845
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 98.9,
+    "gpu_kwh": 0.001752759292903377,
+    "method": "nvidia-smi-power-sampling",
+    "items": 45,
+    "items_per_kwh": 25673.8
+  },
+  "certificate": {
+    "benchmark": "smidt-double-well-v1",
+    "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+    "lean_file": "lean-claims/Claims/Bench_9efac3ef6e8f.lean",
+    "n": 45,
+    "sum_abs_micro": 304419157,
+    "certified_mae": 6.764871,
+    "python_mae": 6.76487,
+    "lean_build_ok": true
+  }
+}

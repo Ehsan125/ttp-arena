@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from ._text import MODEL_NOTES, MODELS
 from .base import Domain, Observable, ReferenceData, Task
 
 
@@ -36,7 +37,7 @@ DOMAIN = Domain(
         Task("generate", "known Na frameworks", "substituted candidates", "charge-balanced", "ttp-arena screen"),
         Task("voltage", "discharged + charged structures", "average voltage, capacity, energy, volume change", "inside target windows", "ttp-arena screen"),
         Task("stability", "relaxed structure", "E above the model hull", "≤ 50 meV/atom", "ttp-arena screen --hull-top N"),
-        Task("committee", "≥2 model screens", "worst-case gates", "independent families agree", "ttp-arena committee"),
+        Task("committee", "≥2 model screens", "worst-case gates", "distinct families agree", "ttp-arena committee"),
         Task("verify", "committed CSVs", "Lean certificate", "kernel accepts", "ttp-arena certify"),
         Task("reproduce", "candidate id", "fresh re-run", "within tolerance", "ttp-arena reproduce"),
         Task("lab", "coin cell", "voltage, capacity, cycles", "LabReport.confirms labPolicyV1", "ttp-arena certify --lab report.json", automated=False),
@@ -55,8 +56,8 @@ DOMAIN = Domain(
     ],
     targets=["na_cathode_v1"],
     benchmark="Voltage MAE, Spearman and bootstrap CI against every Materials Project Na electrode (396 in the full bench).",
-    models=["mace:medium-mpa-0", "orb:orb_v3_conservative_inf_mpa", "sevenn:7net-mf-ompa/mpa"],
-    model_notes="Universal interatomic potentials (equivariant MACE and SevenNet, Orb v3) give total energies of both "
+    models=MODELS,
+    model_notes=MODEL_NOTES + " Universal interatomic potentials (equivariant MACE and SevenNet, Orb v3) give total energies of both "
     "electrode states and the Na metal reference from ONE model, so each voltage is internally consistent.",
     actuation=["DFT (VASP MP-compatible) work order", "coin-cell synthesis + cycling protocol"],
     lab_protocol="Solid-state or sol-gel synthesis; XRD phase purity; coin cell vs Na metal, ≥ 10 cycles; measured average "

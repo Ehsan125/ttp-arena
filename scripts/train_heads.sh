@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 FAMILIES="${FAMILIES:-mace orb sevenn chgnet mattersim}"
-PROPS="${PROPS:-band_gap refractive_index permittivity}"
+PROPS="${PROPS:-band_gap refractive_index permittivity seebeck power_factor slme magnetization piezo band_gap_2d exfoliation co2_capacity}"
 declare -A SPEC=([mace]="mace:medium-mpa-0" [orb]="orb:orb_v3_conservative_inf_mpa" [sevenn]="sevenn:7net-mf-ompa/mpa"
                  [chgnet]="chgnet:0.3.0" [mattersim]="mattersim:MatterSim-v1.0.0-5M.pth")
 mkdir -p .cache/logs

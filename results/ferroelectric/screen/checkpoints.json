@@ -1,0 +1,200 @@
+{
+  "chgnet-0.3.0": {
+    "checkpoints": {
+      "chgnet-0.3.0__band_gap.pt": {
+        "bytes": 401631,
+        "sha256": "a7ab711ecb755f607f13db4f08ae34afcbe171c323a752838578bdc71561f5e3"
+      },
+      "chgnet_0.3.0_e29f68s314m37.pth.tar": {
+        "bytes": 4863221,
+        "sha256": "d14ab7c0f093efe64b60a7bcd540bca10e74fb7f46c86108a079af60524659d1"
+      }
+    },
+    "heads": {
+      "band_gap": {
+        "column": "band_gap_eV",
+        "dataset": "matbench_mp_gap",
+        "model": "chgnet:0.3.0",
+        "n_test": 21223,
+        "n_train": 30000,
+        "property": "band_gap_eV (PBE, Materials Project)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on a seeded subset of the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_eV": 0.0222,
+          "frac_within_0.3eV": 0.7424,
+          "frac_within_0.5eV": 0.8476,
+          "mae_eV": 0.2384,
+          "mae_eV_ci95": [
+            0.233,
+            0.2443
+          ],
+          "n": 21223,
+          "pearson_r": 0.9542,
+          "rmse_eV": 0.482,
+          "spearman": 0.902
+        },
+        "unit": "eV",
+        "val_mae": 0.2277
+      }
+    },
+    "model": "chgnet:0.3.0"
+  },
+  "mace-medium-mpa-0": {
+    "checkpoints": {
+      "constants.pt": {
+        "bytes": 4716580,
+        "sha256": "279fb1f7844b2b85df092550bf7854a70fe3b427b312672f6a1e1fef0a786876"
+      },
+      "mace-medium-mpa-0__band_gap.pt": {
+        "bytes": 797989,
+        "sha256": "5a5b8be2ab1281f6c4a0b3e383470f2b34dc00d1f69303a18d5ec9f3e0545947"
+      },
+      "macempa0mediummodel": {
+        "bytes": 79462305,
+        "sha256": "75428afe3a1d7d8062e19bcaabd5c433623cabf308242ec9fb493e38604fb638"
+      }
+    },
+    "heads": {
+      "band_gap": {
+        "dataset": "matbench_mp_gap",
+        "model": "mace:medium-mpa-0",
+        "n_test": 21223,
+        "n_train": 30000,
+        "property": "band_gap_eV (PBE, Materials Project)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on a seeded subset of the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_eV": 0.013,
+          "frac_within_0.3eV": 0.776,
+          "frac_within_0.5eV": 0.8764,
+          "mae_eV": 0.2005,
+          "mae_eV_ci95": [
+            0.1959,
+            0.2051
+          ],
+          "n": 21223,
+          "pearson_r": 0.9673,
+          "rmse_eV": 0.4047,
+          "spearman": 0.9197
+        },
+        "val_mae_eV": 0.1972
+      }
+    },
+    "model": "mace:medium-mpa-0"
+  },
+  "mattersim-MatterSim-v1.0.0-5M.pth": {
+    "checkpoints": {
+      "mattersim-MatterSim-v1.0.0-5M.pth__band_gap.pt": {
+        "bytes": 798277,
+        "sha256": "52cdcfd7209b69e4ea1d8d2aa506db0b3b3dfe4d2f38982a625099dbd712f485"
+      },
+      "mattersim-v1.0.0-5M.pth": {
+        "bytes": 91176875,
+        "sha256": "e3df9fa708725e3d453140646c7d1838324b347a3d1214cf1440522146f872b5"
+      }
+    },
+    "heads": {
+      "band_gap": {
+        "column": "band_gap_eV",
+        "dataset": "matbench_mp_gap",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "n_test": 21223,
+        "n_train": 30000,
+        "property": "band_gap_eV (PBE, Materials Project)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on a seeded subset of the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_eV": 0.0089,
+          "frac_within_0.3eV": 0.7979,
+          "frac_within_0.5eV": 0.895,
+          "mae_eV": 0.183,
+          "mae_eV_ci95": [
+            0.1786,
+            0.1875
+          ],
+          "n": 21223,
+          "pearson_r": 0.9719,
+          "rmse_eV": 0.3758,
+          "spearman": 0.9267
+        },
+        "unit": "eV",
+        "val_mae": 0.1811
+      }
+    },
+    "model": "mattersim:MatterSim-v1.0.0-5M.pth"
+  },
+  "orb-orb_v3_conservative_inf_mpa": {
+    "checkpoints": {
+      "e3106cc9506964e2f567df0dd27fe0d437432ff9b1954de8b7f1c07426c48f72.ea21ddc845408d9e6d1e3c4c3bd59803a9f8daf5829350045b8a8a4448a10d3c": {
+        "bytes": 102097517,
+        "sha256": "bd1840d1488f3cd01d213970d9618a63f971590ad45e5e83bf5404d4b95d216a"
+      },
+      "orb-orb_v3_conservative_inf_mpa__band_gap.pt": {
+        "bytes": 798185,
+        "sha256": "929c2ae10fff0692a65525834f1c160f8b04d63439f85744ffbfef53774e2263"
+      }
+    },
+    "heads": {
+      "band_gap": {
+        "dataset": "matbench_mp_gap",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "n_test": 21223,
+        "n_train": 30000,
+        "property": "band_gap_eV (PBE, Materials Project)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on a seeded subset of the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_eV": 0.0031,
+          "frac_within_0.3eV": 0.8509,
+          "frac_within_0.5eV": 0.9332,
+          "mae_eV": 0.1404,
+          "mae_eV_ci95": [
+            0.1369,
+            0.1439
+          ],
+          "n": 21223,
+          "pearson_r": 0.9826,
+          "rmse_eV": 0.2952,
+          "spearman": 0.9408
+        },
+        "val_mae_eV": 0.1433
+      }
+    },
+    "model": "orb:orb_v3_conservative_inf_mpa"
+  },
+  "sevenn-7net-mf-ompa-mpa": {
+    "checkpoints": {
+      "checkpoint_sevennet_mf_ompa.pth": {
+        "bytes": 103285162,
+        "sha256": "7b7c97509f063cc49bcd4ce9205524a8ac937cbbbc453026eac14b8f4f1f91c8"
+      },
+      "sevenn-7net-mf-ompa-mpa__band_gap.pt": {
+        "bytes": 533881,
+        "sha256": "d646bbcbc347bfb51adfae4f104e31e871494ef7db65c08d3d736c0093a1c00c"
+      }
+    },
+    "heads": {
+      "band_gap": {
+        "dataset": "matbench_mp_gap",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "n_test": 21223,
+        "n_train": 30000,
+        "property": "band_gap_eV (PBE, Materials Project)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on a seeded subset of the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_eV": 0.0065,
+          "frac_within_0.3eV": 0.8073,
+          "frac_within_0.5eV": 0.903,
+          "mae_eV": 0.173,
+          "mae_eV_ci95": [
+            0.1688,
+            0.1773
+          ],
+          "n": 21223,
+          "pearson_r": 0.9735,
+          "rmse_eV": 0.3642,
+          "spearman": 0.9246
+        },
+        "val_mae_eV": 0.1681
+      }
+    },
+    "model": "sevenn:7net-mf-ompa/mpa"
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "chgnet-0.3.0": {
+    "checkpoints": {
+      "chgnet-0.3.0__band_gap_2d.pt": {
+        "bytes": 203593,
+        "sha256": "46e14bb925fd29bcce8cdeec6bbb0e2fead18a0ca44bc60cea2627ff9cafc7e0"
+      },
+      "chgnet-0.3.0__exfoliation.pt": {
+        "bytes": 203657,
+        "sha256": "7b4f48b268639e997278953969364f9ba951a9f0a4ae4a023172e46c4040a6b5"
+      },
+      "chgnet_0.3.0_e29f68s314m37.pth.tar": {
+        "bytes": 4863221,
+        "sha256": "d14ab7c0f093efe64b60a7bcd540bca10e74fb7f46c86108a079af60524659d1"
+      }
+    },
+    "heads": {
+      "band_gap_2d": {
+        "column": "band_gap_2d_eV",
+        "dataset": "jarvis_2d_gap",
+        "model": "chgnet:0.3.0",
+        "n_test": 221,
+        "n_train": 882,
+        "property": "band gap of exfoliated monolayers in eV (OptB88vdW, JARVIS-DFT 2D)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_eV": -0.095,
+          "frac_within_0.3eV": 0.5204,
+          "frac_within_0.5eV": 0.6516,
+          "mae_eV": 0.5169,
+          "mae_eV_ci95": [
+            0.4326,
+            0.608
+          ],
+          "n": 221,
+          "pearson_r": 0.7769,
+          "rmse_eV": 0.8392,
+          "spearman": 0.7944
+        },
+        "unit": "eV",
+        "val_mae": 0.4219
+      },
+      "exfoliation": {
+        "column": "log10_exfoliation_meV_atom",
+        "dataset": "exfoliation",
+        "model": "chgnet:0.3.0",
+        "n_test": 128,
+        "n_train": 508,
+        "property": "log10 exfoliation energy in meV/atom (OptB88vdW, Matbench matbench_jdft2d)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_log10": 0.0243,
+          "frac_within_0.1log10": 0.6172,
+          "frac_within_0.3log10": 0.9219,
+          "mae_log10": 0.1276,
+          "mae_log10_ci95": [
+            0.094,
+            0.1711
+          ],
+          "n": 128,
+          "pearson_r": 0.5005,
+          "rmse_log10": 0.2582,
+          "spearman": 0.6186
+        },
+        "unit": "log10",
+        "val_mae": 0.1169
+      }
+    },
+    "model": "chgnet:0.3.0"
+  },
+  "mace-medium-mpa-0": {
+    "checkpoints": {
+      "constants.pt": {
+        "bytes": 4716580,
+        "sha256": "279fb1f7844b2b85df092550bf7854a70fe3b427b312672f6a1e1fef0a786876"
+      },
+      "mace-medium-mpa-0__band_gap_2d.pt": {
+        "bytes": 403343,
+        "sha256": "0733af0be97e44bd5149ccd82c39e7787524d4941c49e6904e8a54893647cb47"
+      },
+      "mace-medium-mpa-0__exfoliation.pt": {
+        "bytes": 403407,
+        "sha256": "3f23440ae510fb36076e7c8c86e0c64aac63a78c2707d709023e4051dc2ece3d"
+      },
+      "macempa0mediummodel": {
+        "bytes": 79462305,
+        "sha256": "75428afe3a1d7d8062e19bcaabd5c433623cabf308242ec9fb493e38604fb638"
+      }
+    },
+    "heads": {
+      "band_gap_2d": {
+        "column": "band_gap_2d_eV",
+        "dataset": "jarvis_2d_gap",
+        "model": "mace:medium-mpa-0",
+        "n_test": 221,
+        "n_train": 882,
+        "property": "band gap of exfoliated monolayers in eV (OptB88vdW, JARVIS-DFT 2D)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_eV": -0.0854,
+          "frac_within_0.3eV": 0.5385,
+          "frac_within_0.5eV": 0.6697,
+          "mae_eV": 0.4376,
+          "mae_eV_ci95": [
+            0.3629,
+            0.5149
+          ],
+          "n": 221,
+          "pearson_r": 0.8349,
+          "rmse_eV": 0.7204,
+          "spearman": 0.853
+        },
+        "unit": "eV",
+        "val_mae": 0.3282
+      },
+      "exfoliation": {
+        "column": "log10_exfoliation_meV_atom",
+        "dataset": "exfoliation",
+        "model": "mace:medium-mpa-0",
+        "n_test": 128,
+        "n_train": 508,
+        "property": "log10 exfoliation energy in meV/atom (OptB88vdW, Matbench matbench_jdft2d)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_log10": 0.0163,
+          "frac_within_0.1log10": 0.5938,
+          "frac_within_0.3log10": 0.9141,
+          "mae_log10": 0.1266,
+          "mae_log10_ci95": [
+            0.097,
+            0.1653
+          ],
+          "n": 128,
+          "pearson_r": 0.5881,
+          "rmse_log10": 0.2386,
+          "spearman": 0.6909
+        },
+        "unit": "log10",
+        "val_mae": 0.1081
+      }
+    },
+    "model": "mace:medium-mpa-0"
+  },
+  "mattersim-MatterSim-v1.0.0-5M.pth": {
+    "checkpoints": {
+      "mattersim-MatterSim-v1.0.0-5M.pth__band_gap_2d.pt": {
+        "bytes": 403631,
+        "sha256": "d7f97b94f043c4d0295bd8fa21280ba706801e3c79e501da951dd09462061454"
+      },
+      "mattersim-MatterSim-v1.0.0-5M.pth__exfoliation.pt": {
+        "bytes": 403695,
+        "sha256": "fa9644dda7e1ea451d2c5e37d6863347a529bb273291734236a8e260e5bfeb54"
+      },
+      "mattersim-v1.0.0-5M.pth": {
+        "bytes": 91176875,
+        "sha256": "e3df9fa708725e3d453140646c7d1838324b347a3d1214cf1440522146f872b5"
+      }
+    },
+    "heads": {
+      "band_gap_2d": {
+        "column": "band_gap_2d_eV",
+        "dataset": "jarvis_2d_gap",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "n_test": 221,
+        "n_train": 882,
+        "property": "band gap of exfoliated monolayers in eV (OptB88vdW, JARVIS-DFT 2D)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_eV": -0.0292,
+          "frac_within_0.3eV": 0.6244,
+          "frac_within_0.5eV": 0.733,
+          "mae_eV": 0.3839,
+          "mae_eV_ci95": [
+            0.3112,
+            0.4596
+          ],
+          "n": 221,
+          "pearson_r": 0.8576,
+          "rmse_eV": 0.6724,
+          "spearman": 0.8925
+        },
+        "unit": "eV",
+        "val_mae": 0.3114
+      },
+      "exfoliation": {
+        "column": "log10_exfoliation_meV_atom",
+        "dataset": "exfoliation",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "n_test": 128,
+        "n_train": 508,
+        "property": "log10 exfoliation energy in meV/atom (OptB88vdW, Matbench matbench_jdft2d)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_log10": 0.0277,
+          "frac_within_0.1log10": 0.6562,
+          "frac_within_0.3log10": 0.9375,
+          "mae_log10": 0.1144,
+          "mae_log10_ci95": [
+            0.0837,
+            0.1529
+          ],
+          "n": 128,
+          "pearson_r": 0.626,
+          "rmse_log10": 0.2309,
+          "spearman": 0.7402
+        },
+        "unit": "log10",
+        "val_mae": 0.1034
+      }
+    },
+    "model": "mattersim:MatterSim-v1.0.0-5M.pth"
+  },
+  "orb-orb_v3_conservative_inf_mpa": {
+    "checkpoints": {
+      "e3106cc9506964e2f567df0dd27fe0d437432ff9b1954de8b7f1c07426c48f72.ea21ddc845408d9e6d1e3c4c3bd59803a9f8daf5829350045b8a8a4448a10d3c": {
+        "bytes": 102097517,
+        "sha256": "bd1840d1488f3cd01d213970d9618a63f971590ad45e5e83bf5404d4b95d216a"
+      },
+      "orb-orb_v3_conservative_inf_mpa__band_gap_2d.pt": {
+        "bytes": 403603,
+        "sha256": "247e6e58728ebcacc606a911ce9a84b4bf9d6767c351a3c909f5b970aef8e224"
+      },
+      "orb-orb_v3_conservative_inf_mpa__exfoliation.pt": {
+        "bytes": 403667,
+        "sha256": "9ab689aec0710def4d83becee954214d7b5dd70471d7e4511322c541c950218d"
+      }
+    },
+    "heads": {
+      "band_gap_2d": {
+        "column": "band_gap_2d_eV",
+        "dataset": "jarvis_2d_gap",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "n_test": 221,
+        "n_train": 882,
+        "property": "band gap of exfoliated monolayers in eV (OptB88vdW, JARVIS-DFT 2D)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_eV": -0.0051,
+          "frac_within_0.3eV": 0.638,
+          "frac_within_0.5eV": 0.7783,
+          "mae_eV": 0.3282,
+          "mae_eV_ci95": [
+            0.2683,
+            0.3916
+          ],
+          "n": 221,
+          "pearson_r": 0.8962,
+          "rmse_eV": 0.5786,
+          "spearman": 0.9052
+        },
+        "unit": "eV",
+        "val_mae": 0.2887
+      },
+      "exfoliation": {
+        "column": "log10_exfoliation_meV_atom",
+        "dataset": "exfoliation",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "n_test": 128,
+        "n_train": 508,
+        "property": "log10 exfoliation energy in meV/atom (OptB88vdW, Matbench matbench_jdft2d)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_log10": 0.0555,
+          "frac_within_0.1log10": 0.6484,
+          "frac_within_0.3log10": 0.9141,
+          "mae_log10": 0.1201,
+          "mae_log10_ci95": [
+            0.0881,
+            0.158
+          ],
+          "n": 128,
+          "pearson_r": 0.6265,
+          "rmse_log10": 0.2381,
+          "spearman": 0.7822
+        },
+        "unit": "log10",
+        "val_mae": 0.1024
+      }
+    },
+    "model": "orb:orb_v3_conservative_inf_mpa"
+  },
+  "sevenn-7net-mf-ompa-mpa": {
+    "checkpoints": {
+      "checkpoint_sevennet_mf_ompa.pth": {
+        "bytes": 103285162,
+        "sha256": "7b7c97509f063cc49bcd4ce9205524a8ac937cbbbc453026eac14b8f4f1f91c8"
+      },
+      "sevenn-7net-mf-ompa-mpa__band_gap_2d.pt": {
+        "bytes": 270371,
+        "sha256": "09ade8004dcb830ddc20be7616267d7e4ff6ce0fb634ea7e208f1e3c2e0afbaa"
+      },
+      "sevenn-7net-mf-ompa-mpa__exfoliation.pt": {
+        "bytes": 270371,
+        "sha256": "36691ef601d8e62846180f1733f48e318bf42a1c701d13cf14e123dfdd328a6e"
+      }
+    },
+    "heads": {
+      "band_gap_2d": {
+        "column": "band_gap_2d_eV",
+        "dataset": "jarvis_2d_gap",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "n_test": 221,
+        "n_train": 882,
+        "property": "band gap of exfoliated monolayers in eV (OptB88vdW, JARVIS-DFT 2D)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_eV": -0.0473,
+          "frac_within_0.3eV": 0.5973,
+          "frac_within_0.5eV": 0.7014,
+          "mae_eV": 0.4161,
+          "mae_eV_ci95": [
+            0.3402,
+            0.5014
+          ],
+          "n": 221,
+          "pearson_r": 0.8243,
+          "rmse_eV": 0.7494,
+          "spearman": 0.8716
+        },
+        "unit": "eV",
+        "val_mae": 0.3089
+      },
+      "exfoliation": {
+        "column": "log10_exfoliation_meV_atom",
+        "dataset": "exfoliation",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "n_test": 128,
+        "n_train": 508,
+        "property": "log10 exfoliation energy in meV/atom (OptB88vdW, Matbench matbench_jdft2d)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_log10": 0.0043,
+          "frac_within_0.1log10": 0.625,
+          "frac_within_0.3log10": 0.9219,
+          "mae_log10": 0.1179,
+          "mae_log10_ci95": [
+            0.0865,
+            0.1568
+          ],
+          "n": 128,
+          "pearson_r": 0.5967,
+          "rmse_log10": 0.2366,
+          "spearman": 0.7398
+        },
+        "unit": "log10",
+        "val_mae": 0.1316
+      }
+    },
+    "model": "sevenn:7net-mf-ompa/mpa"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "target": "channel-2d-v1",
+  "domain": "two_d",
+  "models": [
+    "chgnet:0.3.0",
+    "mace:medium-mpa-0",
+    "mattersim:MatterSim-v1.0.0-5M.pth",
+    "orb:orb_v3_conservative_inf_mpa",
+    "sevenn:7net-mf-ompa/mpa"
+  ],
+  "n_candidates": 60,
+  "n_passing": 0,
+  "gate_failure_counts": {
+    "thermodynamic_stability": 65,
+    "channel_gap": 55,
+    "dynamical_stability": 54,
+    "exfoliable": 36,
+    "log10_exfoliation_meV_atom_models_agree": 26,
+    "band_gap_2d_eV_models_agree": 21,
+    "no_forbidden_elements": 8
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "domain": "two_d",
+  "model": "sevenn:7net-mf-ompa/mpa",
+  "benchmarks": [
+    "matbench-jdft2d-v1",
+    "jarvis-2d-gap-v1"
+  ],
+  "metrics": {
+    "matbench_jdft2d_v1": {
+      "n": 128,
+      "n_failed": 0,
+      "unit": "log10 meV/atom",
+      "mae": 0.117851,
+      "mae_ci95": [
+        0.086509,
+        0.156787
+      ],
+      "rmse": 0.236604,
+      "bias": 0.004345,
+      "spearman": 0.7398,
+      "pearson_r": 0.5967
+    },
+    "jarvis_2d_gap_v1": {
+      "n": 221,
+      "n_failed": 0,
+      "unit": "eV",
+      "mae": 0.416129,
+      "mae_ci95": [
+        0.340235,
+        0.501408
+      ],
+      "rmse": 0.749365,
+      "bias": -0.047253,
+      "spearman": 0.8716,
+      "pearson_r": 0.8243
+    }
+  },
+  "energy": {
+    "wall_seconds": 1.1,
+    "gpu_kwh": 3.0294716026524636e-06,
+    "items": 349
+  }
+}

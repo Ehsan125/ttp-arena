@@ -4,21 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ttp-arena"
-version = "0.3.0"
-description = "The harness for verifiable scientific discovery: multi-model AI screening of battery, superconductor, semiconductor, catalyst, capacitor, fuel-cell and insulator materials, hash-committed predictions, Lean-checked claims, an evidence ledger and L0-L5 maturity on one GPU"
+version = "0.4.0"
+description = "An open, executable audit trail for AI materials prediction: multi-model screening in 15 material domains, hash-committed predictions, inputs and targets, Lean-checked claims, time-to-property metrics and an evidence ledger, on one GPU"
 readme = "README.md"
 requires-python = ">=3.11"  # mp-api/emmet need 3.11+; Ubuntu 24.04 ships 3.12
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "TTP Arena contributors" }]
+authors = [{ name = "Ehsan Irshad" }, { name = "TTP Arena contributors" }]
 keywords = [
   "materials-discovery", "battery", "sodium-ion", "superconductor", "semiconductor", "catalysis",
   "capacitor", "dielectric", "fuel-cell", "oxygen-reduction", "thermal-conductivity", "insulator",
-  "band-gap", "phonons", "machine-learning-potentials", "MLIP",
-  "reproducibility", "lean4", "formal-verification", "open-science", "materials-project",
+  "thermoelectric", "photovoltaic", "magnet", "piezoelectric", "ferroelectric", "metal-organic-framework",
+  "high-entropy-alloy", "2d-materials", "band-gap", "phonons", "machine-learning-potentials", "MLIP",
+  "reproducibility", "pre-registration", "time-to-property", "lean4", "formal-verification", "open-science", "materials-project",
 ]
 classifiers = [
-  "Development Status :: 3 - Alpha",
+  "Development Status :: 4 - Beta",
   "Intended Audience :: Science/Research",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
@@ -63,7 +64,7 @@ ttp-arena = "ttp_arena.cli:main"
 
 # Third-party domain plugins register here (see `ttp-arena new-domain`):
 # [project.entry-points."ttp_arena.domains"]
-# thermoelectric = "ttp_thermoelectric:DOMAIN"
+# solid_electrolyte = "ttp_solid_electrolyte:DOMAIN"
 
 [tool.setuptools.packages.find]
 include = ["ttp_arena*"]

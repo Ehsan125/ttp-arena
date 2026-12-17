@@ -1,0 +1,43 @@
+{
+  "benchmark": "na-voltage-exp-v1",
+  "version": 1,
+  "domain": "battery",
+  "quantity": "voltage_V",
+  "kind": "experimental",
+  "reference_sha256": "1d76641cfd02f68bf39528237e22974f912ac82b083a85b9d51fd32f6c73f140",
+  "locked": true,
+  "model": "orb:orb_v3_conservative_inf_mpa",
+  "family": 2,
+  "metrics": {
+    "n": 6,
+    "n_failed": 0,
+    "unit": "V",
+    "mae": 0.308043,
+    "mae_ci95": [
+      0.137784,
+      0.478325
+    ],
+    "rmse": 0.381984,
+    "bias": -0.275459,
+    "spearman": 0.8986,
+    "pearson_r": 0.9589
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 37.8,
+    "gpu_kwh": 0.0011440911104798172,
+    "method": "nvidia-smi-power-sampling",
+    "items": 6,
+    "items_per_kwh": 5244.3
+  },
+  "certificate": {
+    "benchmark": "na-voltage-exp-v1",
+    "model": "orb:orb_v3_conservative_inf_mpa",
+    "lean_file": "lean-claims/Claims/Bench_ee81cd36a3f2.lean",
+    "n": 6,
+    "sum_abs_micro": 1848258,
+    "certified_mae": 0.308043,
+    "python_mae": 0.308043,
+    "lean_build_ok": true
+  }
+}

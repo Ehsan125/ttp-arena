@@ -8,7 +8,7 @@ well. A property head is a small neural network trained ON TOP of those frozen f
     structure --(frozen uMLIP backbone)--> per-atom features --(mean ‖ std pool)--> MLP --> band gap
 
 Each backbone family gets its own head, so a band-gap claim can still be backed by several
-independent model families, exactly like the battery voltages.
+architecturally distinct model families, exactly like the battery voltages.
 
 Properties (``PROPERTIES``), each with its own public training set:
 
@@ -49,6 +49,39 @@ PROPERTIES: dict[str, dict] = {
     "permittivity": {
         "dataset": "mp_dielectric", "column": "log10_eps_r", "unit": "log10", "within": (0.1, 0.2), "n_train": None,
         "label": "log10 of the static relative permittivity eps_total = eps_inf + eps_ionic (DFPT, Materials Project)",
+    },
+    # v0.4.0 domains. `signed`: the target can be negative, so the head has a linear output.
+    "seebeck": {
+        "dataset": "jarvis_seebeck", "column": "seebeck_uV_K", "unit": "uV/K", "within": (25, 50), "n_train": None,
+        "label": "max |S| over n/p doping at 600 K, 1e20 cm^-3 (BoltzTraP, JARVIS-DFT)",
+    },
+    "power_factor": {
+        "dataset": "jarvis_powerfactor", "column": "log10_power_factor", "unit": "log10", "within": (0.1, 0.3), "n_train": None,
+        "label": "log10 of the max n/p power factor in uW/(m K^2) at 600 K, 1e20 cm^-3, constant relaxation time (JARVIS-DFT)",
+    },
+    "slme": {
+        "dataset": "jarvis_slme", "column": "slme_pct", "unit": "pct", "within": (2, 5), "n_train": None,
+        "label": "spectroscopic limited maximum efficiency in % (TBmBJ, JARVIS-DFT)",
+    },
+    "magnetization": {
+        "dataset": "jarvis_magnetization", "column": "mu0_Ms_T", "unit": "T", "within": (0.05, 0.1), "n_train": None,
+        "label": "mu0*M of the ferromagnetic DFT cell in tesla (OptB88vdW, JARVIS-DFT)",
+    },
+    "piezo": {
+        "dataset": "jarvis_piezo", "column": "log10_eij_max", "unit": "log10", "within": (0.15, 0.3), "n_train": None, "signed": True,
+        "label": "log10 of the largest piezoelectric stress coefficient in C/m^2 (DFPT, JARVIS-DFT, piezoelectric classes)",
+    },
+    "co2_capacity": {
+        "dataset": "hmof_co2", "column": "co2_working_capacity_mol_kg", "unit": "mol/kg", "within": (0.5, 1.0), "n_train": None,
+        "label": "CO2 working capacity 0.1 -> 2.5 bar at 298 K in mol/kg (GCMC, hMOF)",
+    },
+    "band_gap_2d": {
+        "dataset": "jarvis_2d_gap", "column": "band_gap_2d_eV", "unit": "eV", "within": (0.3, 0.5), "n_train": None,
+        "label": "band gap of exfoliated monolayers in eV (OptB88vdW, JARVIS-DFT 2D)",
+    },
+    "exfoliation": {
+        "dataset": "exfoliation", "column": "log10_exfoliation_meV_atom", "unit": "log10", "within": (0.1, 0.3), "n_train": None,
+        "label": "log10 exfoliation energy in meV/atom (OptB88vdW, Matbench matbench_jdft2d)",
     },
 }  # fmt: skip
 
@@ -124,7 +157,19 @@ def load_mp_dielectric(cache_dir: str | Path) -> tuple[list[str], list[dict], np
 def load_dataset(name: str, cache_dir: str | Path) -> tuple[list[str], list[dict], np.ndarray]:
     if name == "mp_dielectric":
         return load_mp_dielectric(cache_dir)
+    from . import datasets
+
+    if name in datasets.KNOWN:
+        return datasets.load(name, cache_dir)
     return load_matbench(name, cache_dir)
+
+
+def feature_file(spec: str, dataset: str, cache_dir: str | Path) -> Path:
+    """Feature cache of a dataset; targets computed on the same structures share one file."""
+    from .calculators import model_tag
+    from .datasets import base_of
+
+    return Path(cache_dir) / "features" / f"{model_tag(spec)}__{base_of(dataset)}.npz"
 
 
 # ----------------------------------------------------------------------------- features
@@ -236,18 +281,19 @@ def featurize(spec: str, structures: list[dict], ids: list[str], cache_file: Pat
 
 
 # ----------------------------------------------------------------------------- head
-def _mlp(in_dim: int, hidden: int = 256, dropout: float = 0.1):
+def _mlp(in_dim: int, hidden: int = 256, dropout: float = 0.1, signed: bool = False):
+    """Non-negative output (Softplus) unless ``signed``: band gaps, moduli and efficiencies are >= 0."""
     import torch.nn as nn
 
     return nn.Sequential(
         nn.Linear(in_dim, hidden), nn.SiLU(), nn.Dropout(dropout),
         nn.Linear(hidden, hidden), nn.SiLU(), nn.Dropout(dropout),
-        nn.Linear(hidden, 1), nn.Softplus(),  # band gaps are >= 0
+        nn.Linear(hidden, 1), nn.Identity() if signed else nn.Softplus(),
     )  # fmt: skip
 
 
 def train_head(
-    X: np.ndarray, y: np.ndarray, epochs: int = 300, lr: float = 2e-3, seed: int = 0, device: str | None = None
+    X: np.ndarray, y: np.ndarray, epochs: int = 300, lr: float = 2e-3, seed: int = 0, device: str | None = None, signed: bool = False
 ) -> dict:
     """Train an MLP head (L1 loss, AdamW, cosine schedule) with a 10 % validation split for early stopping."""
     import torch
@@ -261,7 +307,7 @@ def train_head(
     Xt = torch.tensor((X - mu) / sigma, dtype=torch.float32, device=device)
     yt = torch.tensor(y, dtype=torch.float32, device=device)
     torch.manual_seed(seed)
-    net = _mlp(X.shape[1]).to(device)
+    net = _mlp(X.shape[1], signed=signed).to(device)
     opt = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs)
     best, best_state, bs = float("inf"), None, 512
@@ -279,7 +325,7 @@ def train_head(
             v = (net(Xt[val]).squeeze(-1) - yt[val]).abs().mean().item()
         if v < best:
             best, best_state = v, {k: t.detach().cpu().clone() for k, t in net.state_dict().items()}
-    return {"state_dict": best_state, "mu": mu, "sigma": sigma, "in_dim": int(X.shape[1]), "val_mae": round(best, 4)}
+    return {"state_dict": best_state, "mu": mu, "sigma": sigma, "in_dim": int(X.shape[1]), "val_mae": round(best, 4), "signed": signed}
 
 
 def save_head(path: Path, head: dict, meta: dict) -> Path:
@@ -289,10 +335,12 @@ def save_head(path: Path, head: dict, meta: dict) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     torch.save(
         {
-            "state_dict": head["state_dict"],
+            # half precision keeps the wheel small; every published score is computed from the saved file
+            "state_dict": {k: v.half() for k, v in head["state_dict"].items()},
             "mu": torch.tensor(head["mu"]),
             "sigma": torch.tensor(head["sigma"]),
             "in_dim": head["in_dim"],
+            "signed": bool(head.get("signed", False)),
             "meta": meta,
         },
         path,
@@ -325,7 +373,7 @@ class PropertyHead:
         ck = torch.load(p, map_location="cpu", weights_only=False)
         self.meta = ck["meta"]
         self.mu, self.sigma = ck["mu"].numpy(), ck["sigma"].numpy()
-        self.net = _mlp(ck["in_dim"])
+        self.net = _mlp(ck["in_dim"], signed=ck.get("signed", False))
         self.net.load_state_dict(ck["state_dict"])
         self.net.eval()
         if calc is None:
@@ -368,7 +416,7 @@ def predict_matrix(head_file: Path, X: np.ndarray) -> np.ndarray:
     import torch
 
     ck = torch.load(head_file, map_location="cpu", weights_only=False)
-    net = _mlp(ck["in_dim"])
+    net = _mlp(ck["in_dim"], signed=ck.get("signed", False))
     net.load_state_dict(ck["state_dict"])
     net.eval()
     with torch.no_grad():
@@ -388,7 +436,6 @@ def run_train_head(
     epochs: int = 300,
 ) -> dict:
     """Featurize, train on the training folds, score on the held-out test fold, save."""
-    from .calculators import model_tag
     from .metrics import regression_metrics
 
     cfg = PROPERTIES[prop]
@@ -403,11 +450,11 @@ def run_train_head(
         train = np.sort(np.random.default_rng(0).choice(train_pool, n_train, replace=False))
     else:
         train = train_pool
-    feats = Path(cache_dir) / "features" / f"{model_tag(spec)}__{task}.npz"
+    feats = feature_file(spec, task, cache_dir)
     use = np.concatenate([train, test])
     X = featurize(spec, [structures[i] for i in use], [ids[i] for i in use], feats, device)
     Xtr, Xte = X[: len(train)], X[len(train) :]
-    head = train_head(Xtr, y[train], epochs=epochs, device=device)
+    head = train_head(Xtr, y[train], epochs=epochs, device=device, signed=bool(cfg.get("signed")))
     out = Path(out) if out else head_path(spec, prop)
     meta = {
         "model": spec,

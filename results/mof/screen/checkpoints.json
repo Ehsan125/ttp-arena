@@ -1,0 +1,206 @@
+{
+  "chgnet-0.3.0": {
+    "checkpoints": {
+      "chgnet-0.3.0__co2_capacity.pt": {
+        "bytes": 203671,
+        "sha256": "90ed17964b09362393b9626f1fa034d6769cfb8670d1829dd27c996a779ea4ef"
+      },
+      "chgnet_0.3.0_e29f68s314m37.pth.tar": {
+        "bytes": 4863221,
+        "sha256": "d14ab7c0f093efe64b60a7bcd540bca10e74fb7f46c86108a079af60524659d1"
+      }
+    },
+    "heads": {
+      "co2_capacity": {
+        "column": "co2_working_capacity_mol_kg",
+        "dataset": "hmof_co2",
+        "model": "chgnet:0.3.0",
+        "n_test": 1600,
+        "n_train": 6400,
+        "property": "CO2 working capacity 0.1 -> 2.5 bar at 298 K in mol/kg (GCMC, hMOF)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_mol/kg": -0.0626,
+          "frac_within_0.5mol/kg": 0.4525,
+          "frac_within_1mol/kg": 0.6856,
+          "mae_mol/kg": 0.8945,
+          "mae_mol/kg_ci95": [
+            0.8483,
+            0.9426
+          ],
+          "n": 1600,
+          "pearson_r": 0.8281,
+          "rmse_mol/kg": 1.3395,
+          "spearman": 0.8537
+        },
+        "unit": "mol/kg",
+        "val_mae": 0.8982
+      }
+    },
+    "model": "chgnet:0.3.0"
+  },
+  "mace-medium-mpa-0": {
+    "checkpoints": {
+      "constants.pt": {
+        "bytes": 4716580,
+        "sha256": "279fb1f7844b2b85df092550bf7854a70fe3b427b312672f6a1e1fef0a786876"
+      },
+      "mace-medium-mpa-0__co2_capacity.pt": {
+        "bytes": 403421,
+        "sha256": "7906f9827c27d40774e0121cad7aaccd661bbfc1f99e15949b075e321639fc76"
+      },
+      "macempa0mediummodel": {
+        "bytes": 79462305,
+        "sha256": "75428afe3a1d7d8062e19bcaabd5c433623cabf308242ec9fb493e38604fb638"
+      }
+    },
+    "heads": {
+      "co2_capacity": {
+        "column": "co2_working_capacity_mol_kg",
+        "dataset": "hmof_co2",
+        "model": "mace:medium-mpa-0",
+        "n_test": 1600,
+        "n_train": 6400,
+        "property": "CO2 working capacity 0.1 -> 2.5 bar at 298 K in mol/kg (GCMC, hMOF)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_mol/kg": -0.0796,
+          "frac_within_0.5mol/kg": 0.5125,
+          "frac_within_1mol/kg": 0.7369,
+          "mae_mol/kg": 0.7768,
+          "mae_mol/kg_ci95": [
+            0.734,
+            0.8246
+          ],
+          "n": 1600,
+          "pearson_r": 0.861,
+          "rmse_mol/kg": 1.214,
+          "spearman": 0.8839
+        },
+        "unit": "mol/kg",
+        "val_mae": 0.7643
+      }
+    },
+    "model": "mace:medium-mpa-0"
+  },
+  "mattersim-MatterSim-v1.0.0-5M.pth": {
+    "checkpoints": {
+      "mattersim-MatterSim-v1.0.0-5M.pth__co2_capacity.pt": {
+        "bytes": 403709,
+        "sha256": "a43ec0c19733659eb80797600a8e2ece3c15fe1e4a61a79fea26e0eac73fcc76"
+      },
+      "mattersim-v1.0.0-5M.pth": {
+        "bytes": 91176875,
+        "sha256": "e3df9fa708725e3d453140646c7d1838324b347a3d1214cf1440522146f872b5"
+      }
+    },
+    "heads": {
+      "co2_capacity": {
+        "column": "co2_working_capacity_mol_kg",
+        "dataset": "hmof_co2",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "n_test": 1600,
+        "n_train": 6400,
+        "property": "CO2 working capacity 0.1 -> 2.5 bar at 298 K in mol/kg (GCMC, hMOF)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_mol/kg": -0.1159,
+          "frac_within_0.5mol/kg": 0.4294,
+          "frac_within_1mol/kg": 0.655,
+          "mae_mol/kg": 0.9553,
+          "mae_mol/kg_ci95": [
+            0.9054,
+            1.0078
+          ],
+          "n": 1600,
+          "pearson_r": 0.8084,
+          "rmse_mol/kg": 1.4098,
+          "spearman": 0.8232
+        },
+        "unit": "mol/kg",
+        "val_mae": 0.8978
+      }
+    },
+    "model": "mattersim:MatterSim-v1.0.0-5M.pth"
+  },
+  "orb-orb_v3_conservative_inf_mpa": {
+    "checkpoints": {
+      "e3106cc9506964e2f567df0dd27fe0d437432ff9b1954de8b7f1c07426c48f72.ea21ddc845408d9e6d1e3c4c3bd59803a9f8daf5829350045b8a8a4448a10d3c": {
+        "bytes": 102097517,
+        "sha256": "bd1840d1488f3cd01d213970d9618a63f971590ad45e5e83bf5404d4b95d216a"
+      },
+      "orb-orb_v3_conservative_inf_mpa__co2_capacity.pt": {
+        "bytes": 403681,
+        "sha256": "c9ee302dd9b9295a6a9e7fd6dba0a55681ed75b431b56107c7d568fe4723ef5d"
+      }
+    },
+    "heads": {
+      "co2_capacity": {
+        "column": "co2_working_capacity_mol_kg",
+        "dataset": "hmof_co2",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "n_test": 1600,
+        "n_train": 6400,
+        "property": "CO2 working capacity 0.1 -> 2.5 bar at 298 K in mol/kg (GCMC, hMOF)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_mol/kg": -0.0513,
+          "frac_within_0.5mol/kg": 0.55,
+          "frac_within_1mol/kg": 0.7819,
+          "mae_mol/kg": 0.675,
+          "mae_mol/kg_ci95": [
+            0.6376,
+            0.7139
+          ],
+          "n": 1600,
+          "pearson_r": 0.9016,
+          "rmse_mol/kg": 1.0304,
+          "spearman": 0.9162
+        },
+        "unit": "mol/kg",
+        "val_mae": 0.6683
+      }
+    },
+    "model": "orb:orb_v3_conservative_inf_mpa"
+  },
+  "sevenn-7net-mf-ompa-mpa": {
+    "checkpoints": {
+      "checkpoint_sevennet_mf_ompa.pth": {
+        "bytes": 103285162,
+        "sha256": "7b7c97509f063cc49bcd4ce9205524a8ac937cbbbc453026eac14b8f4f1f91c8"
+      },
+      "sevenn-7net-mf-ompa-mpa__co2_capacity.pt": {
+        "bytes": 270385,
+        "sha256": "1b96c182fd0cb8ca565b4ba0a0ab07454c26d178d148bcc86133800b30b68a35"
+      }
+    },
+    "heads": {
+      "co2_capacity": {
+        "column": "co2_working_capacity_mol_kg",
+        "dataset": "hmof_co2",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "n_test": 1600,
+        "n_train": 6400,
+        "property": "CO2 working capacity 0.1 -> 2.5 bar at 298 K in mol/kg (GCMC, hMOF)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_mol/kg": -0.0773,
+          "frac_within_0.5mol/kg": 0.5375,
+          "frac_within_1mol/kg": 0.7675,
+          "mae_mol/kg": 0.7159,
+          "mae_mol/kg_ci95": [
+            0.6756,
+            0.7574
+          ],
+          "n": 1600,
+          "pearson_r": 0.8856,
+          "rmse_mol/kg": 1.1092,
+          "spearman": 0.9056
+        },
+        "unit": "mol/kg",
+        "val_mae": 0.6676
+      }
+    },
+    "model": "sevenn:7net-mf-ompa/mpa"
+  }
+}

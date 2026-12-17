@@ -1,0 +1,15 @@
+{
+  "name": "na-voltage-exp-v1",
+  "version": 1,
+  "domain": "battery",
+  "quantity": "voltage_V",
+  "unit": "V",
+  "kind": "experimental",
+  "source": "Measured average voltages vs Na/Na+, quote-anchored compilation of K. T. Vepa, arXiv:2606.23725v2, Table 5, canonical rows (grades A and B); per-row DOIs of the measurements",
+  "license": "CC BY 4.0",
+  "evaluator": "electrode_voltage",
+  "covers": [
+    "voltage_experiment"
+  ],
+  "description": "MEASURED average voltages of 6 sodium cathodes over the sodium range that was cycled. Structures from the Materials Project; the charged state removes the same fraction of Na with a model-independent spreading rule. Six rows give a direction, not a precise error bar."
+}

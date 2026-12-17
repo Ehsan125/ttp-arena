@@ -1,0 +1,43 @@
+{
+  "benchmark": "jarvis-magnetization-v1",
+  "version": 1,
+  "domain": "magnetic",
+  "quantity": "mu0_Ms_T",
+  "kind": "dft",
+  "reference_sha256": "adf6bf0abea38f2d63071a207a2687a091ceb05890cec2bfdbd8ef11acdd8a34",
+  "locked": true,
+  "model": "orb:orb_v3_conservative_inf_mpa",
+  "family": 2,
+  "metrics": {
+    "n": 2800,
+    "n_failed": 0,
+    "unit": "T",
+    "mae": 0.049008,
+    "mae_ci95": [
+      0.045716,
+      0.052604
+    ],
+    "rmse": 0.104861,
+    "bias": -0.003947,
+    "spearman": 0.9269,
+    "pearson_r": 0.9389
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 1.7,
+    "gpu_kwh": 5.345204083907366e-06,
+    "method": "nvidia-smi-power-sampling",
+    "items": 2800,
+    "items_per_kwh": 523834068.1
+  },
+  "certificate": {
+    "benchmark": "jarvis-magnetization-v1",
+    "model": "orb:orb_v3_conservative_inf_mpa",
+    "lean_file": "lean-claims/Claims/Bench_80253d56d210.lean",
+    "n": 2800,
+    "sum_abs_micro": 137221379,
+    "certified_mae": 0.049008,
+    "python_mae": 0.049008,
+    "lean_build_ok": true
+  }
+}

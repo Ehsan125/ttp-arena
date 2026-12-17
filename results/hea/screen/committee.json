@@ -1,0 +1,20 @@
+{
+  "target": "refractory-hea-v1",
+  "domain": "hea",
+  "models": [
+    "chgnet:0.3.0",
+    "mace:medium-mpa-0",
+    "mattersim:MatterSim-v1.0.0-5M.pth",
+    "orb:orb_v3_conservative_inf_mpa",
+    "sevenn:7net-mf-ompa/mpa"
+  ],
+  "n_candidates": 50,
+  "n_passing": 0,
+  "gate_failure_counts": {
+    "h_mix_eV_per_atom_models_agree": 56,
+    "mixing_enthalpy": 42,
+    "light": 40,
+    "bcc_preferred": 18,
+    "entropy_stabilized": 5
+  }
+}

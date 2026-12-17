@@ -313,3 +313,20 @@ def test_cli_parses_every_new_command():
                  ["leaderboard"], ["governance"], ["new-domain", "x"], ["doctor"],
                  ["screen", "--domain", "superconductor", "--pressure-gpa", "0"], ["bench", "--domain", "catalyst"]):  # fmt: skip
         assert p.parse_args(argv).cmd == argv[0]
+
+
+def test_redteam_model_probes_serialize_float32_models():
+    """CHGNet and MatterSim return numpy float32; the report must still be JSON (v0.4.0 red-team crash)."""
+    import json
+
+    import numpy as np
+    from ase.calculators.lj import LennardJones
+
+    from ttp_arena.redteam import model_probes
+
+    class Float32LJ(LennardJones):
+        def calculate(self, *args, **kwargs):
+            super().calculate(*args, **kwargs)
+            self.results["energy"] = np.float32(self.results["energy"])
+
+    json.dumps(model_probes(Float32LJ(sigma=2.0, rc=5.0)))

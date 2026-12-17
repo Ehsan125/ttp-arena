@@ -1,11 +1,14 @@
 cff-version: 1.2.0
 message: "If you use TTP Arena, please cite it as below, together with the Materials Project and the ML potentials you used."
-title: "TTP Arena: the harness for verifiable scientific discovery"
+title: "TTP Arena: an open, executable audit trail for AI materials prediction"
 type: software
 authors:
+  - family-names: Irshad
+    given-names: Ehsan
+    alias: Ehsan125
   - name: "TTP Arena contributors"
 license: MIT
-version: 0.3.0
+version: 0.4.0
 date-released: 2026-12-15
 repository-code: "https://github.com/Ehsan125/ttp-arena"
 keywords:
@@ -17,6 +20,15 @@ keywords:
   - dielectric capacitors
   - fuel cells
   - electrical insulators
+  - thermoelectrics
+  - photovoltaics
+  - magnetic materials
+  - piezoelectrics
+  - ferroelectrics
+  - metal-organic frameworks
+  - high-entropy alloys
+  - 2D materials
+  - time to property
   - machine-learning interatomic potentials
   - pre-registration
   - Lean 4

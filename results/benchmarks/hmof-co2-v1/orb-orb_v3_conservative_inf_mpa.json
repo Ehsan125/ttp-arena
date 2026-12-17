@@ -1,0 +1,43 @@
+{
+  "benchmark": "hmof-co2-v1",
+  "version": 1,
+  "domain": "mof",
+  "quantity": "co2_working_capacity_mol_kg",
+  "kind": "literature",
+  "reference_sha256": "8ba90f3ebaeb0a891078dafc3ad082c08f903d48e893271c8c4f13d1c72023eb",
+  "locked": true,
+  "model": "orb:orb_v3_conservative_inf_mpa",
+  "family": 2,
+  "metrics": {
+    "n": 1600,
+    "n_failed": 0,
+    "unit": "mol/kg",
+    "mae": 0.674979,
+    "mae_ci95": [
+      0.637633,
+      0.713879
+    ],
+    "rmse": 1.030409,
+    "bias": -0.051336,
+    "spearman": 0.9162,
+    "pearson_r": 0.9016
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 3.1,
+    "gpu_kwh": 1.1597749547290206e-05,
+    "method": "nvidia-smi-power-sampling",
+    "items": 1600,
+    "items_per_kwh": 137957798.9
+  },
+  "certificate": {
+    "benchmark": "hmof-co2-v1",
+    "model": "orb:orb_v3_conservative_inf_mpa",
+    "lean_file": "lean-claims/Claims/Bench_5aa458272d4a.lean",
+    "n": 1600,
+    "sum_abs_micro": 1079967090,
+    "certified_mae": 0.67498,
+    "python_mae": 0.674979,
+    "lean_build_ok": true
+  }
+}

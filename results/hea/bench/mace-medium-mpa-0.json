@@ -1,0 +1,43 @@
+{
+  "domain": "hea",
+  "model": "mace:medium-mpa-0",
+  "benchmarks": [
+    "hea-density-exp-v1",
+    "hea-youngs-exp-v1"
+  ],
+  "metrics": {
+    "hea_density_exp_v1": {
+      "n": 22,
+      "n_failed": 0,
+      "unit": "g/cm^3",
+      "mae": 0.313609,
+      "mae_ci95": [
+        0.19303,
+        0.478298
+      ],
+      "rmse": 0.46098,
+      "bias": 0.244078,
+      "spearman": 0.9752,
+      "pearson_r": 0.9916
+    },
+    "hea_youngs_exp_v1": {
+      "n": 32,
+      "n_failed": 0,
+      "unit": "GPa",
+      "mae": 36.151797,
+      "mae_ci95": [
+        24.465978,
+        50.273844
+      ],
+      "rmse": 51.834465,
+      "bias": 4.501289,
+      "spearman": 0.5699,
+      "pearson_r": 0.622
+    }
+  },
+  "energy": {
+    "wall_seconds": 100.5,
+    "gpu_kwh": 0.004441134722222222,
+    "items": 54
+  }
+}

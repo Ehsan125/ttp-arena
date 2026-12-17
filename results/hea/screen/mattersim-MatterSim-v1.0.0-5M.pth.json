@@ -1,0 +1,40 @@
+{
+  "domain": "hea",
+  "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+  "n_candidates": 50,
+  "n_controls": 6,
+  "seed": 0,
+  "inputs_sha256": "e669b644ee32e636f59e26efec2fc644348f25d6be6b04b4a0cb7191faec248d",
+  "checkpoints": {
+    "mattersim-v1.0.0-5M.pth": {
+      "sha256": "e3df9fa708725e3d453140646c7d1838324b347a3d1214cf1440522146f872b5",
+      "bytes": 91176875
+    }
+  },
+  "heads": {},
+  "software": {
+    "python": "3.11.14",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "packages": {
+      "ttp-arena": "0.4.0",
+      "torch": "2.15.0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "ase": "3.30.0",
+      "pymatgen": "2026.10.24",
+      "e3nn": "0.6.0",
+      "mace-torch": "0.3.17",
+      "sevenn": "0.13.0",
+      "mattersim": "1.2.3"
+    },
+    "gpu": "NVIDIA GeForce RTX 4090, 595.112.07, 24564 MiB",
+    "git_commit": "29355b80c06ef1e3e9e2b717e4bb02377a3afe3c"
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 0.0,
+    "gpu_kwh": null,
+    "method": "nvidia-smi-power-sampling",
+    "items": 56
+  }
+}

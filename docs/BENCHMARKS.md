@@ -14,7 +14,11 @@ ttp-arena benchmark check                  # Python re-check: locks, references,
 bash scripts/run_benchmarks.sh             # every benchmark x every installed model family
 ```
 
-## Registered benchmarks (v0.3.0)
+## Registered benchmarks
+
+22 benchmarks, 50,770 rows.
+
+### v0.3.0
 
 | benchmark | domain | kind | rows | quantity | source |
 |---|---|---|---|---|---|
@@ -28,7 +32,34 @@ bash scripts/run_benchmarks.sh             # every benchmark x every installed m
 | `mamun2019-o-v1` | fuel_cell | DFT (BEEF-vdW) | 5,662 | ΔE(O*) (eV) | same |
 | `mamun2019-h-v1` | catalyst | DFT (BEEF-vdW) | 7,035 | ΔE(H*) (eV) | same |
 
-Why these: Matbench is the community standard for structure-to-property models, with fixed
+### Added in v0.4.0
+
+| benchmark | domain | kind | rows | quantity | source |
+|---|---|---|---|---|---|
+| `na-voltage-exp-v1` | battery | **experimental** | 6 | average voltage vs Na/Na⁺ (V) | measured voltages compiled by Vepa, arXiv:2606.23725 (per-row DOIs) |
+| `hea-density-exp-v1` | hea | **experimental** | 22 | density (g/cm³) | Borg et al., *Sci. Data* 7, 430 (2020) |
+| `hea-youngs-exp-v1` | hea | **experimental** | 32 | Young's modulus (GPa) | same |
+| `smidt-double-well-v1` | ferroelectric | DFT | 45 | double-well depth (meV/atom) | Smidt et al., *Sci. Data* 7, 72 (2020) |
+| `smidt-polarization-v1` | ferroelectric | DFT (Berry phase) | 45 | polarization (µC/cm²) | same |
+| `jarvis-seebeck-v1` | thermoelectric | DFT | 2,800 | Seebeck coefficient, 600 K (µV/K) | JARVIS-DFT 3D, Choudhary et al. (2020) |
+| `jarvis-powerfactor-v1` | thermoelectric | DFT | 2,800 | log10 power factor | same |
+| `jarvis-magnetization-v1` | magnetic | DFT | 2,800 | µ₀M_s (T) | same |
+| `jarvis-slme-v1` | photovoltaic | DFT (TBmBJ) | 1,949 | SLME (%) | same |
+| `jarvis-piezo-v1` | piezoelectric | DFT (DFPT) | 501 | log10 largest e_ij | same |
+| `jarvis-2d-gap-v1` | two_d | DFT (OptB88vdW) | 221 | monolayer band gap (eV) | JARVIS-DFT 2D |
+| `matbench-jdft2d-v1` | two_d | DFT | 128 | log10 exfoliation energy | Matbench fold 0 |
+| `hmof-co2-v1` | mof | simulation (GCMC) | 1,600 | CO₂ working capacity (mol/kg) | hMOF, Bobbitt et al. (2016) |
+
+Read these with care:
+
+* `na-voltage-exp-v1` has **six** rows. It can show a large error; it cannot rank models.
+* `hea-youngs-exp-v1` keeps two implausibly low values (16.6 and 36 GPa) exactly as compiled. They inflate every model's error.
+  Removing them after seeing scores would be tuning the benchmark.
+* The JARVIS, hMOF and Matbench rows are held-out fold 0: no shipped head was trained on them. The potentials themselves may have
+  seen the structures ([OVERLAP.md](OVERLAP.md)).
+* `hmof-co2-v1` is a classical simulation, not a measurement.
+
+Why the v0.3.0 sets: Matbench is the community standard for structure-to-property models, with fixed
 splits. The Materials Project DFPT set is the largest consistent dielectric dataset. The
 Mamun et al. set is the largest consistent DFT adsorption-energy set on bimetallic surfaces; it
 underlies the OC20/CatBench evaluations. The thermal-conductivity table is measured, not
@@ -75,7 +106,8 @@ Rules, enforced by `ttp-arena benchmark check`, `ttp-arena governance` and CI:
    bytes is refused.
 4. **Same evaluation for everybody.** An evaluator (`@evaluator` in `ttp_arena/benchmarks.py`)
    turns a model into one prediction per row: `head:<property>`, `phonon_last_peak`,
-   `slack_kappa`, `formation_energy` or `adsorption_energy`.
+   `slack_kappa`, `formation_energy`, `adsorption_energy`, `electrode_voltage`, `alloy:density`,
+   `alloy:youngs` or `ferroelectric_pair:*`.
 5. **Failures count.** A row a model fails on is not silently dropped. It is listed as `failed`
    next to the MAE on the leaderboard.
 

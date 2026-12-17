@@ -1,5 +1,51 @@
 # Changelog
 
+## 0.4.0
+
+An evidence framework that answers an external audit, and eight new material domains on the same pipeline.
+
+**Evidence framework**
+
+* **Commitments bind everything.** Besides the predictions, the hash now covers all input structures (`inputs.json.gz`), the exact
+  target and the SHA-256 of every model checkpoint. Commitments of earlier versions still verify.
+* **Input structures are mandatory.** Every new screen writes them before anything is computed. `ttp-arena reproduce --domain ...`
+  needs no Materials Project key.
+* **Time to property is defined and measured** (`ttp-arena ttp`, [docs/TTP.md](docs/TTP.md)), separately for computational
+  reproduction, DFT and laboratory evidence. A maintainer's own re-run never counts.
+* **Three evidence classes that are never merged:** A computational agreement, B independent computational validation,
+  C experimental validation (`ttp_arena/evidence_levels.py`).
+* **Five studies** (`ttp-arena study ...`): error correlation between model families, one model versus committees, a tamper
+  campaign, gate sensitivity, and training/test overlap.
+* **Run records.** `ttp-arena run` writes `run.json`: stages, wall times, GPU energy per model, commitment and certificates. It
+  re-runs the closest candidates from the saved inputs, labelled `independent: false`.
+* **Energy metering fixed.** Power is sampled with `nvidia-smi` when `pynvml` is missing. A run's total is reported only when every
+  model was metered, never as a partial sum.
+* **Wording.** "Independent models" became "architecturally distinct model families", because their errors are correlated.
+* **Docs:** [NOVELTY](docs/NOVELTY.md), [TTP](docs/TTP.md), [LAB_PROTOCOL](docs/LAB_PROTOCOL.md), [REPRODUCE](docs/REPRODUCE.md),
+  [RESEARCH_QUESTIONS](docs/RESEARCH_QUESTIONS.md).
+
+**Eight new domains**: thermoelectric, photovoltaic, magnetic, piezoelectric, ferroelectric, MOF, high-entropy alloy, 2D.
+
+* Targets and lab policies were committed and pushed before any screen ran, and are mirrored in Lean.
+* Eight new property heads for each of the five families (40 heads): Seebeck coefficient, power factor, SLME, magnetization,
+  piezoelectric coefficient, CO2 working capacity, monolayer gap and exfoliation energy.
+* Native physics without heads for alloys (mixing enthalpy, density, elastic moduli) and ferroelectrics (double well, polarization).
+* Thirteen new locked benchmarks, three of them **measured**: alloy densities, alloy Young's moduli and sodium-cathode voltages.
+* **Recorded runs** (five families, committed before reveal): battery, high-entropy alloy, MOF, 2D, ferroelectric and magnetic.
+  Piezoelectric, photovoltaic and thermoelectric ship as code and heads, but **have no recorded run yet**, and their four
+  benchmarks (`jarvis-piezo-v1`, `jarvis-powerfactor-v1`, `jarvis-seebeck-v1`, `jarvis-slme-v1`) are not scored in this release.
+  Both follow in a later release.
+
+**Fixes**
+
+* Known compounds whose formula the Materials Project orders differently (PbTe is `TePb`) are no longer dropped from the controls.
+* The battery domain uses all five model families.
+* **Ferroelectric cells are right-handed.** The stored Smidt pairs have left-handed cells. CHGNet and MatterSim divide by the
+  signed volume, so their stress had the wrong sign; variable-cell relaxations collapsed and the GPU ran out of memory. A first
+  recorded ferroelectric run failed this way and was discarded unpublished; the recorded run is the one after the fix.
+  MACE, ORB and SevenNet were unaffected, and no other domain or benchmark has left-handed inputs.
+* The red-team report no longer crashes on models that return float32 values (CHGNet, MatterSim).
+
 ## 0.3.0
 
 Three new domains, two new independent model families, and an open **benchmark registry** whose

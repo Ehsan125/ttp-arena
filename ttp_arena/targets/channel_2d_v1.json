@@ -1,0 +1,109 @@
+{
+  "name": "channel-2d-v1",
+  "domain": "two_d",
+  "kind": "generic",
+  "description": "Exfoliable monolayer semiconductor for transistor channels: exfoliation energy of at most 100 meV/atom, gap of 0.8 to 2.5 eV (semilocal scale), at most 150 meV/atom above the model's own bulk hull, no structural instability, for every model family.",
+  "raw": [
+    "log10_exfoliation_meV_atom",
+    "band_gap_2d_eV",
+    "e_above_hull_eV_per_atom",
+    "min_phonon_freq_meV"
+  ],
+  "gates": [
+    {
+      "gate": "exfoliable",
+      "quantity": "log10_exfoliation_meV_atom",
+      "max": 2.0,
+      "why": "<= 100 meV/atom: weakly bound layers"
+    },
+    {
+      "gate": "channel_gap",
+      "quantity": "band_gap_2d_eV",
+      "min": 0.8,
+      "max": 2.5,
+      "why": "on/off ratio without too large a supply voltage"
+    },
+    {
+      "gate": "thermodynamic_stability",
+      "quantity": "e_above_hull_eV_per_atom",
+      "max": 0.15,
+      "why": "free-standing monolayers known to exist lie below this"
+    },
+    {
+      "gate": "dynamical_stability",
+      "quantity": "min_phonon_freq_meV",
+      "min": -2.0,
+      "why": "the soft flexural branch of a 2D sheet is tolerated to -2 meV"
+    }
+  ],
+  "spreads": [
+    {
+      "quantity": "log10_exfoliation_meV_atom",
+      "max": 0.2,
+      "why": "models agree within a factor of 1.6"
+    },
+    {
+      "quantity": "band_gap_2d_eV",
+      "max": 0.6,
+      "why": "gap heads agree within 0.6 eV"
+    }
+  ],
+  "min_models": 2,
+  "forbidden_elements": [
+    "Tc",
+    "Pm",
+    "Po",
+    "At",
+    "Rn",
+    "Fr",
+    "Ra",
+    "Ac",
+    "Th",
+    "Pa",
+    "U",
+    "Np",
+    "Pu",
+    "Pb",
+    "Cd",
+    "Hg",
+    "Tl",
+    "Be",
+    "As"
+  ],
+  "lab_policy": {
+    "values": [
+      "thickness_nm",
+      "mobility_cm2_Vs",
+      "log10_on_off_ratio",
+      "air_retention_pct",
+      "n_samples"
+    ],
+    "gates": [
+      {
+        "value": "thickness_nm",
+        "max": 1.5,
+        "why": "AFM step of a monolayer"
+      },
+      {
+        "value": "mobility_cm2_Vs",
+        "min": 10.0,
+        "why": "room temperature, contact resistance removed"
+      },
+      {
+        "value": "log10_on_off_ratio",
+        "min": 5.0,
+        "why": "switching"
+      },
+      {
+        "value": "air_retention_pct",
+        "min": 90.0,
+        "why": "PL or Raman after 24 h in air"
+      },
+      {
+        "value": "n_samples",
+        "min": 2,
+        "why": "independent samples or devices"
+      }
+    ]
+  }
+}

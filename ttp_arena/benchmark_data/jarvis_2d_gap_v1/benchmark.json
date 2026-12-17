@@ -1,0 +1,15 @@
+{
+  "name": "jarvis-2d-gap-v1",
+  "version": 1,
+  "domain": "two_d",
+  "quantity": "band_gap_2d_eV",
+  "unit": "eV",
+  "kind": "dft",
+  "source": "JARVIS-DFT 2D, release 12-12-2022, Figshare doi:10.6084/m9.figshare.6815705",
+  "license": "public NIST JARVIS data (no licence string on Figshare); only identifiers and values are redistributed here",
+  "evaluator": "head:band_gap_2d",
+  "covers": [
+    "band_gap_2d"
+  ],
+  "description": "band gaps of exfoliated monolayers (OptB88vdW). 221 of 1,103 rows, held out from every head's training (Matbench fold protocol, fold 0)."
+}

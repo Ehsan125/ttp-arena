@@ -1,0 +1,1550 @@
+{
+ "benchmarks": {
+  "na-voltage-mp (battery bench)": {
+   "kind": "dft",
+   "n": 396,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 0.2248677052237071,
+    "mace": 0.1753018924749689,
+    "mattersim": 0.1607249247351239,
+    "orb": 0.13429493595708586,
+    "sevenn": 0.136743553334347
+   },
+   "bias": {
+    "chgnet": -0.017386780821458666,
+    "mace": -0.03673181412930017,
+    "mattersim": -0.017839145717817646,
+    "orb": -0.015103868737175398,
+    "sevenn": -0.015828365520502072
+   },
+   "pearson": {
+    "chgnet|mace": 0.7525188606244659,
+    "chgnet|mattersim": 0.799527067506421,
+    "chgnet|orb": 0.7156517861093176,
+    "chgnet|sevenn": 0.7131560908585027,
+    "mace|mattersim": 0.8164474681502021,
+    "mace|orb": 0.8997556482823014,
+    "mace|sevenn": 0.905537263409296,
+    "mattersim|orb": 0.796768571427342,
+    "mattersim|sevenn": 0.8813960890237482,
+    "orb|sevenn": 0.8860843375589753
+   },
+   "spearman": {
+    "chgnet|mace": 0.7494791681763593,
+    "chgnet|mattersim": 0.6146752736045853,
+    "chgnet|orb": 0.5162875768493854,
+    "chgnet|sevenn": 0.5329845339857138,
+    "mace|mattersim": 0.6853970950135221,
+    "mace|orb": 0.639625731536582,
+    "mace|sevenn": 0.7104416611351536,
+    "mattersim|orb": 0.7255592625550856,
+    "mattersim|sevenn": 0.7390793436388566,
+    "orb|sevenn": 0.8191858965254368
+   },
+   "mean_rho": 0.8166843182950572,
+   "mean_rho_ci95": [
+    0.6747885339455505,
+    0.9081005285952847
+   ],
+   "mean_spearman": 0.6732715543020681,
+   "n_effective": 1.1718556076627684,
+   "tail_lift": 3.1662233616407627,
+   "committee_mae": 0.15179330661760554,
+   "best_single_mae": 0.13429493595708586,
+   "spread_vs_error_spearman": 0.48189460848964094,
+   "committee_mae_low_spread_third": 0.056293545725696816,
+   "committee_mae_high_spread_third": 0.23636354904664175
+  },
+  "hea-density-exp-v1": {
+   "kind": "experimental",
+   "n": 22,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 0.2980331439461388,
+    "mace": 0.3127703740789162,
+    "mattersim": 0.288842040927527,
+    "orb": 0.30975715219473604,
+    "sevenn": 0.299625677178967
+   },
+   "bias": {
+    "chgnet": 0.2144210360052999,
+    "mace": 0.24323948049899916,
+    "mattersim": 0.19217016159922187,
+    "orb": 0.24449569143596805,
+    "sevenn": 0.22817494798990542
+   },
+   "pearson": {
+    "chgnet|mace": 0.9720436837740407,
+    "chgnet|mattersim": 0.9497040796147141,
+    "chgnet|orb": 0.9844690081161847,
+    "chgnet|sevenn": 0.9846927726914112,
+    "mace|mattersim": 0.9897494502883455,
+    "mace|orb": 0.9931492950897418,
+    "mace|sevenn": 0.9949563421118462,
+    "mattersim|orb": 0.9857743633873335,
+    "mattersim|sevenn": 0.9863651823436763,
+    "orb|sevenn": 0.9976438588517583
+   },
+   "spearman": {
+    "chgnet|mace": 0.961603613777527,
+    "chgnet|mattersim": 0.9491812535290796,
+    "chgnet|orb": 0.9649915302089217,
+    "chgnet|sevenn": 0.9728966685488425,
+    "mace|mattersim": 0.9853190287972897,
+    "mace|orb": 0.9751552795031055,
+    "mace|sevenn": 0.9943534726143423,
+    "mattersim|orb": 0.9762845849802373,
+    "mattersim|sevenn": 0.9841897233201583,
+    "orb|sevenn": 0.9728966685488425
+   },
+   "mean_rho": 0.9838548036269051,
+   "mean_rho_ci95": [
+    0.9311943438075593,
+    0.9968264883225252
+   ],
+   "mean_spearman": 0.9736871823828345,
+   "n_effective": 1.0130851671733467,
+   "tail_lift": 3.432,
+   "committee_mae": 0.301805677665257,
+   "best_single_mae": 0.288842040927527,
+   "spread_vs_error_spearman": 0.5098814229249012,
+   "committee_mae_low_spread_third": 0.1633084033306165,
+   "committee_mae_high_spread_third": 0.6185179468967862
+  },
+  "hea-youngs-exp-v1": {
+   "kind": "experimental",
+   "n": 32,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 53.870086594882636,
+    "mace": 36.151660155000094,
+    "mattersim": 55.1569771029139,
+    "orb": 34.385509884308334,
+    "sevenn": 37.101312995558615
+   },
+   "bias": {
+    "chgnet": -39.216693867634746,
+    "mace": 4.501835805799077,
+    "mattersim": -46.84698639859949,
+    "orb": -10.041596327694302,
+    "sevenn": 1.4065880070027732
+   },
+   "pearson": {
+    "chgnet|mace": 0.833927898970926,
+    "chgnet|mattersim": 0.8938723313086495,
+    "chgnet|orb": 0.9533880186269058,
+    "chgnet|sevenn": 0.8693845629931676,
+    "mace|mattersim": 0.7009054610342499,
+    "mace|orb": 0.9073978573819033,
+    "mace|sevenn": 0.9720223651068868,
+    "mattersim|orb": 0.8625459063087495,
+    "mattersim|sevenn": 0.7322662656773433,
+    "orb|sevenn": 0.9161086484062168
+   },
+   "spearman": {
+    "chgnet|mace": 0.5788123167155425,
+    "chgnet|mattersim": 0.7741935483870966,
+    "chgnet|orb": 0.8222140762463344,
+    "chgnet|sevenn": 0.5476539589442815,
+    "mace|mattersim": 0.47397360703812313,
+    "mace|orb": 0.8060850439882697,
+    "mace|sevenn": 0.9318181818181818,
+    "mattersim|orb": 0.750366568914956,
+    "mattersim|sevenn": 0.43731671554252194,
+    "orb|sevenn": 0.7173753665689149
+   },
+   "mean_rho": 0.8641819315814999,
+   "mean_rho_ci95": [
+    0.6472012043090224,
+    0.939997849831595
+   ],
+   "mean_spearman": 0.6839809384164223,
+   "n_effective": 1.1218993636216272,
+   "tail_lift": 2.742857142857143,
+   "committee_mae": 38.443555121059205,
+   "best_single_mae": 34.385509884308334,
+   "spread_vs_error_spearman": 0.1689882697947214,
+   "committee_mae_low_spread_third": 25.631780639574647,
+   "committee_mae_high_spread_third": 45.50542145976752
+  },
+  "hmof-co2-v1": {
+   "kind": "literature",
+   "n": 1600,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 0.8944649290003156,
+    "mace": 0.7767821383326328,
+    "mattersim": 0.9553025551647045,
+    "orb": 0.6749794307741541,
+    "sevenn": 0.7159159835098243
+   },
+   "bias": {
+    "chgnet": -0.06260475581052384,
+    "mace": -0.07964596666576856,
+    "mattersim": -0.11592052957223313,
+    "orb": -0.05133593466280553,
+    "sevenn": -0.07731242411839728
+   },
+   "pearson": {
+    "chgnet|mace": 0.7948946761224245,
+    "chgnet|mattersim": 0.790608056955168,
+    "chgnet|orb": 0.6865105815940111,
+    "chgnet|sevenn": 0.6670065557129746,
+    "mace|mattersim": 0.7868368586060706,
+    "mace|orb": 0.7284463611798387,
+    "mace|sevenn": 0.7061337708976123,
+    "mattersim|orb": 0.7152118603041879,
+    "mattersim|sevenn": 0.6135376549955395,
+    "orb|sevenn": 0.6766720825882531
+   },
+   "spearman": {
+    "chgnet|mace": 0.7038460806039378,
+    "chgnet|mattersim": 0.732313539037745,
+    "chgnet|orb": 0.626240843258142,
+    "chgnet|sevenn": 0.593448138065679,
+    "mace|mattersim": 0.7129097716783116,
+    "mace|orb": 0.6677567168971552,
+    "mace|sevenn": 0.6251137773881944,
+    "mattersim|orb": 0.679532458811165,
+    "mattersim|sevenn": 0.5662914877356581,
+    "orb|sevenn": 0.5987236284076674
+   },
+   "mean_rho": 0.716585845895608,
+   "mean_rho_ci95": [
+    0.6883826023069285,
+    0.7414711086039766
+   ],
+   "mean_spearman": 0.6506176441883655,
+   "n_effective": 1.2932115707134004,
+   "tail_lift": 2.7203124999999995,
+   "committee_mae": 0.7083335398890503,
+   "best_single_mae": 0.6749794307741541,
+   "spread_vs_error_spearman": 0.5237448452128302,
+   "committee_mae_low_spread_third": 0.341982926989536,
+   "committee_mae_high_spread_third": 1.1393151111546107
+  },
+  "jarvis-2d-gap-v1": {
+   "kind": "dft",
+   "n": 221,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 0.5169473238424194,
+    "mace": 0.43762311956169403,
+    "mattersim": 0.38388119848155783,
+    "orb": 0.32822199744558705,
+    "sevenn": 0.41612914948319274
+   },
+   "bias": {
+    "chgnet": -0.0950452940647399,
+    "mace": -0.08544547081960042,
+    "mattersim": -0.029234577396572772,
+    "orb": -0.005148850834817608,
+    "sevenn": -0.04725319301676509
+   },
+   "pearson": {
+    "chgnet|mace": 0.7232993441335631,
+    "chgnet|mattersim": 0.7515565028207751,
+    "chgnet|orb": 0.6942742489417532,
+    "chgnet|sevenn": 0.6910166615495639,
+    "mace|mattersim": 0.7081557456730176,
+    "mace|orb": 0.6931987170948848,
+    "mace|sevenn": 0.7835757820072614,
+    "mattersim|orb": 0.8174488016139795,
+    "mattersim|sevenn": 0.7543609642767353,
+    "orb|sevenn": 0.7696982269533769
+   },
+   "spearman": {
+    "chgnet|mace": 0.6499171734465852,
+    "chgnet|mattersim": 0.6234993940876293,
+    "chgnet|orb": 0.5418231130063227,
+    "chgnet|sevenn": 0.6278819749407983,
+    "mace|mattersim": 0.5738056855703914,
+    "mace|orb": 0.5569653676513516,
+    "mace|sevenn": 0.6515536927301632,
+    "mattersim|orb": 0.6843960010884454,
+    "mattersim|sevenn": 0.6164196693608458,
+    "orb|sevenn": 0.7015661171484915
+   },
+   "mean_rho": 0.7386584995064911,
+   "mean_rho_ci95": [
+    0.6395264113347598,
+    0.8080289128901048
+   ],
+   "mean_spearman": 0.6227828189031024,
+   "n_effective": 1.2643395071442391,
+   "tail_lift": 2.819576446280992,
+   "committee_mae": 0.367714986220849,
+   "best_single_mae": 0.32822199744558705,
+   "spread_vs_error_spearman": 0.7832690362102126,
+   "committee_mae_low_spread_third": 0.05724479301070981,
+   "committee_mae_high_spread_third": 0.7543609984691915
+  },
+  "jarvis-magnetization-v1": {
+   "kind": "dft",
+   "n": 2800,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 0.05515585670320397,
+    "mace": 0.05386244634735975,
+    "mattersim": 0.05251964007457256,
+    "orb": 0.049007640059348705,
+    "sevenn": 0.05807349958472565
+   },
+   "bias": {
+    "chgnet": -0.0033521029794761625,
+    "mace": -0.005235098767761781,
+    "mattersim": -0.002302169548792715,
+    "orb": -0.0039467064689216735,
+    "sevenn": -0.005420687830350687
+   },
+   "pearson": {
+    "chgnet|mace": 0.7119200583216115,
+    "chgnet|mattersim": 0.7006548657095188,
+    "chgnet|orb": 0.6484200541399558,
+    "chgnet|sevenn": 0.6544707402214733,
+    "mace|mattersim": 0.7695900178136724,
+    "mace|orb": 0.6749232651643947,
+    "mace|sevenn": 0.6953271134871691,
+    "mattersim|orb": 0.7299914143080387,
+    "mattersim|sevenn": 0.6907127875112753,
+    "orb|sevenn": 0.6654732463196239
+   },
+   "spearman": {
+    "chgnet|mace": 0.49461531732078917,
+    "chgnet|mattersim": 0.4775864946172897,
+    "chgnet|orb": 0.3971568764032953,
+    "chgnet|sevenn": 0.42907649887371935,
+    "mace|mattersim": 0.48152512859592805,
+    "mace|orb": 0.42289270768833337,
+    "mace|sevenn": 0.4449616752868689,
+    "mattersim|orb": 0.4975143526334895,
+    "mattersim|sevenn": 0.4444328197162805,
+    "orb|sevenn": 0.42178518368548973
+   },
+   "mean_rho": 0.6941483562996733,
+   "mean_rho_ci95": [
+    0.6489793857335535,
+    0.7379230185517713
+   ],
+   "mean_spearman": 0.45115470548214837,
+   "n_effective": 1.3239444751024374,
+   "tail_lift": 2.9946428571428565,
+   "committee_mae": 0.044667948938508305,
+   "best_single_mae": 0.049007640059348705,
+   "spread_vs_error_spearman": 0.7830290109548667,
+   "committee_mae_low_spread_third": 0.008986185086394592,
+   "committee_mae_high_spread_third": 0.09563743835398021
+  },
+  "kappa-300k-exp-v1": {
+   "kind": "experimental",
+   "n": 12,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 1.3220919916920664,
+    "mace": 0.2528113630140753,
+    "mattersim": 0.25421738404191524,
+    "orb": 0.21539472719350075,
+    "sevenn": 0.22022478036482784
+   },
+   "bias": {
+    "chgnet": -1.3220919916920664,
+    "mace": -0.07493642984589088,
+    "mattersim": -0.1202709784415651,
+    "orb": -0.002503473186170372,
+    "sevenn": 0.021451167826708094
+   },
+   "pearson": {
+    "chgnet|mace": 0.17461867643685844,
+    "chgnet|mattersim": -0.3190789198962766,
+    "chgnet|orb": -0.15358778364248338,
+    "chgnet|sevenn": -0.24546885481236513,
+    "mace|mattersim": 0.14598814631355705,
+    "mace|orb": 0.4591269761691368,
+    "mace|sevenn": 0.3596882635840717,
+    "mattersim|orb": 0.6565430407734424,
+    "mattersim|sevenn": 0.7222074107634816,
+    "orb|sevenn": 0.8558251869104379
+   },
+   "spearman": {
+    "chgnet|mace": -0.17482517482517487,
+    "chgnet|mattersim": -0.44755244755244755,
+    "chgnet|orb": -0.3706293706293707,
+    "chgnet|sevenn": -0.5244755244755246,
+    "mace|mattersim": 0.3216783216783217,
+    "mace|orb": 0.5664335664335665,
+    "mace|sevenn": 0.5944055944055945,
+    "mattersim|orb": 0.7412587412587414,
+    "mattersim|sevenn": 0.7902097902097903,
+    "orb|sevenn": 0.9370629370629372
+   },
+   "mean_rho": 0.2655862142599861,
+   "mean_rho_ci95": [
+    0.1388324155087424,
+    0.4053918232083069
+   ],
+   "mean_spearman": 0.24335664335664342,
+   "n_effective": 2.424424791485374,
+   "tail_lift": 0.7999999999999999,
+   "committee_mae": 0.3063642145418509,
+   "best_single_mae": 0.21539472719350075,
+   "spread_vs_error_spearman": 0.22377622377622378,
+   "committee_mae_low_spread_third": 0.3388837039124517,
+   "committee_mae_high_spread_third": 0.4979763899317579
+  },
+  "mamun2019-h-v1": {
+   "kind": "dft",
+   "n": 7035,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 0.3145772507239499,
+    "mace": 0.2153234345732081,
+    "mattersim": 0.35871766094213076,
+    "orb": 0.15666658981867657,
+    "sevenn": 0.3202506232082906
+   },
+   "bias": {
+    "chgnet": -0.2631755909571449,
+    "mace": -0.16610137439103875,
+    "mattersim": -0.30531755429636964,
+    "orb": -0.13146447817356785,
+    "sevenn": -0.3148271286889961
+   },
+   "pearson": {
+    "chgnet|mace": 0.48908370961961334,
+    "chgnet|mattersim": 0.4846425157634485,
+    "chgnet|orb": 0.5073297465430883,
+    "chgnet|sevenn": 0.5471546651321514,
+    "mace|mattersim": 0.6362634639098946,
+    "mace|orb": 0.790345626341389,
+    "mace|sevenn": 0.7912352972002594,
+    "mattersim|orb": 0.6189461676738195,
+    "mattersim|sevenn": 0.5783767543896287,
+    "orb|sevenn": 0.9085788030637272
+   },
+   "spearman": {
+    "chgnet|mace": 0.35019785010617727,
+    "chgnet|mattersim": 0.4072402425807331,
+    "chgnet|orb": 0.32719487565571653,
+    "chgnet|sevenn": 0.37295205721100844,
+    "mace|mattersim": 0.573686531775682,
+    "mace|orb": 0.689330210236387,
+    "mace|sevenn": 0.6967173482539356,
+    "mattersim|orb": 0.5762433399977517,
+    "mattersim|sevenn": 0.5189418673069756,
+    "orb|sevenn": 0.771966968103662
+   },
+   "mean_rho": 0.635195674963702,
+   "mean_rho_ci95": [
+    0.60250709771838,
+    0.661256849355944
+   ],
+   "mean_spearman": 0.5284471291228029,
+   "n_effective": 1.412117157092139,
+   "tail_lift": 2.1506751954513144,
+   "committee_mae": 0.24908755638835936,
+   "best_single_mae": 0.15666658981867657,
+   "spread_vs_error_spearman": 0.026876996899555673,
+   "committee_mae_low_spread_third": 0.25392802291568844,
+   "committee_mae_high_spread_third": 0.2617162672066955
+  },
+  "mamun2019-o-v1": {
+   "kind": "dft",
+   "n": 5662,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 1.1008512360873421,
+    "mace": 1.8702049447433757,
+    "mattersim": 6.570336913737969,
+    "orb": 4.5911470450923675,
+    "sevenn": 4.729763920196841
+   },
+   "bias": {
+    "chgnet": 1.0655739826030886,
+    "mace": 1.8201559447115323,
+    "mattersim": 6.528771589335595,
+    "orb": 4.501348548525169,
+    "sevenn": 4.711369096144056
+   },
+   "pearson": {
+    "chgnet|mace": 0.7552826484448715,
+    "chgnet|mattersim": 0.6971979494959252,
+    "chgnet|orb": 0.6684898179491708,
+    "chgnet|sevenn": 0.7008651385442581,
+    "mace|mattersim": 0.9537844403555237,
+    "mace|orb": 0.9586233046096263,
+    "mace|sevenn": 0.9738171910372514,
+    "mattersim|orb": 0.9633700414245896,
+    "mattersim|sevenn": 0.9705135417042826,
+    "orb|sevenn": 0.9875401258148147
+   },
+   "spearman": {
+    "chgnet|mace": 0.6840956297777164,
+    "chgnet|mattersim": 0.6035163267879816,
+    "chgnet|orb": 0.5903199166017159,
+    "chgnet|sevenn": 0.549063490959653,
+    "mace|mattersim": 0.8848565379852873,
+    "mace|orb": 0.8748309469720422,
+    "mace|sevenn": 0.8619263632375959,
+    "mattersim|orb": 0.8924769292855196,
+    "mattersim|sevenn": 0.8606545819196998,
+    "orb|sevenn": 0.906418468387402
+   },
+   "mean_rho": 0.8629484199380315,
+   "mean_rho_ci95": [
+    0.8563607212318586,
+    0.8691475479855026
+   ],
+   "mean_spearman": 0.7708159191914614,
+   "n_effective": 1.1231427958445726,
+   "tail_lift": 4.071981920854663,
+   "committee_mae": 3.7381075915202864,
+   "best_single_mae": 1.1008512360873421,
+   "spread_vs_error_spearman": 0.8768594178780016,
+   "committee_mae_low_spread_third": 0.22078479363360298,
+   "committee_mae_high_spread_third": 10.439782214848117
+  },
+  "mamun2019-oh-v1": {
+   "kind": "dft",
+   "n": 1211,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 0.374086031392659,
+    "mace": 0.26457862095082646,
+    "mattersim": 0.5924257044039789,
+    "orb": 0.41141983414228017,
+    "sevenn": 0.43435052565840354
+   },
+   "bias": {
+    "chgnet": 0.3498565684039544,
+    "mace": 0.1067483747993173,
+    "mattersim": 0.37318098771221436,
+    "orb": 0.10262765655759502,
+    "sevenn": 0.07381169801634231
+   },
+   "pearson": {
+    "chgnet|mace": 0.5854276520135676,
+    "chgnet|mattersim": 0.5197321561372481,
+    "chgnet|orb": 0.5104316597514039,
+    "chgnet|sevenn": 0.5103452939633213,
+    "mace|mattersim": 0.9450621552603147,
+    "mace|orb": 0.9632843574262803,
+    "mace|sevenn": 0.9617441329261687,
+    "mattersim|orb": 0.9836330106560348,
+    "mattersim|sevenn": 0.9694576696109048,
+    "orb|sevenn": 0.99393109191351
+   },
+   "spearman": {
+    "chgnet|mace": 0.3525638713559817,
+    "chgnet|mattersim": 0.06050157601902371,
+    "chgnet|orb": -0.060193514284241266,
+    "chgnet|sevenn": -0.06056509111612309,
+    "mace|mattersim": 0.1942419442755025,
+    "mace|orb": 0.1866616336582986,
+    "mace|sevenn": 0.12473971817270307,
+    "mattersim|orb": 0.47034640931250243,
+    "mattersim|sevenn": 0.433211409122295,
+    "orb|sevenn": 0.6598896891415738
+   },
+   "mean_rho": 0.7943049179658754,
+   "mean_rho_ci95": [
+    0.7251436369775384,
+    0.8408080922246185
+   ],
+   "mean_spearman": 0.23613976456575161,
+   "n_effective": 1.1969684126689577,
+   "tail_lift": 2.206367392937641,
+   "committee_mae": 0.2985849876842294,
+   "best_single_mae": 0.26457862095082646,
+   "spread_vs_error_spearman": 0.22125362449915134,
+   "committee_mae_low_spread_third": 0.0849324899912188,
+   "committee_mae_high_spread_third": 0.7315574470103525
+  },
+  "matbench-dielectric-v1": {
+   "kind": "dft",
+   "n": 953,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 0.1758338584643241,
+    "mace": 0.17698329975249058,
+    "mattersim": 0.16270015897105997,
+    "orb": 0.14360364627523511,
+    "sevenn": 0.17864919453093137
+   },
+   "bias": {
+    "chgnet": -0.043947983020170035,
+    "mace": 0.013685393426580927,
+    "mattersim": -0.011105301129400159,
+    "orb": 0.012770637878546062,
+    "sevenn": 0.015857679013895724
+   },
+   "pearson": {
+    "chgnet|mace": 0.5950479057019347,
+    "chgnet|mattersim": 0.7908973943754796,
+    "chgnet|orb": 0.706697698581258,
+    "chgnet|sevenn": 0.6197592031705521,
+    "mace|mattersim": 0.8634982237059907,
+    "mace|orb": 0.6776747314578611,
+    "mace|sevenn": 0.8075888729616646,
+    "mattersim|orb": 0.747662228608279,
+    "mattersim|sevenn": 0.82669209480383,
+    "orb|sevenn": 0.7917781023735224
+   },
+   "spearman": {
+    "chgnet|mace": 0.3978410010185943,
+    "chgnet|mattersim": 0.5016268421086781,
+    "chgnet|orb": 0.2698358303506716,
+    "chgnet|sevenn": 0.2877543303844732,
+    "mace|mattersim": 0.38318813636840826,
+    "mace|orb": 0.2741467768481009,
+    "mace|sevenn": 0.366907583877361,
+    "mattersim|orb": 0.41102165390498396,
+    "mattersim|sevenn": 0.38013701194112837,
+    "orb|sevenn": 0.3190936712446566
+   },
+   "mean_rho": 0.7427296455740372,
+   "mean_rho_ci95": [
+    0.4425007615604923,
+    0.8956463994285622
+   ],
+   "mean_spearman": 0.3591552838047057,
+   "n_effective": 1.259154499488326,
+   "tail_lift": 3.140007126997615,
+   "committee_mae": 0.13589060256614563,
+   "best_single_mae": 0.14360364627523511,
+   "spread_vs_error_spearman": 0.6424838006239341,
+   "committee_mae_low_spread_third": 0.0227991282318067,
+   "committee_mae_high_spread_third": 0.33542602581671593
+  },
+  "matbench-jdft2d-v1": {
+   "kind": "dft",
+   "n": 128,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 0.12759864173209667,
+    "mace": 0.12661454268985983,
+    "mattersim": 0.11438321482348437,
+    "orb": 0.12013787500405311,
+    "sevenn": 0.11785135258740184
+   },
+   "bias": {
+    "chgnet": 0.024316032074928287,
+    "mace": 0.016283075914323333,
+    "mattersim": 0.027679952450633045,
+    "orb": 0.055518877350330356,
+    "sevenn": 0.004344883964002146
+   },
+   "pearson": {
+    "chgnet|mace": 0.8725694617772851,
+    "chgnet|mattersim": 0.8936505493612283,
+    "chgnet|orb": 0.8130990919997121,
+    "chgnet|sevenn": 0.7558640243616499,
+    "mace|mattersim": 0.8652648182635648,
+    "mace|orb": 0.7741412064282633,
+    "mace|sevenn": 0.7843193400799182,
+    "mattersim|orb": 0.8715984693211669,
+    "mattersim|sevenn": 0.8115933612956294,
+    "orb|sevenn": 0.8512274219352243
+   },
+   "spearman": {
+    "chgnet|mace": 0.6060188152353049,
+    "chgnet|mattersim": 0.5494643838124885,
+    "chgnet|orb": 0.46750824024903864,
+    "chgnet|sevenn": 0.3825135048525911,
+    "mace|mattersim": 0.6230086064823291,
+    "mace|orb": 0.44488761215894523,
+    "mace|sevenn": 0.3916235579564183,
+    "mattersim|orb": 0.6452801684673137,
+    "mattersim|sevenn": 0.3872688152353049,
+    "orb|sevenn": 0.48716466764328875
+   },
+   "mean_rho": 0.8293327744823642,
+   "mean_rho_ci95": [
+    0.5225380485555605,
+    0.9203047972763534
+   ],
+   "mean_spearman": 0.49847383720930233,
+   "n_effective": 1.1581228973608124,
+   "tail_lift": 2.631952662721894,
+   "committee_mae": 0.09937346904325484,
+   "best_single_mae": 0.11438321482348437,
+   "spread_vs_error_spearman": 0.4318519959714338,
+   "committee_mae_low_spread_third": 0.04177481314050583,
+   "committee_mae_high_spread_third": 0.17217357081731158
+  },
+  "matbench-mp-gap-v1": {
+   "kind": "dft",
+   "n": 21223,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 0.23839740084773442,
+    "mace": 0.20050206977613613,
+    "mattersim": 0.18300458250833085,
+    "orb": 0.14037016022725032,
+    "sevenn": 0.17301514401919038
+   },
+   "bias": {
+    "chgnet": 0.02220328094748885,
+    "mace": 0.012981138730610672,
+    "mattersim": 0.008948577981141093,
+    "orb": 0.003136215337259879,
+    "sevenn": 0.006470742270975405
+   },
+   "pearson": {
+    "chgnet|mace": 0.6397911564138251,
+    "chgnet|mattersim": 0.6251441111944811,
+    "chgnet|orb": 0.5010334088975908,
+    "chgnet|sevenn": 0.539725787887975,
+    "mace|mattersim": 0.6596750602075011,
+    "mace|orb": 0.5959246067781159,
+    "mace|sevenn": 0.6170489793517727,
+    "mattersim|orb": 0.6337655853286012,
+    "mattersim|sevenn": 0.6251692029985787,
+    "orb|sevenn": 0.6250968930236034
+   },
+   "spearman": {
+    "chgnet|mace": 0.5749506870211967,
+    "chgnet|mattersim": 0.5441000179290635,
+    "chgnet|orb": 0.452348890476408,
+    "chgnet|sevenn": 0.4854082087204286,
+    "mace|mattersim": 0.5797395981612126,
+    "mace|orb": 0.5138649849077758,
+    "mace|sevenn": 0.5284169413760907,
+    "mattersim|orb": 0.5458598311664689,
+    "mattersim|sevenn": 0.553666338130632,
+    "orb|sevenn": 0.5172921639861009
+   },
+   "mean_rho": 0.6062374792082045,
+   "mean_rho_ci95": [
+    0.5884864991942408,
+    0.6246086860850307
+   ],
+   "mean_spearman": 0.5295647661875377,
+   "n_effective": 1.4598753620968832,
+   "tail_lift": 2.9429499903579486,
+   "committee_mae": 0.15764142226576894,
+   "best_single_mae": 0.14037016022725032,
+   "spread_vs_error_spearman": 0.8597860719976461,
+   "committee_mae_low_spread_third": 0.005245692297446252,
+   "committee_mae_high_spread_third": 0.3418711939148442
+  },
+  "matbench-phonons-v1": {
+   "kind": "dft",
+   "n": 167,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 94.1303299243699,
+    "mace": 41.902528103974234,
+    "mattersim": 36.62174299754822,
+    "orb": 39.29566512219103,
+    "sevenn": 34.68990602827
+   },
+   "bias": {
+    "chgnet": -84.44154359333787,
+    "mace": -34.38730839858535,
+    "mattersim": -30.071660016896324,
+    "orb": -34.15837044436143,
+    "sevenn": -28.881482977706565
+   },
+   "pearson": {
+    "chgnet|mace": 0.48217598919662635,
+    "chgnet|mattersim": 0.6086263761089361,
+    "chgnet|orb": 0.512931269646871,
+    "chgnet|sevenn": 0.5039816017597585,
+    "mace|mattersim": 0.7641420518269681,
+    "mace|orb": 0.6471358149419352,
+    "mace|sevenn": 0.7146518237922168,
+    "mattersim|orb": 0.8095840590358899,
+    "mattersim|sevenn": 0.7677116730870602,
+    "orb|sevenn": 0.7394529003506034
+   },
+   "spearman": {
+    "chgnet|mace": 0.3543807393818216,
+    "chgnet|mattersim": 0.3317246745751183,
+    "chgnet|orb": 0.35290949941768784,
+    "chgnet|sevenn": 0.28245230708977914,
+    "mace|mattersim": 0.5687824007750422,
+    "mace|orb": 0.4573598070640132,
+    "mace|sevenn": 0.5019144155750461,
+    "mattersim|orb": 0.6471858348707061,
+    "mattersim|sevenn": 0.5960866562915478,
+    "orb|sevenn": 0.5669220938501655
+   },
+   "mean_rho": 0.6550393559746865,
+   "mean_rho_ci95": [
+    0.4088564686578193,
+    0.8010710980298497
+   ],
+   "mean_spearman": 0.46597184288909277,
+   "n_effective": 1.3811554069422831,
+   "tail_lift": 2.4414359861591697,
+   "committee_mae": 46.84586140567346,
+   "best_single_mae": 34.68990602827,
+   "spread_vs_error_spearman": 0.45614365073639296,
+   "committee_mae_low_spread_third": 32.060585636570764,
+   "committee_mae_high_spread_third": 64.83278381831822
+  },
+  "mp-dfpt-permittivity-v1": {
+   "kind": "dft",
+   "n": 1457,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 0.09949938212145594,
+    "mace": 0.0955081461534703,
+    "mattersim": 0.0917919587818727,
+    "orb": 0.08739004612983803,
+    "sevenn": 0.10152464423600761
+   },
+   "bias": {
+    "chgnet": -0.017656486762414016,
+    "mace": -0.023909757236954605,
+    "mattersim": 0.002080629723808741,
+    "orb": -0.009070377832419265,
+    "sevenn": -0.019603291297336595
+   },
+   "pearson": {
+    "chgnet|mace": 0.8271110929300449,
+    "chgnet|mattersim": 0.8065201011838166,
+    "chgnet|orb": 0.729027573430808,
+    "chgnet|sevenn": 0.7059361303013254,
+    "mace|mattersim": 0.7889030490182127,
+    "mace|orb": 0.7326868659546795,
+    "mace|sevenn": 0.7139715938869495,
+    "mattersim|orb": 0.8042167043435579,
+    "mattersim|sevenn": 0.7242239044293775,
+    "orb|sevenn": 0.7165147136820939
+   },
+   "spearman": {
+    "chgnet|mace": 0.6377573855458399,
+    "chgnet|mattersim": 0.6019441509031992,
+    "chgnet|orb": 0.539981450490106,
+    "chgnet|sevenn": 0.55206146032044,
+    "mace|mattersim": 0.5649205144934575,
+    "mace|orb": 0.5579771195191008,
+    "mace|sevenn": 0.5619782077400473,
+    "mattersim|orb": 0.6223216398233558,
+    "mattersim|sevenn": 0.589072041399884,
+    "orb|sevenn": 0.5964022388467597
+   },
+   "mean_rho": 0.7549111729160866,
+   "mean_rho_ci95": [
+    0.7007833878655613,
+    0.8038507733639979
+   ],
+   "mean_spearman": 0.582441620908219,
+   "n_effective": 1.2438910360332704,
+   "tail_lift": 3.0348470632388818,
+   "committee_mae": 0.08021985818724282,
+   "best_single_mae": 0.08739004612983803,
+   "spread_vs_error_spearman": 0.3879539371322335,
+   "committee_mae_low_spread_third": 0.04561778276477695,
+   "committee_mae_high_spread_third": 0.13006940733639827
+  },
+  "mp-pt-pd-formation-v1": {
+   "kind": "dft",
+   "n": 94,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 0.06924008216338162,
+    "mace": 0.0445599205966752,
+    "mattersim": 0.05048437947736777,
+    "orb": 0.04510752178641268,
+    "sevenn": 0.04411824710995793
+   },
+   "bias": {
+    "chgnet": 0.06076123230043551,
+    "mace": 0.040973619189093397,
+    "mattersim": 0.04767269499564554,
+    "orb": 0.043241756323199126,
+    "sevenn": 0.042150059024604794
+   },
+   "pearson": {
+    "chgnet|mace": 0.9014728672782305,
+    "chgnet|mattersim": 0.9077352141202549,
+    "chgnet|orb": 0.8780637547972003,
+    "chgnet|sevenn": 0.9021365533074909,
+    "mace|mattersim": 0.9754286547167663,
+    "mace|orb": 0.9787286538018692,
+    "mace|sevenn": 0.9898580065719759,
+    "mattersim|orb": 0.9595079751435611,
+    "mattersim|sevenn": 0.9789719619380942,
+    "orb|sevenn": 0.9843427802180144
+   },
+   "spearman": {
+    "chgnet|mace": 0.8415345157677997,
+    "chgnet|mattersim": 0.8432684318896074,
+    "chgnet|orb": 0.8222880468157353,
+    "chgnet|sevenn": 0.8405375139977603,
+    "mace|mattersim": 0.9373911787017304,
+    "mace|orb": 0.96235957085576,
+    "mace|sevenn": 0.9716793700104758,
+    "mattersim|orb": 0.9320160387241266,
+    "mattersim|sevenn": 0.9445435827041867,
+    "orb|sevenn": 0.9841635660874907
+   },
+   "mean_rho": 0.9456246421893459,
+   "mean_rho_ci95": [
+    0.8885923849146841,
+    0.9715093738746483
+   ],
+   "mean_spearman": 0.9079781815554673,
+   "n_effective": 1.0454786192019978,
+   "tail_lift": 4.374515235457064,
+   "committee_mae": 0.049430248845498806,
+   "best_single_mae": 0.04411824710995793,
+   "spread_vs_error_spearman": 0.4658526893761514,
+   "committee_mae_low_spread_third": 0.027477466482182408,
+   "committee_mae_high_spread_third": 0.08622442307229412
+  },
+  "na-voltage-exp-v1": {
+   "kind": "experimental",
+   "n": 6,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 0.4013561232884723,
+    "mace": 0.38027332199944414,
+    "mattersim": 0.34996971130371085,
+    "orb": 0.3080430094401047,
+    "sevenn": 0.29203348265753953
+   },
+   "bias": {
+    "chgnet": -0.37724097728729217,
+    "mace": -0.34200888368818516,
+    "mattersim": -0.29787759145100917,
+    "orb": -0.2754589335123703,
+    "sevenn": -0.25562232229444826
+   },
+   "pearson": {
+    "chgnet|mace": 0.9562721969695362,
+    "chgnet|mattersim": 0.8630734627405516,
+    "chgnet|orb": 0.7939683802594741,
+    "chgnet|sevenn": 0.8656735184519907,
+    "mace|mattersim": 0.969860901150253,
+    "mace|orb": 0.9255937740512464,
+    "mace|sevenn": 0.9707505192718804,
+    "mattersim|orb": 0.9854329244016712,
+    "mattersim|sevenn": 0.992428913427461,
+    "orb|sevenn": 0.9782829077034555
+   },
+   "spearman": {
+    "chgnet|mace": 0.942857142857143,
+    "chgnet|mattersim": 0.942857142857143,
+    "chgnet|orb": 0.942857142857143,
+    "chgnet|sevenn": 0.942857142857143,
+    "mace|mattersim": 1.0,
+    "mace|orb": 0.8857142857142858,
+    "mace|sevenn": 1.0,
+    "mattersim|orb": 0.8857142857142858,
+    "mattersim|sevenn": 1.0,
+    "orb|sevenn": 0.8857142857142858
+   },
+   "mean_rho": 0.930133749842752,
+   "mean_rho_ci95": [
+    0.7633270232534389,
+    0.999313610883085
+   ],
+   "mean_spearman": 0.9428571428571428,
+   "n_effective": 1.0592019761883409,
+   "tail_lift": 2.4,
+   "committee_mae": 0.344928451114231,
+   "best_single_mae": 0.29203348265753953,
+   "spread_vs_error_spearman": -0.2,
+   "committee_mae_low_spread_third": 0.29454121907552167,
+   "committee_mae_high_spread_third": 0.10923651059468592
+  },
+  "smidt-double-well-v1": {
+   "kind": "dft",
+   "n": 45,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 13.212028892718406,
+    "mace": 7.434632803049908,
+    "mattersim": 6.76487016986495,
+    "orb": 6.746716754724228,
+    "sevenn": 6.160653636724046
+   },
+   "bias": {
+    "chgnet": -10.496494710900384,
+    "mace": -1.931354099409929,
+    "mattersim": -5.014282462597743,
+    "orb": -0.9527432852666089,
+    "sevenn": 0.22940990183424076
+   },
+   "pearson": {
+    "chgnet|mace": 0.3676465654510843,
+    "chgnet|mattersim": 0.37194323060617235,
+    "chgnet|orb": 0.3054198660231637,
+    "chgnet|sevenn": 0.26291274739606635,
+    "mace|mattersim": 0.44731329950012017,
+    "mace|orb": 0.9389872745001231,
+    "mace|sevenn": 0.9460940033777061,
+    "mattersim|orb": 0.48873955651819356,
+    "mattersim|sevenn": 0.4630501369904766,
+    "orb|sevenn": 0.9799984665571649
+   },
+   "spearman": {
+    "chgnet|mace": 0.20105401844532278,
+    "chgnet|mattersim": 0.1862977602108037,
+    "chgnet|orb": 0.36772068511198946,
+    "chgnet|sevenn": 0.14479578392621867,
+    "mace|mattersim": 0.3317523056653491,
+    "mace|orb": 0.5548089591567852,
+    "mace|sevenn": 0.45586297760210803,
+    "mattersim|orb": 0.3740447957839262,
+    "mattersim|sevenn": 0.25151515151515147,
+    "orb|sevenn": 0.6573122529644267
+   },
+   "mean_rho": 0.557210514692027,
+   "mean_rho_ci95": [
+    0.1889027831694324,
+    0.8281608700048567
+   ],
+   "mean_spearman": 0.35251646903820816,
+   "n_effective": 1.548542762078501,
+   "tail_lift": 2.9999999999999996,
+   "committee_mae": 6.386537709674171,
+   "best_single_mae": 6.160653636724046,
+   "spread_vs_error_spearman": 0.6043478260869565,
+   "committee_mae_low_spread_third": 5.669424949476067,
+   "committee_mae_high_spread_third": 11.037341867851204
+  },
+  "smidt-polarization-v1": {
+   "kind": "dft",
+   "n": 45,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 9.09308054394439,
+    "mace": 9.509683312855834,
+    "mattersim": 9.251650490331933,
+    "orb": 10.289440025639616,
+    "sevenn": 9.95572778007659
+   },
+   "bias": {
+    "chgnet": -6.2958599305762455,
+    "mace": -5.967757814820935,
+    "mattersim": -6.69165912557132,
+    "orb": -4.898426843134875,
+    "sevenn": -5.32073804307119
+   },
+   "pearson": {
+    "chgnet|mace": 0.7722905880019986,
+    "chgnet|mattersim": 0.903973357744231,
+    "chgnet|orb": 0.8280349335346228,
+    "chgnet|sevenn": 0.829566035299166,
+    "mace|mattersim": 0.8793832465607349,
+    "mace|orb": 0.9239075759991845,
+    "mace|sevenn": 0.9528313812200119,
+    "mattersim|orb": 0.9202900896241984,
+    "mattersim|sevenn": 0.944077765867577,
+    "orb|sevenn": 0.985025608531007
+   },
+   "spearman": {
+    "chgnet|mace": 0.8401844532279314,
+    "chgnet|mattersim": 0.8884057971014492,
+    "chgnet|orb": 0.8725955204216073,
+    "chgnet|sevenn": 0.8716732542819499,
+    "mace|mattersim": 0.954018445322793,
+    "mace|orb": 0.9194993412384717,
+    "mace|sevenn": 0.9517786561264822,
+    "mattersim|orb": 0.9520421607378128,
+    "mattersim|sevenn": 0.9667984189723319,
+    "orb|sevenn": 0.9820816864295123
+   },
+   "mean_rho": 0.8939380582382732,
+   "mean_rho_ci95": [
+    0.8070203625440108,
+    0.9599999404023788
+   ],
+   "mean_spearman": 0.9199077733860342,
+   "n_effective": 1.0927165076796796,
+   "tail_lift": 3.9444444444444438,
+   "committee_mae": 9.347173582026171,
+   "best_single_mae": 9.09308054394439,
+   "spread_vs_error_spearman": 0.3404479578392622,
+   "committee_mae_low_spread_third": 5.780412275227747,
+   "committee_mae_high_spread_third": 11.395510353714178
+  }
+ },
+ "battery_by_chemistry": {
+  "chalcogenide": {
+   "n": 26,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 0.22279027347250985,
+    "mace": 0.09318458530997874,
+    "mattersim": 0.09939227776139727,
+    "orb": 0.05981630260802914,
+    "sevenn": 0.06609748315451226
+   },
+   "bias": {
+    "chgnet": -0.01719703010012765,
+    "mace": 0.0126876934164836,
+    "mattersim": 0.05701389793648934,
+    "orb": 0.009680229496672778,
+    "sevenn": 0.015273841140537238
+   },
+   "pearson": {
+    "chgnet|mace": 0.6857380527689525,
+    "chgnet|mattersim": 0.770571904380563,
+    "chgnet|orb": 0.6214123872363256,
+    "chgnet|sevenn": 0.6227321712725425,
+    "mace|mattersim": 0.8383929055929199,
+    "mace|orb": 0.8932596644374121,
+    "mace|sevenn": 0.9304728729893712,
+    "mattersim|orb": 0.7235632368506317,
+    "mattersim|sevenn": 0.8702380059845768,
+    "orb|sevenn": 0.8392467202702768
+   },
+   "spearman": {
+    "chgnet|mace": 0.6676923076923077,
+    "chgnet|mattersim": 0.4461538461538461,
+    "chgnet|orb": 0.5213675213675213,
+    "chgnet|sevenn": 0.2533333333333333,
+    "mace|mattersim": 0.6786324786324787,
+    "mace|orb": 0.6854700854700854,
+    "mace|sevenn": 0.6047863247863248,
+    "mattersim|orb": 0.5247863247863247,
+    "mattersim|sevenn": 0.6902564102564103,
+    "orb|sevenn": 0.4899145299145299
+   },
+   "mean_rho": 0.7795627921783572,
+   "mean_rho_ci95": [
+    0.5068720103955194,
+    0.8735377445675607
+   ],
+   "mean_spearman": 0.5562393162393161,
+   "n_effective": 1.214107589645154,
+   "tail_lift": 3.6400000000000006,
+   "committee_mae": 0.09022642038520895,
+   "best_single_mae": 0.05981630260802914,
+   "spread_vs_error_spearman": 0.6444444444444445,
+   "committee_mae_low_spread_third": 0.026341867829992028,
+   "committee_mae_high_spread_third": 0.1311352947756944
+  },
+  "fluoride": {
+   "n": 29,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 0.30244774663479784,
+    "mace": 0.19315269624921164,
+    "mattersim": 0.2629508156012258,
+    "orb": 0.17577097422398877,
+    "sevenn": 0.14591383995575924
+   },
+   "bias": {
+    "chgnet": 0.07461802745459227,
+    "mace": -0.04182654655071008,
+    "mattersim": 0.050905388303643925,
+    "orb": 0.022108381148499587,
+    "sevenn": 0.008430490875153273
+   },
+   "pearson": {
+    "chgnet|mace": 0.9392534032857537,
+    "chgnet|mattersim": 0.8984398591108392,
+    "chgnet|orb": 0.8370914941119189,
+    "chgnet|sevenn": 0.8500263850563546,
+    "mace|mattersim": 0.7996742963976352,
+    "mace|orb": 0.8061474131798837,
+    "mace|sevenn": 0.8224180029958083,
+    "mattersim|orb": 0.7978224806344462,
+    "mattersim|sevenn": 0.7918648272903954,
+    "orb|sevenn": 0.9800891178313385
+   },
+   "spearman": {
+    "chgnet|mace": 0.8541871921182264,
+    "chgnet|mattersim": 0.7822660098522166,
+    "chgnet|orb": 0.7719211822660096,
+    "chgnet|sevenn": 0.7788177339901475,
+    "mace|mattersim": 0.8453201970443348,
+    "mace|orb": 0.8320197044334974,
+    "mace|sevenn": 0.8546798029556648,
+    "mattersim|orb": 0.8935960591133002,
+    "mattersim|sevenn": 0.891133004926108,
+    "orb|sevenn": 0.9374384236453199
+   },
+   "mean_rho": 0.8522827279894374,
+   "mean_rho_ci95": [
+    0.7634133789035424,
+    0.9313622541175264
+   ],
+   "mean_spearman": 0.8441379310344825,
+   "n_effective": 1.1340103298905888,
+   "tail_lift": 2.9805555555555556,
+   "committee_mae": 0.21170008537363205,
+   "best_single_mae": 0.14591383995575924,
+   "spread_vs_error_spearman": 0.6246305418719211,
+   "committee_mae_low_spread_third": 0.0905097873765286,
+   "committee_mae_high_spread_third": 0.42614238312775865
+  },
+  "halide": {
+   "n": 16,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 0.25936735063298344,
+    "mace": 0.19429453317215975,
+    "mattersim": 0.21414171420898342,
+    "orb": 0.19436041065065596,
+    "sevenn": 0.1894966003038496
+   },
+   "bias": {
+    "chgnet": 0.027538666420993188,
+    "mace": -0.08339169691620518,
+    "mattersim": -0.12983893424886667,
+    "orb": -0.06980227500814418,
+    "sevenn": -0.07971587847290773
+   },
+   "pearson": {
+    "chgnet|mace": 0.9356286657926269,
+    "chgnet|mattersim": 0.9320249554790772,
+    "chgnet|orb": 0.9250755722611224,
+    "chgnet|sevenn": 0.9315488069454564,
+    "mace|mattersim": 0.992188203871979,
+    "mace|orb": 0.9938014773491736,
+    "mace|sevenn": 0.9958754467105998,
+    "mattersim|orb": 0.9972018732929322,
+    "mattersim|sevenn": 0.9984499683415896,
+    "orb|sevenn": 0.9990505611098911
+   },
+   "spearman": {
+    "chgnet|mace": 0.5176470588235293,
+    "chgnet|mattersim": 0.5323529411764706,
+    "chgnet|orb": 0.5,
+    "chgnet|sevenn": 0.6235294117647059,
+    "mace|mattersim": 0.5941176470588235,
+    "mace|orb": 0.6235294117647059,
+    "mace|sevenn": 0.7764705882352941,
+    "mattersim|orb": 0.6823529411764706,
+    "mattersim|sevenn": 0.7617647058823529,
+    "orb|sevenn": 0.911764705882353
+   },
+   "mean_rho": 0.9700845531154447,
+   "mean_rho_ci95": [
+    0.44408148368086536,
+    0.994238203491667
+   ],
+   "mean_spearman": 0.6523529411764706,
+   "n_effective": 1.024519158781387,
+   "tail_lift": 3.555555555555556,
+   "committee_mae": 0.19839785862406112,
+   "best_single_mae": 0.1894966003038496,
+   "spread_vs_error_spearman": 0.5911764705882353,
+   "committee_mae_low_spread_third": 0.04745275843285857,
+   "committee_mae_high_spread_third": 0.537659966054601
+  },
+  "intermetallic / other": {
+   "n": 24,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 0.13243517626512613,
+    "mace": 0.063331911789223,
+    "mattersim": 0.09589081320378816,
+    "orb": 0.021934300447899752,
+    "sevenn": 0.024460926074575815
+   },
+   "bias": {
+    "chgnet": -0.04753085769369225,
+    "mace": -0.02766202492226731,
+    "mattersim": 0.014987410302089166,
+    "orb": 0.01293806464099645,
+    "sevenn": 0.01467005530509004
+   },
+   "pearson": {
+    "chgnet|mace": 0.935719018596089,
+    "chgnet|mattersim": 0.56704638825244,
+    "chgnet|orb": 0.3288305084179068,
+    "chgnet|sevenn": 0.25973108474625367,
+    "mace|mattersim": 0.582820016078538,
+    "mace|orb": 0.39866777795452757,
+    "mace|sevenn": 0.3204431534262462,
+    "mattersim|orb": 0.2686530097102919,
+    "mattersim|sevenn": 0.5355786796919851,
+    "orb|sevenn": 0.4745707562777043
+   },
+   "spearman": {
+    "chgnet|mace": 0.6817391304347826,
+    "chgnet|mattersim": 0.6113043478260869,
+    "chgnet|orb": 0.4252173913043478,
+    "chgnet|sevenn": 0.48,
+    "mace|mattersim": 0.8043478260869565,
+    "mace|orb": 0.5747826086956522,
+    "mace|sevenn": 0.6808695652173912,
+    "mattersim|orb": 0.41130434782608694,
+    "mattersim|sevenn": 0.49478260869565216,
+    "orb|sevenn": 0.34521739130434775
+   },
+   "mean_rho": 0.46720603931519833,
+   "mean_rho_ci95": [
+    0.33028191678778224,
+    0.6442632542638387
+   ],
+   "mean_spearman": 0.5509565217391305,
+   "n_effective": 1.7428743366320831,
+   "tail_lift": 2.4959999999999996,
+   "committee_mae": 0.06147693891473871,
+   "best_single_mae": 0.021934300447899752,
+   "spread_vs_error_spearman": 0.6521739130434783,
+   "committee_mae_low_spread_third": 0.022193426519558412,
+   "committee_mae_high_spread_third": 0.1395660784094742
+  },
+  "oxide": {
+   "n": 110,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 0.2583085435167671,
+    "mace": 0.2584238242916204,
+    "mattersim": 0.18396026961154513,
+    "orb": 0.20530762140463524,
+    "sevenn": 0.19862971668939391
+   },
+   "bias": {
+    "chgnet": -0.03536898266600386,
+    "mace": -0.11673385471219515,
+    "mattersim": -0.07246393136718679,
+    "orb": -0.08092171327447119,
+    "sevenn": -0.08449262927691888
+   },
+   "pearson": {
+    "chgnet|mace": 0.728986330794313,
+    "chgnet|mattersim": 0.8151215735952696,
+    "chgnet|orb": 0.7406093214906739,
+    "chgnet|sevenn": 0.7395947904125711,
+    "mace|mattersim": 0.8327882012834045,
+    "mace|orb": 0.9121955285031806,
+    "mace|sevenn": 0.9145380380336325,
+    "mattersim|orb": 0.7664183970308984,
+    "mattersim|sevenn": 0.8884393387448795,
+    "orb|sevenn": 0.8510655875816366
+   },
+   "spearman": {
+    "chgnet|mace": 0.7696729256362285,
+    "chgnet|mattersim": 0.6180420620787592,
+    "chgnet|orb": 0.5866735793341298,
+    "chgnet|sevenn": 0.6132633050064243,
+    "mace|mattersim": 0.6291955007551338,
+    "mace|orb": 0.7088925455897933,
+    "mace|sevenn": 0.7557153483758989,
+    "mattersim|orb": 0.7896084574983657,
+    "mattersim|sevenn": 0.6343168856930326,
+    "orb|sevenn": 0.7783828866397673
+   },
+   "mean_rho": 0.8189757107470459,
+   "mean_rho_ci95": [
+    0.561085144104565,
+    0.9425401911162108
+   ],
+   "mean_spearman": 0.6883763496607533,
+   "n_effective": 1.1693436880118133,
+   "tail_lift": 3.022727272727272,
+   "committee_mae": 0.2054311514949188,
+   "best_single_mae": 0.18396026961154513,
+   "spread_vs_error_spearman": 0.4590356828888939,
+   "committee_mae_low_spread_third": 0.06589721565907622,
+   "committee_mae_high_spread_third": 0.3145908993811855
+  },
+  "polyanion": {
+   "n": 191,
+   "families": [
+    "chgnet",
+    "mace",
+    "mattersim",
+    "orb",
+    "sevenn"
+   ],
+   "mae": {
+    "chgnet": 0.2028367428196779,
+    "mace": 0.14837708337710445,
+    "mattersim": 0.14384304041556314,
+    "orb": 0.1063255726860293,
+    "sevenn": 0.11901641116849389
+   },
+   "bias": {
+    "chgnet": -0.021001336145048906,
+    "mace": 0.006157964361645643,
+    "mattersim": -0.001749538011978587,
+    "orb": 0.014836388841867998,
+    "sevenn": 0.01731897956834138
+   },
+   "pearson": {
+    "chgnet|mace": 0.8392498733849677,
+    "chgnet|mattersim": 0.765882888931015,
+    "chgnet|orb": 0.7071506591394622,
+    "chgnet|sevenn": 0.703375208850468,
+    "mace|mattersim": 0.8237595306368689,
+    "mace|orb": 0.8480338553921017,
+    "mace|sevenn": 0.8700698599663405,
+    "mattersim|orb": 0.8813832607487543,
+    "mattersim|sevenn": 0.9381910996561276,
+    "orb|sevenn": 0.9399955499977343
+   },
+   "spearman": {
+    "chgnet|mace": 0.7661821438412785,
+    "chgnet|mattersim": 0.6115269357949847,
+    "chgnet|orb": 0.4027245797740424,
+    "chgnet|sevenn": 0.4490734362083218,
+    "mace|mattersim": 0.6947058418297051,
+    "mace|orb": 0.5675702672912648,
+    "mace|sevenn": 0.6592587489666574,
+    "mattersim|orb": 0.724998277762469,
+    "mattersim|sevenn": 0.8014277349131992,
+    "orb|sevenn": 0.855590383025627
+   },
+   "mean_rho": 0.831709178670384,
+   "mean_rho_ci95": [
+    0.7394441222162711,
+    0.8855031555263198
+   ],
+   "mean_spearman": 0.653305834940755,
+   "n_effective": 1.1555786200654006,
+   "tail_lift": 3.055470914127424,
+   "committee_mae": 0.12763204753058252,
+   "best_single_mae": 0.1063255726860293,
+   "spread_vs_error_spearman": 0.37300564893910165,
+   "committee_mae_low_spread_third": 0.0671238440337254,
+   "committee_mae_high_spread_third": 0.1799902335405402
+  }
+ }
+}

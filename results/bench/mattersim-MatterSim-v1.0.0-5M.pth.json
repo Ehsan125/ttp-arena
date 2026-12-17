@@ -1,0 +1,33 @@
+{
+  "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+  "relax": true,
+  "max_atoms": 80,
+  "seed": 0,
+  "limit": null,
+  "mu_Na_eV": -1.306828498840332,
+  "metrics": {
+    "vs_mp_dft": {
+      "n": 396,
+      "mae_V": 0.1607,
+      "mae_V_ci95": [
+        0.13,
+        0.1974
+      ],
+      "rmse_V": 0.3835,
+      "bias_V": -0.0178,
+      "spearman": 0.9681,
+      "pearson_r": 0.9598,
+      "frac_within_0.2V": 0.8258,
+      "frac_within_0.5V": 0.9343
+    },
+    "frac_relax_converged": 0.9924
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 518.6,
+    "gpu_kwh": 0.012586124306303072,
+    "method": "nvidia-smi-power-sampling",
+    "items": 396,
+    "items_per_kwh": 31463.2
+  }
+}

@@ -70,17 +70,20 @@ class Domain:
     coverage_needs: list[str] = field(default_factory=list)  # tags a registered benchmark with results must cover for L1
     primary_metric: str = ""  # bench metric used by the leaderboard (lower is better unless prefixed '-')
     status: str = "new"  # first-application | new | community
+    benchmarks: list[str] = field(default_factory=list)  # registered benchmarks that score this domain
     run_bench: Callable | None = field(default=None, repr=False)
     run_screen: Callable | None = field(default=None, repr=False)
     recheck: Callable | None = field(default=None, repr=False)  # extra Python re-derivations for a claim row
+    reproduce: Callable | None = field(default=None, repr=False)  # (model, candidate, csvs, inputs file, device) -> verdict
 
     def summary(self) -> dict:
         d = asdict(self)
-        for k in ("run_bench", "run_screen", "recheck"):
+        for k in ("run_bench", "run_screen", "recheck", "reproduce"):
             d.pop(k, None)
         d["implements"] = {
             "bench": self.run_bench is not None,
             "screen": self.run_screen is not None,
             "recheck": self.recheck is not None,
+            "reproduce": self.reproduce is not None or self.name == "battery",
         }
         return d

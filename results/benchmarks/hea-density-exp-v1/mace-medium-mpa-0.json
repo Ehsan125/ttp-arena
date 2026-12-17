@@ -1,0 +1,43 @@
+{
+  "benchmark": "hea-density-exp-v1",
+  "version": 1,
+  "domain": "hea",
+  "quantity": "density_g_cm3",
+  "kind": "experimental",
+  "reference_sha256": "ed6030ac721582d829caf2452c9c89ae84e9a06e31e2a828b74a34dd320b3845",
+  "locked": true,
+  "model": "mace:medium-mpa-0",
+  "family": 1,
+  "metrics": {
+    "n": 22,
+    "n_failed": 0,
+    "unit": "g/cm^3",
+    "mae": 0.31277,
+    "mae_ci95": [
+      0.19303,
+      0.475754
+    ],
+    "rmse": 0.458771,
+    "bias": 0.243239,
+    "spearman": 0.9752,
+    "pearson_r": 0.9917
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 36.8,
+    "gpu_kwh": 0.0013890547222222222,
+    "method": "nvml-energy-counter",
+    "items": 22,
+    "items_per_kwh": 15838.1
+  },
+  "certificate": {
+    "benchmark": "hea-density-exp-v1",
+    "model": "mace:medium-mpa-0",
+    "lean_file": "lean-claims/Claims/Bench_e5521694f682.lean",
+    "n": 22,
+    "sum_abs_micro": 6880950,
+    "certified_mae": 0.312771,
+    "python_mae": 0.31277,
+    "lean_build_ok": true
+  }
+}

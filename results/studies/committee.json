@@ -1,0 +1,4046 @@
+{
+ "na-voltage-mp (battery bench) :: voltage_window": {
+  "kind": "dft",
+  "target": "na-cathode-v1",
+  "window": [
+   2.8,
+   4.3
+  ],
+  "n": 396,
+  "n_true": 181,
+  "by_size": {
+   "1": {
+    "n_committees": 5,
+    "precision": 0.892539165049436,
+    "recall": 0.9226519337016574,
+    "fpr": 0.09488372093023256,
+    "members": {
+     "chgnet": {
+      "tp": 165,
+      "fp": 33,
+      "fn": 16,
+      "tn": 182,
+      "precision": 0.8333333333333334,
+      "recall": 0.9116022099447514,
+      "fpr": 0.15348837209302327
+     },
+     "mace": {
+      "tp": 168,
+      "fp": 26,
+      "fn": 13,
+      "tn": 189,
+      "precision": 0.865979381443299,
+      "recall": 0.9281767955801105,
+      "fpr": 0.12093023255813953
+     },
+     "mattersim": {
+      "tp": 166,
+      "fp": 15,
+      "fn": 15,
+      "tn": 200,
+      "precision": 0.9171270718232044,
+      "recall": 0.9171270718232044,
+      "fpr": 0.06976744186046512
+     },
+     "orb": {
+      "tp": 169,
+      "fp": 15,
+      "fn": 12,
+      "tn": 200,
+      "precision": 0.9184782608695652,
+      "recall": 0.9337016574585635,
+      "fpr": 0.06976744186046512
+     },
+     "sevenn": {
+      "tp": 167,
+      "fp": 13,
+      "fn": 14,
+      "tn": 202,
+      "precision": 0.9277777777777778,
+      "recall": 0.9226519337016574,
+      "fpr": 0.06046511627906977
+     }
+    }
+   },
+   "2": {
+    "n_committees": 10,
+    "precision": 0.9255034233246657,
+    "recall": 0.8950276243093922,
+    "fpr": 0.06093023255813953,
+    "members": {
+     "chgnet+mace": {
+      "tp": 163,
+      "fp": 22,
+      "fn": 18,
+      "tn": 193,
+      "precision": 0.8810810810810811,
+      "recall": 0.9005524861878453,
+      "fpr": 0.10232558139534884
+     },
+     "chgnet+mattersim": {
+      "tp": 159,
+      "fp": 13,
+      "fn": 22,
+      "tn": 202,
+      "precision": 0.9244186046511628,
+      "recall": 0.8784530386740331,
+      "fpr": 0.06046511627906977
+     },
+     "chgnet+orb": {
+      "tp": 159,
+      "fp": 13,
+      "fn": 22,
+      "tn": 202,
+      "precision": 0.9244186046511628,
+      "recall": 0.8784530386740331,
+      "fpr": 0.06046511627906977
+     },
+     "chgnet+sevenn": {
+      "tp": 159,
+      "fp": 12,
+      "fn": 22,
+      "tn": 203,
+      "precision": 0.9298245614035088,
+      "recall": 0.8784530386740331,
+      "fpr": 0.05581395348837209
+     },
+     "mace+mattersim": {
+      "tp": 163,
+      "fp": 14,
+      "fn": 18,
+      "tn": 201,
+      "precision": 0.9209039548022598,
+      "recall": 0.9005524861878453,
+      "fpr": 0.06511627906976744
+     },
+     "mace+orb": {
+      "tp": 164,
+      "fp": 14,
+      "fn": 17,
+      "tn": 201,
+      "precision": 0.9213483146067416,
+      "recall": 0.9060773480662984,
+      "fpr": 0.06511627906976744
+     },
+     "mace+sevenn": {
+      "tp": 164,
+      "fp": 12,
+      "fn": 17,
+      "tn": 203,
+      "precision": 0.9318181818181818,
+      "recall": 0.9060773480662984,
+      "fpr": 0.05581395348837209
+     },
+     "mattersim+orb": {
+      "tp": 162,
+      "fp": 10,
+      "fn": 19,
+      "tn": 205,
+      "precision": 0.9418604651162791,
+      "recall": 0.8950276243093923,
+      "fpr": 0.046511627906976744
+     },
+     "mattersim+sevenn": {
+      "tp": 162,
+      "fp": 10,
+      "fn": 19,
+      "tn": 205,
+      "precision": 0.9418604651162791,
+      "recall": 0.8950276243093923,
+      "fpr": 0.046511627906976744
+     },
+     "orb+sevenn": {
+      "tp": 165,
+      "fp": 11,
+      "fn": 16,
+      "tn": 204,
+      "precision": 0.9375,
+      "recall": 0.9116022099447514,
+      "fpr": 0.05116279069767442
+     }
+    }
+   },
+   "3": {
+    "n_committees": 10,
+    "precision": 0.9382333296661691,
+    "recall": 0.8801104972375692,
+    "fpr": 0.04883720930232559,
+    "members": {
+     "chgnet+mace+mattersim": {
+      "tp": 159,
+      "fp": 13,
+      "fn": 22,
+      "tn": 202,
+      "precision": 0.9244186046511628,
+      "recall": 0.8784530386740331,
+      "fpr": 0.06046511627906977
+     },
+     "chgnet+mace+orb": {
+      "tp": 159,
+      "fp": 13,
+      "fn": 22,
+      "tn": 202,
+      "precision": 0.9244186046511628,
+      "recall": 0.8784530386740331,
+      "fpr": 0.06046511627906977
+     },
+     "chgnet+mace+sevenn": {
+      "tp": 159,
+      "fp": 11,
+      "fn": 22,
+      "tn": 204,
+      "precision": 0.9352941176470588,
+      "recall": 0.8784530386740331,
+      "fpr": 0.05116279069767442
+     },
+     "chgnet+mattersim+orb": {
+      "tp": 157,
+      "fp": 9,
+      "fn": 24,
+      "tn": 206,
+      "precision": 0.9457831325301205,
+      "recall": 0.8674033149171271,
+      "fpr": 0.04186046511627907
+     },
+     "chgnet+mattersim+sevenn": {
+      "tp": 157,
+      "fp": 9,
+      "fn": 24,
+      "tn": 206,
+      "precision": 0.9457831325301205,
+      "recall": 0.8674033149171271,
+      "fpr": 0.04186046511627907
+     },
+     "chgnet+orb+sevenn": {
+      "tp": 157,
+      "fp": 10,
+      "fn": 24,
+      "tn": 205,
+      "precision": 0.9401197604790419,
+      "recall": 0.8674033149171271,
+      "fpr": 0.046511627906976744
+     },
+     "mace+mattersim+orb": {
+      "tp": 161,
+      "fp": 10,
+      "fn": 20,
+      "tn": 205,
+      "precision": 0.9415204678362573,
+      "recall": 0.8895027624309392,
+      "fpr": 0.046511627906976744
+     },
+     "mace+mattersim+sevenn": {
+      "tp": 161,
+      "fp": 10,
+      "fn": 20,
+      "tn": 205,
+      "precision": 0.9415204678362573,
+      "recall": 0.8895027624309392,
+      "fpr": 0.046511627906976744
+     },
+     "mace+orb+sevenn": {
+      "tp": 162,
+      "fp": 11,
+      "fn": 19,
+      "tn": 204,
+      "precision": 0.9364161849710982,
+      "recall": 0.8950276243093923,
+      "fpr": 0.05116279069767442
+     },
+     "mattersim+orb+sevenn": {
+      "tp": 161,
+      "fp": 9,
+      "fn": 20,
+      "tn": 206,
+      "precision": 0.9470588235294117,
+      "recall": 0.8895027624309392,
+      "fpr": 0.04186046511627907
+     }
+    }
+   },
+   "4": {
+    "n_committees": 5,
+    "precision": 0.9459302199729166,
+    "recall": 0.8696132596685082,
+    "fpr": 0.04186046511627907,
+    "members": {
+     "chgnet+mace+mattersim+orb": {
+      "tp": 157,
+      "fp": 9,
+      "fn": 24,
+      "tn": 206,
+      "precision": 0.9457831325301205,
+      "recall": 0.8674033149171271,
+      "fpr": 0.04186046511627907
+     },
+     "chgnet+mace+mattersim+sevenn": {
+      "tp": 157,
+      "fp": 9,
+      "fn": 24,
+      "tn": 206,
+      "precision": 0.9457831325301205,
+      "recall": 0.8674033149171271,
+      "fpr": 0.04186046511627907
+     },
+     "chgnet+mace+orb+sevenn": {
+      "tp": 157,
+      "fp": 10,
+      "fn": 24,
+      "tn": 205,
+      "precision": 0.9401197604790419,
+      "recall": 0.8674033149171271,
+      "fpr": 0.046511627906976744
+     },
+     "chgnet+mattersim+orb+sevenn": {
+      "tp": 156,
+      "fp": 8,
+      "fn": 25,
+      "tn": 207,
+      "precision": 0.9512195121951219,
+      "recall": 0.861878453038674,
+      "fpr": 0.037209302325581395
+     },
+     "mace+mattersim+orb+sevenn": {
+      "tp": 160,
+      "fp": 9,
+      "fn": 21,
+      "tn": 206,
+      "precision": 0.9467455621301775,
+      "recall": 0.8839779005524862,
+      "fpr": 0.04186046511627907
+     }
+    }
+   },
+   "5": {
+    "n_committees": 1,
+    "precision": 0.9512195121951219,
+    "recall": 0.861878453038674,
+    "fpr": 0.037209302325581395,
+    "members": {
+     "chgnet+mace+mattersim+orb+sevenn": {
+      "tp": 156,
+      "fp": 8,
+      "fn": 25,
+      "tn": 207,
+      "precision": 0.9512195121951219,
+      "recall": 0.861878453038674,
+      "fpr": 0.037209302325581395
+     }
+    }
+   }
+  },
+  "fpr_if_independent": 5.462869911492089e-06,
+  "fpr_reduction": 0.05827910439251112,
+  "fpr_reduction_ci95": [
+   0.03842099811242576,
+   0.08075209879969471
+  ]
+ },
+ "hea-density-exp-v1 :: light": {
+  "kind": "experimental",
+  "target": "refractory-hea-v1",
+  "window": [
+   null,
+   8.5
+  ],
+  "n": 22,
+  "n_true": 12,
+  "by_size": {
+   "1": {
+    "n_committees": 5,
+    "precision": 1.0,
+    "recall": 0.8166666666666668,
+    "fpr": 0.0,
+    "members": {
+     "chgnet": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.75,
+      "fpr": 0.0
+     },
+     "mace": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 2,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "fpr": 0.0
+     },
+     "mattersim": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 2,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "fpr": 0.0
+     },
+     "orb": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 2,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "fpr": 0.0
+     },
+     "sevenn": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 2,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "fpr": 0.0
+     }
+    }
+   },
+   "2": {
+    "n_committees": 10,
+    "precision": 1.0,
+    "recall": 0.8,
+    "fpr": 0.0,
+    "members": {
+     "chgnet+mace": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.75,
+      "fpr": 0.0
+     },
+     "chgnet+mattersim": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.75,
+      "fpr": 0.0
+     },
+     "chgnet+orb": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.75,
+      "fpr": 0.0
+     },
+     "chgnet+sevenn": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.75,
+      "fpr": 0.0
+     },
+     "mace+mattersim": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 2,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "fpr": 0.0
+     },
+     "mace+orb": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 2,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "fpr": 0.0
+     },
+     "mace+sevenn": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 2,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "fpr": 0.0
+     },
+     "mattersim+orb": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 2,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "fpr": 0.0
+     },
+     "mattersim+sevenn": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 2,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "fpr": 0.0
+     },
+     "orb+sevenn": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 2,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "fpr": 0.0
+     }
+    }
+   },
+   "3": {
+    "n_committees": 10,
+    "precision": 1.0,
+    "recall": 0.7833333333333333,
+    "fpr": 0.0,
+    "members": {
+     "chgnet+mace+mattersim": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.75,
+      "fpr": 0.0
+     },
+     "chgnet+mace+orb": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.75,
+      "fpr": 0.0
+     },
+     "chgnet+mace+sevenn": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.75,
+      "fpr": 0.0
+     },
+     "chgnet+mattersim+orb": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.75,
+      "fpr": 0.0
+     },
+     "chgnet+mattersim+sevenn": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.75,
+      "fpr": 0.0
+     },
+     "chgnet+orb+sevenn": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.75,
+      "fpr": 0.0
+     },
+     "mace+mattersim+orb": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 2,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "fpr": 0.0
+     },
+     "mace+mattersim+sevenn": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 2,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "fpr": 0.0
+     },
+     "mace+orb+sevenn": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 2,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "fpr": 0.0
+     },
+     "mattersim+orb+sevenn": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 2,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "fpr": 0.0
+     }
+    }
+   },
+   "4": {
+    "n_committees": 5,
+    "precision": 1.0,
+    "recall": 0.7666666666666667,
+    "fpr": 0.0,
+    "members": {
+     "chgnet+mace+mattersim+orb": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.75,
+      "fpr": 0.0
+     },
+     "chgnet+mace+mattersim+sevenn": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.75,
+      "fpr": 0.0
+     },
+     "chgnet+mace+orb+sevenn": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.75,
+      "fpr": 0.0
+     },
+     "chgnet+mattersim+orb+sevenn": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.75,
+      "fpr": 0.0
+     },
+     "mace+mattersim+orb+sevenn": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 2,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "fpr": 0.0
+     }
+    }
+   },
+   "5": {
+    "n_committees": 1,
+    "precision": 1.0,
+    "recall": 0.75,
+    "fpr": 0.0,
+    "members": {
+     "chgnet+mace+mattersim+orb+sevenn": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.75,
+      "fpr": 0.0
+     }
+    }
+   }
+  },
+  "fpr_if_independent": 0.0,
+  "fpr_reduction": 0.0,
+  "fpr_reduction_ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "hmof-co2-v1 :: capacity": {
+  "kind": "literature",
+  "target": "mof-co2-v1",
+  "window": [
+   4.0,
+   null
+  ],
+  "n": 1600,
+  "n_true": 669,
+  "by_size": {
+   "1": {
+    "n_committees": 5,
+    "precision": 0.8296604441123844,
+    "recall": 0.8394618834080717,
+    "fpr": 0.12373791621911923,
+    "members": {
+     "chgnet": {
+      "tp": 548,
+      "fp": 130,
+      "fn": 121,
+      "tn": 801,
+      "precision": 0.8082595870206489,
+      "recall": 0.8191330343796711,
+      "fpr": 0.13963480128893663
+     },
+     "mace": {
+      "tp": 567,
+      "fp": 104,
+      "fn": 102,
+      "tn": 827,
+      "precision": 0.8450074515648286,
+      "recall": 0.8475336322869955,
+      "fpr": 0.11170784103114931
+     },
+     "mattersim": {
+      "tp": 526,
+      "fp": 143,
+      "fn": 143,
+      "tn": 788,
+      "precision": 0.7862481315396114,
+      "recall": 0.7862481315396114,
+      "fpr": 0.1535982814178303
+     },
+     "orb": {
+      "tp": 586,
+      "fp": 105,
+      "fn": 83,
+      "tn": 826,
+      "precision": 0.8480463096960926,
+      "recall": 0.8759342301943199,
+      "fpr": 0.11278195488721804
+     },
+     "sevenn": {
+      "tp": 581,
+      "fp": 94,
+      "fn": 88,
+      "tn": 837,
+      "precision": 0.8607407407407407,
+      "recall": 0.8684603886397608,
+      "fpr": 0.10096670247046187
+     }
+    }
+   },
+   "2": {
+    "n_committees": 10,
+    "precision": 0.8872438393298303,
+    "recall": 0.769357249626308,
+    "fpr": 0.07013963480128894,
+    "members": {
+     "chgnet+mace": {
+      "tp": 511,
+      "fp": 74,
+      "fn": 158,
+      "tn": 857,
+      "precision": 0.8735042735042735,
+      "recall": 0.7638266068759342,
+      "fpr": 0.079484425349087
+     },
+     "chgnet+mattersim": {
+      "tp": 487,
+      "fp": 85,
+      "fn": 182,
+      "tn": 846,
+      "precision": 0.8513986013986014,
+      "recall": 0.7279521674140508,
+      "fpr": 0.09129967776584318
+     },
+     "chgnet+orb": {
+      "tp": 521,
+      "fp": 66,
+      "fn": 148,
+      "tn": 865,
+      "precision": 0.8875638841567292,
+      "recall": 0.7787742899850523,
+      "fpr": 0.07089151450053706
+     },
+     "chgnet+sevenn": {
+      "tp": 516,
+      "fp": 66,
+      "fn": 153,
+      "tn": 865,
+      "precision": 0.8865979381443299,
+      "recall": 0.7713004484304933,
+      "fpr": 0.07089151450053706
+     },
+     "mace+mattersim": {
+      "tp": 500,
+      "fp": 76,
+      "fn": 169,
+      "tn": 855,
+      "precision": 0.8680555555555556,
+      "recall": 0.7473841554559043,
+      "fpr": 0.08163265306122448
+     },
+     "mace+orb": {
+      "tp": 537,
+      "fp": 58,
+      "fn": 132,
+      "tn": 873,
+      "precision": 0.9025210084033614,
+      "recall": 0.8026905829596412,
+      "fpr": 0.06229860365198711
+     },
+     "mace+sevenn": {
+      "tp": 535,
+      "fp": 52,
+      "fn": 134,
+      "tn": 879,
+      "precision": 0.9114139693356048,
+      "recall": 0.7997010463378177,
+      "fpr": 0.055853920515574654
+     },
+     "mattersim+orb": {
+      "tp": 503,
+      "fp": 65,
+      "fn": 166,
+      "tn": 866,
+      "precision": 0.8855633802816901,
+      "recall": 0.7518684603886397,
+      "fpr": 0.06981740064446831
+     },
+     "mattersim+sevenn": {
+      "tp": 492,
+      "fp": 59,
+      "fn": 177,
+      "tn": 872,
+      "precision": 0.8929219600725953,
+      "recall": 0.7354260089686099,
+      "fpr": 0.06337271750805586
+     },
+     "orb+sevenn": {
+      "tp": 545,
+      "fp": 52,
+      "fn": 124,
+      "tn": 879,
+      "precision": 0.9128978224455612,
+      "recall": 0.8146487294469357,
+      "fpr": 0.055853920515574654
+     }
+    }
+   },
+   "3": {
+    "n_committees": 10,
+    "precision": 0.9117982819625128,
+    "recall": 0.7242152466367713,
+    "fpr": 0.05026852846401718,
+    "members": {
+     "chgnet+mace+mattersim": {
+      "tp": 469,
+      "fp": 61,
+      "fn": 200,
+      "tn": 870,
+      "precision": 0.8849056603773585,
+      "recall": 0.7010463378176383,
+      "fpr": 0.06552094522019335
+     },
+     "chgnet+mace+orb": {
+      "tp": 495,
+      "fp": 48,
+      "fn": 174,
+      "tn": 883,
+      "precision": 0.9116022099447514,
+      "recall": 0.7399103139013453,
+      "fpr": 0.05155746509129968
+     },
+     "chgnet+mace+sevenn": {
+      "tp": 494,
+      "fp": 46,
+      "fn": 175,
+      "tn": 885,
+      "precision": 0.9148148148148149,
+      "recall": 0.7384155455904334,
+      "fpr": 0.04940923737916219
+     },
+     "chgnet+mattersim+orb": {
+      "tp": 473,
+      "fp": 53,
+      "fn": 196,
+      "tn": 878,
+      "precision": 0.8992395437262357,
+      "recall": 0.7070254110612855,
+      "fpr": 0.05692803437164339
+     },
+     "chgnet+mattersim+sevenn": {
+      "tp": 465,
+      "fp": 50,
+      "fn": 204,
+      "tn": 881,
+      "precision": 0.9029126213592233,
+      "recall": 0.695067264573991,
+      "fpr": 0.05370569280343716
+     },
+     "chgnet+orb+sevenn": {
+      "tp": 497,
+      "fp": 42,
+      "fn": 172,
+      "tn": 889,
+      "precision": 0.922077922077922,
+      "recall": 0.7428998505231689,
+      "fpr": 0.045112781954887216
+     },
+     "mace+mattersim+orb": {
+      "tp": 482,
+      "fp": 47,
+      "fn": 187,
+      "tn": 884,
+      "precision": 0.9111531190926276,
+      "recall": 0.7204783258594918,
+      "fpr": 0.050483351235230935
+     },
+     "mace+mattersim+sevenn": {
+      "tp": 478,
+      "fp": 42,
+      "fn": 191,
+      "tn": 889,
+      "precision": 0.9192307692307692,
+      "recall": 0.7144992526158446,
+      "fpr": 0.045112781954887216
+     },
+     "mace+orb+sevenn": {
+      "tp": 515,
+      "fp": 37,
+      "fn": 154,
+      "tn": 894,
+      "precision": 0.9329710144927537,
+      "recall": 0.7698056801195815,
+      "fpr": 0.0397422126745435
+     },
+     "mattersim+orb+sevenn": {
+      "tp": 477,
+      "fp": 42,
+      "fn": 192,
+      "tn": 889,
+      "precision": 0.9190751445086706,
+      "recall": 0.7130044843049327,
+      "fpr": 0.045112781954887216
+     }
+    }
+   },
+   "4": {
+    "n_committees": 5,
+    "precision": 0.9278024968712639,
+    "recall": 0.6920777279521675,
+    "fpr": 0.03866809881847476,
+    "members": {
+     "chgnet+mace+mattersim+orb": {
+      "tp": 459,
+      "fp": 41,
+      "fn": 210,
+      "tn": 890,
+      "precision": 0.918,
+      "recall": 0.6860986547085202,
+      "fpr": 0.04403866809881848
+     },
+     "chgnet+mace+mattersim+sevenn": {
+      "tp": 455,
+      "fp": 38,
+      "fn": 214,
+      "tn": 893,
+      "precision": 0.922920892494929,
+      "recall": 0.680119581464873,
+      "fpr": 0.04081632653061224
+     },
+     "chgnet+mace+orb+sevenn": {
+      "tp": 481,
+      "fp": 33,
+      "fn": 188,
+      "tn": 898,
+      "precision": 0.9357976653696498,
+      "recall": 0.71898355754858,
+      "fpr": 0.03544575725026853
+     },
+     "chgnet+mattersim+orb+sevenn": {
+      "tp": 455,
+      "fp": 36,
+      "fn": 214,
+      "tn": 895,
+      "precision": 0.9266802443991853,
+      "recall": 0.680119581464873,
+      "fpr": 0.03866809881847476
+     },
+     "mace+mattersim+orb+sevenn": {
+      "tp": 465,
+      "fp": 32,
+      "fn": 204,
+      "tn": 899,
+      "precision": 0.9356136820925554,
+      "recall": 0.695067264573991,
+      "fpr": 0.034371643394199784
+     }
+    }
+   },
+   "5": {
+    "n_committees": 1,
+    "precision": 0.9390756302521008,
+    "recall": 0.6681614349775785,
+    "fpr": 0.031149301825993556,
+    "members": {
+     "chgnet+mace+mattersim+orb+sevenn": {
+      "tp": 447,
+      "fp": 29,
+      "fn": 222,
+      "tn": 902,
+      "precision": 0.9390756302521008,
+      "recall": 0.6681614349775785,
+      "fpr": 0.031149301825993556
+     }
+    }
+   }
+  },
+  "fpr_if_independent": 2.72823311998266e-05,
+  "fpr_reduction": 0.09253834466815783,
+  "fpr_reduction_ci95": [
+   0.08042486039442992,
+   0.10633247909111095
+  ]
+ },
+ "jarvis-2d-gap-v1 :: channel_gap": {
+  "kind": "dft",
+  "target": "channel-2d-v1",
+  "window": [
+   0.8,
+   2.5
+  ],
+  "n": 221,
+  "n_true": 75,
+  "by_size": {
+   "1": {
+    "n_committees": 5,
+    "precision": 0.686266992622264,
+    "recall": 0.64,
+    "fpr": 0.1506849315068493,
+    "members": {
+     "chgnet": {
+      "tp": 43,
+      "fp": 28,
+      "fn": 32,
+      "tn": 118,
+      "precision": 0.6056338028169014,
+      "recall": 0.5733333333333334,
+      "fpr": 0.1917808219178082
+     },
+     "mace": {
+      "tp": 45,
+      "fp": 19,
+      "fn": 30,
+      "tn": 127,
+      "precision": 0.703125,
+      "recall": 0.6,
+      "fpr": 0.13013698630136986
+     },
+     "mattersim": {
+      "tp": 54,
+      "fp": 21,
+      "fn": 21,
+      "tn": 125,
+      "precision": 0.72,
+      "recall": 0.72,
+      "fpr": 0.14383561643835616
+     },
+     "orb": {
+      "tp": 49,
+      "fp": 18,
+      "fn": 26,
+      "tn": 128,
+      "precision": 0.7313432835820896,
+      "recall": 0.6533333333333333,
+      "fpr": 0.1232876712328767
+     },
+     "sevenn": {
+      "tp": 49,
+      "fp": 24,
+      "fn": 26,
+      "tn": 122,
+      "precision": 0.6712328767123288,
+      "recall": 0.6533333333333333,
+      "fpr": 0.1643835616438356
+     }
+    }
+   },
+   "2": {
+    "n_committees": 10,
+    "precision": 0.7459323619890847,
+    "recall": 0.5053333333333333,
+    "fpr": 0.08835616438356164,
+    "members": {
+     "chgnet+mace": {
+      "tp": 35,
+      "fp": 13,
+      "fn": 40,
+      "tn": 133,
+      "precision": 0.7291666666666666,
+      "recall": 0.4666666666666667,
+      "fpr": 0.08904109589041095
+     },
+     "chgnet+mattersim": {
+      "tp": 36,
+      "fp": 16,
+      "fn": 39,
+      "tn": 130,
+      "precision": 0.6923076923076923,
+      "recall": 0.48,
+      "fpr": 0.1095890410958904
+     },
+     "chgnet+orb": {
+      "tp": 36,
+      "fp": 14,
+      "fn": 39,
+      "tn": 132,
+      "precision": 0.72,
+      "recall": 0.48,
+      "fpr": 0.0958904109589041
+     },
+     "chgnet+sevenn": {
+      "tp": 37,
+      "fp": 14,
+      "fn": 38,
+      "tn": 132,
+      "precision": 0.7254901960784313,
+      "recall": 0.49333333333333335,
+      "fpr": 0.0958904109589041
+     },
+     "mace+mattersim": {
+      "tp": 35,
+      "fp": 10,
+      "fn": 40,
+      "tn": 136,
+      "precision": 0.7777777777777778,
+      "recall": 0.4666666666666667,
+      "fpr": 0.0684931506849315
+     },
+     "mace+orb": {
+      "tp": 37,
+      "fp": 12,
+      "fn": 38,
+      "tn": 134,
+      "precision": 0.7551020408163265,
+      "recall": 0.49333333333333335,
+      "fpr": 0.0821917808219178
+     },
+     "mace+sevenn": {
+      "tp": 37,
+      "fp": 14,
+      "fn": 38,
+      "tn": 132,
+      "precision": 0.7254901960784313,
+      "recall": 0.49333333333333335,
+      "fpr": 0.0958904109589041
+     },
+     "mattersim+orb": {
+      "tp": 43,
+      "fp": 13,
+      "fn": 32,
+      "tn": 133,
+      "precision": 0.7678571428571429,
+      "recall": 0.5733333333333334,
+      "fpr": 0.08904109589041095
+     },
+     "mattersim+sevenn": {
+      "tp": 40,
+      "fp": 11,
+      "fn": 35,
+      "tn": 135,
+      "precision": 0.7843137254901961,
+      "recall": 0.5333333333333333,
+      "fpr": 0.07534246575342465
+     },
+     "orb+sevenn": {
+      "tp": 43,
+      "fp": 12,
+      "fn": 32,
+      "tn": 134,
+      "precision": 0.7818181818181819,
+      "recall": 0.5733333333333334,
+      "fpr": 0.0821917808219178
+     }
+    }
+   },
+   "3": {
+    "n_committees": 10,
+    "precision": 0.7776099993723085,
+    "recall": 0.4373333333333333,
+    "fpr": 0.06438356164383562,
+    "members": {
+     "chgnet+mace+mattersim": {
+      "tp": 31,
+      "fp": 9,
+      "fn": 44,
+      "tn": 137,
+      "precision": 0.775,
+      "recall": 0.41333333333333333,
+      "fpr": 0.06164383561643835
+     },
+     "chgnet+mace+orb": {
+      "tp": 31,
+      "fp": 10,
+      "fn": 44,
+      "tn": 136,
+      "precision": 0.7560975609756098,
+      "recall": 0.41333333333333333,
+      "fpr": 0.0684931506849315
+     },
+     "chgnet+mace+sevenn": {
+      "tp": 32,
+      "fp": 10,
+      "fn": 43,
+      "tn": 136,
+      "precision": 0.7619047619047619,
+      "recall": 0.4266666666666667,
+      "fpr": 0.0684931506849315
+     },
+     "chgnet+mattersim+orb": {
+      "tp": 33,
+      "fp": 12,
+      "fn": 42,
+      "tn": 134,
+      "precision": 0.7333333333333333,
+      "recall": 0.44,
+      "fpr": 0.0821917808219178
+     },
+     "chgnet+mattersim+sevenn": {
+      "tp": 32,
+      "fp": 9,
+      "fn": 43,
+      "tn": 137,
+      "precision": 0.7804878048780488,
+      "recall": 0.4266666666666667,
+      "fpr": 0.06164383561643835
+     },
+     "chgnet+orb+sevenn": {
+      "tp": 34,
+      "fp": 10,
+      "fn": 41,
+      "tn": 136,
+      "precision": 0.7727272727272727,
+      "recall": 0.4533333333333333,
+      "fpr": 0.0684931506849315
+     },
+     "mace+mattersim+orb": {
+      "tp": 33,
+      "fp": 9,
+      "fn": 42,
+      "tn": 137,
+      "precision": 0.7857142857142857,
+      "recall": 0.44,
+      "fpr": 0.06164383561643835
+     },
+     "mace+mattersim+sevenn": {
+      "tp": 31,
+      "fp": 7,
+      "fn": 44,
+      "tn": 139,
+      "precision": 0.8157894736842105,
+      "recall": 0.41333333333333333,
+      "fpr": 0.04794520547945205
+     },
+     "mace+orb+sevenn": {
+      "tp": 34,
+      "fp": 9,
+      "fn": 41,
+      "tn": 137,
+      "precision": 0.7906976744186046,
+      "recall": 0.4533333333333333,
+      "fpr": 0.06164383561643835
+     },
+     "mattersim+orb+sevenn": {
+      "tp": 37,
+      "fp": 9,
+      "fn": 38,
+      "tn": 137,
+      "precision": 0.8043478260869565,
+      "recall": 0.49333333333333335,
+      "fpr": 0.06164383561643835
+     }
+    }
+   },
+   "4": {
+    "n_committees": 5,
+    "precision": 0.8102742302742303,
+    "recall": 0.39733333333333337,
+    "fpr": 0.04794520547945205,
+    "members": {
+     "chgnet+mace+mattersim+orb": {
+      "tp": 29,
+      "fp": 8,
+      "fn": 46,
+      "tn": 138,
+      "precision": 0.7837837837837838,
+      "recall": 0.38666666666666666,
+      "fpr": 0.0547945205479452
+     },
+     "chgnet+mace+mattersim+sevenn": {
+      "tp": 29,
+      "fp": 6,
+      "fn": 46,
+      "tn": 140,
+      "precision": 0.8285714285714286,
+      "recall": 0.38666666666666666,
+      "fpr": 0.0410958904109589
+     },
+     "chgnet+mace+orb+sevenn": {
+      "tp": 30,
+      "fp": 7,
+      "fn": 45,
+      "tn": 139,
+      "precision": 0.8108108108108109,
+      "recall": 0.4,
+      "fpr": 0.04794520547945205
+     },
+     "chgnet+mattersim+orb+sevenn": {
+      "tp": 31,
+      "fp": 8,
+      "fn": 44,
+      "tn": 138,
+      "precision": 0.7948717948717948,
+      "recall": 0.41333333333333333,
+      "fpr": 0.0547945205479452
+     },
+     "mace+mattersim+orb+sevenn": {
+      "tp": 30,
+      "fp": 6,
+      "fn": 45,
+      "tn": 140,
+      "precision": 0.8333333333333334,
+      "recall": 0.4,
+      "fpr": 0.0410958904109589
+     }
+    }
+   },
+   "5": {
+    "n_committees": 1,
+    "precision": 0.8484848484848485,
+    "recall": 0.37333333333333335,
+    "fpr": 0.03424657534246575,
+    "members": {
+     "chgnet+mace+mattersim+orb+sevenn": {
+      "tp": 28,
+      "fp": 5,
+      "fn": 47,
+      "tn": 141,
+      "precision": 0.8484848484848485,
+      "recall": 0.37333333333333335,
+      "fpr": 0.03424657534246575
+     }
+    }
+   }
+  },
+  "fpr_if_independent": 7.275291432735384e-05,
+  "fpr_reduction": 0.11614691003809895,
+  "fpr_reduction_ci95": [
+   0.08201222154806273,
+   0.153628762541806
+  ]
+ },
+ "jarvis-magnetization-v1 :: magnetization": {
+  "kind": "dft",
+  "target": "re-free-magnet-v1",
+  "window": [
+   1.0,
+   null
+  ],
+  "n": 2800,
+  "n_true": 85,
+  "by_size": {
+   "1": {
+    "n_committees": 5,
+    "precision": 0.9136934320160126,
+    "recall": 0.72,
+    "fpr": 0.002209944751381215,
+    "members": {
+     "chgnet": {
+      "tp": 62,
+      "fp": 4,
+      "fn": 23,
+      "tn": 2711,
+      "precision": 0.9393939393939394,
+      "recall": 0.7294117647058823,
+      "fpr": 0.0014732965009208103
+     },
+     "mace": {
+      "tp": 59,
+      "fp": 4,
+      "fn": 26,
+      "tn": 2711,
+      "precision": 0.9365079365079365,
+      "recall": 0.6941176470588235,
+      "fpr": 0.0014732965009208103
+     },
+     "mattersim": {
+      "tp": 62,
+      "fp": 13,
+      "fn": 23,
+      "tn": 2702,
+      "precision": 0.8266666666666667,
+      "recall": 0.7294117647058823,
+      "fpr": 0.004788213627992633
+     },
+     "orb": {
+      "tp": 64,
+      "fp": 6,
+      "fn": 21,
+      "tn": 2709,
+      "precision": 0.9142857142857143,
+      "recall": 0.7529411764705882,
+      "fpr": 0.0022099447513812156
+     },
+     "sevenn": {
+      "tp": 59,
+      "fp": 3,
+      "fn": 26,
+      "tn": 2712,
+      "precision": 0.9516129032258065,
+      "recall": 0.6941176470588235,
+      "fpr": 0.0011049723756906078
+     }
+    }
+   },
+   "2": {
+    "n_committees": 10,
+    "precision": 0.9769167138249546,
+    "recall": 0.6305882352941176,
+    "fpr": 0.00047882136279926333,
+    "members": {
+     "chgnet+mace": {
+      "tp": 54,
+      "fp": 2,
+      "fn": 31,
+      "tn": 2713,
+      "precision": 0.9642857142857143,
+      "recall": 0.6352941176470588,
+      "fpr": 0.0007366482504604051
+     },
+     "chgnet+mattersim": {
+      "tp": 54,
+      "fp": 2,
+      "fn": 31,
+      "tn": 2713,
+      "precision": 0.9642857142857143,
+      "recall": 0.6352941176470588,
+      "fpr": 0.0007366482504604051
+     },
+     "chgnet+orb": {
+      "tp": 55,
+      "fp": 0,
+      "fn": 30,
+      "tn": 2715,
+      "precision": 1.0,
+      "recall": 0.6470588235294118,
+      "fpr": 0.0
+     },
+     "chgnet+sevenn": {
+      "tp": 53,
+      "fp": 1,
+      "fn": 32,
+      "tn": 2714,
+      "precision": 0.9814814814814815,
+      "recall": 0.6235294117647059,
+      "fpr": 0.00036832412523020257
+     },
+     "mace+mattersim": {
+      "tp": 56,
+      "fp": 3,
+      "fn": 29,
+      "tn": 2712,
+      "precision": 0.9491525423728814,
+      "recall": 0.6588235294117647,
+      "fpr": 0.0011049723756906078
+     },
+     "mace+orb": {
+      "tp": 53,
+      "fp": 1,
+      "fn": 32,
+      "tn": 2714,
+      "precision": 0.9814814814814815,
+      "recall": 0.6235294117647059,
+      "fpr": 0.00036832412523020257
+     },
+     "mace+sevenn": {
+      "tp": 50,
+      "fp": 0,
+      "fn": 35,
+      "tn": 2715,
+      "precision": 1.0,
+      "recall": 0.5882352941176471,
+      "fpr": 0.0
+     },
+     "mattersim+orb": {
+      "tp": 56,
+      "fp": 2,
+      "fn": 29,
+      "tn": 2713,
+      "precision": 0.9655172413793104,
+      "recall": 0.6588235294117647,
+      "fpr": 0.0007366482504604051
+     },
+     "mattersim+sevenn": {
+      "tp": 52,
+      "fp": 2,
+      "fn": 33,
+      "tn": 2713,
+      "precision": 0.9629629629629629,
+      "recall": 0.611764705882353,
+      "fpr": 0.0007366482504604051
+     },
+     "orb+sevenn": {
+      "tp": 53,
+      "fp": 0,
+      "fn": 32,
+      "tn": 2715,
+      "precision": 1.0,
+      "recall": 0.6235294117647059,
+      "fpr": 0.0
+     }
+    }
+   },
+   "3": {
+    "n_committees": 10,
+    "precision": 0.9941493142975624,
+    "recall": 0.5870588235294116,
+    "fpr": 0.00011049723756906076,
+    "members": {
+     "chgnet+mace+mattersim": {
+      "tp": 51,
+      "fp": 1,
+      "fn": 34,
+      "tn": 2714,
+      "precision": 0.9807692307692307,
+      "recall": 0.6,
+      "fpr": 0.00036832412523020257
+     },
+     "chgnet+mace+orb": {
+      "tp": 51,
+      "fp": 0,
+      "fn": 34,
+      "tn": 2715,
+      "precision": 1.0,
+      "recall": 0.6,
+      "fpr": 0.0
+     },
+     "chgnet+mace+sevenn": {
+      "tp": 48,
+      "fp": 0,
+      "fn": 37,
+      "tn": 2715,
+      "precision": 1.0,
+      "recall": 0.5647058823529412,
+      "fpr": 0.0
+     },
+     "chgnet+mattersim+orb": {
+      "tp": 52,
+      "fp": 0,
+      "fn": 33,
+      "tn": 2715,
+      "precision": 1.0,
+      "recall": 0.611764705882353,
+      "fpr": 0.0
+     },
+     "chgnet+mattersim+sevenn": {
+      "tp": 48,
+      "fp": 1,
+      "fn": 37,
+      "tn": 2714,
+      "precision": 0.9795918367346939,
+      "recall": 0.5647058823529412,
+      "fpr": 0.00036832412523020257
+     },
+     "chgnet+orb+sevenn": {
+      "tp": 50,
+      "fp": 0,
+      "fn": 35,
+      "tn": 2715,
+      "precision": 1.0,
+      "recall": 0.5882352941176471,
+      "fpr": 0.0
+     },
+     "mace+mattersim+orb": {
+      "tp": 52,
+      "fp": 1,
+      "fn": 33,
+      "tn": 2714,
+      "precision": 0.9811320754716981,
+      "recall": 0.611764705882353,
+      "fpr": 0.00036832412523020257
+     },
+     "mace+mattersim+sevenn": {
+      "tp": 48,
+      "fp": 0,
+      "fn": 37,
+      "tn": 2715,
+      "precision": 1.0,
+      "recall": 0.5647058823529412,
+      "fpr": 0.0
+     },
+     "mace+orb+sevenn": {
+      "tp": 48,
+      "fp": 0,
+      "fn": 37,
+      "tn": 2715,
+      "precision": 1.0,
+      "recall": 0.5647058823529412,
+      "fpr": 0.0
+     },
+     "mattersim+orb+sevenn": {
+      "tp": 51,
+      "fp": 0,
+      "fn": 34,
+      "tn": 2715,
+      "precision": 1.0,
+      "recall": 0.6,
+      "fpr": 0.0
+     }
+    }
+   },
+   "4": {
+    "n_committees": 5,
+    "precision": 1.0,
+    "recall": 0.5599999999999999,
+    "fpr": 0.0,
+    "members": {
+     "chgnet+mace+mattersim+orb": {
+      "tp": 50,
+      "fp": 0,
+      "fn": 35,
+      "tn": 2715,
+      "precision": 1.0,
+      "recall": 0.5882352941176471,
+      "fpr": 0.0
+     },
+     "chgnet+mace+mattersim+sevenn": {
+      "tp": 46,
+      "fp": 0,
+      "fn": 39,
+      "tn": 2715,
+      "precision": 1.0,
+      "recall": 0.5411764705882353,
+      "fpr": 0.0
+     },
+     "chgnet+mace+orb+sevenn": {
+      "tp": 47,
+      "fp": 0,
+      "fn": 38,
+      "tn": 2715,
+      "precision": 1.0,
+      "recall": 0.5529411764705883,
+      "fpr": 0.0
+     },
+     "chgnet+mattersim+orb+sevenn": {
+      "tp": 48,
+      "fp": 0,
+      "fn": 37,
+      "tn": 2715,
+      "precision": 1.0,
+      "recall": 0.5647058823529412,
+      "fpr": 0.0
+     },
+     "mace+mattersim+orb+sevenn": {
+      "tp": 47,
+      "fp": 0,
+      "fn": 38,
+      "tn": 2715,
+      "precision": 1.0,
+      "recall": 0.5529411764705883,
+      "fpr": 0.0
+     }
+    }
+   },
+   "5": {
+    "n_committees": 1,
+    "precision": 1.0,
+    "recall": 0.5411764705882353,
+    "fpr": 0.0,
+    "members": {
+     "chgnet+mace+mattersim+orb+sevenn": {
+      "tp": 46,
+      "fp": 0,
+      "fn": 39,
+      "tn": 2715,
+      "precision": 1.0,
+      "recall": 0.5411764705882353,
+      "fpr": 0.0
+     }
+    }
+   }
+  },
+  "fpr_if_independent": 2.537971088237551e-14,
+  "fpr_reduction": 0.002209707206330665,
+  "fpr_reduction_ci95": [
+   0.0012453061632693883,
+   0.0033912365159054192
+  ]
+ },
+ "kappa-300k-exp-v1 :: thermal_conductivity": {
+  "kind": "experimental",
+  "target": "power-insulator-v1",
+  "window": [
+   2.0,
+   null
+  ],
+  "n": 12,
+  "n_true": 5,
+  "by_size": {
+   "1": {
+    "n_committees": 5,
+    "precision": 0.96,
+    "recall": 0.68,
+    "fpr": 0.02857142857142857,
+    "members": {
+     "chgnet": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.2,
+      "fpr": 0.0
+     },
+     "mace": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.8,
+      "fpr": 0.0
+     },
+     "mattersim": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.8,
+      "fpr": 0.0
+     },
+     "orb": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.8,
+      "fpr": 0.0
+     },
+     "sevenn": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "tn": 6,
+      "precision": 0.8,
+      "recall": 0.8,
+      "fpr": 0.14285714285714285
+     }
+    }
+   },
+   "2": {
+    "n_committees": 10,
+    "precision": 1.0,
+    "recall": 0.4999999999999999,
+    "fpr": 0.0,
+    "members": {
+     "chgnet+mace": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.2,
+      "fpr": 0.0
+     },
+     "chgnet+mattersim": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.2,
+      "fpr": 0.0
+     },
+     "chgnet+orb": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.2,
+      "fpr": 0.0
+     },
+     "chgnet+sevenn": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.2,
+      "fpr": 0.0
+     },
+     "mace+mattersim": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.6,
+      "fpr": 0.0
+     },
+     "mace+orb": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.6,
+      "fpr": 0.0
+     },
+     "mace+sevenn": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.6,
+      "fpr": 0.0
+     },
+     "mattersim+orb": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.8,
+      "fpr": 0.0
+     },
+     "mattersim+sevenn": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.8,
+      "fpr": 0.0
+     },
+     "orb+sevenn": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.8,
+      "fpr": 0.0
+     }
+    }
+   },
+   "3": {
+    "n_committees": 10,
+    "precision": 1.0,
+    "recall": 0.38000000000000006,
+    "fpr": 0.0,
+    "members": {
+     "chgnet+mace+mattersim": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.2,
+      "fpr": 0.0
+     },
+     "chgnet+mace+orb": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.2,
+      "fpr": 0.0
+     },
+     "chgnet+mace+sevenn": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.2,
+      "fpr": 0.0
+     },
+     "chgnet+mattersim+orb": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.2,
+      "fpr": 0.0
+     },
+     "chgnet+mattersim+sevenn": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.2,
+      "fpr": 0.0
+     },
+     "chgnet+orb+sevenn": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.2,
+      "fpr": 0.0
+     },
+     "mace+mattersim+orb": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.6,
+      "fpr": 0.0
+     },
+     "mace+mattersim+sevenn": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.6,
+      "fpr": 0.0
+     },
+     "mace+orb+sevenn": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.6,
+      "fpr": 0.0
+     },
+     "mattersim+orb+sevenn": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.8,
+      "fpr": 0.0
+     }
+    }
+   },
+   "4": {
+    "n_committees": 5,
+    "precision": 1.0,
+    "recall": 0.27999999999999997,
+    "fpr": 0.0,
+    "members": {
+     "chgnet+mace+mattersim+orb": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.2,
+      "fpr": 0.0
+     },
+     "chgnet+mace+mattersim+sevenn": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.2,
+      "fpr": 0.0
+     },
+     "chgnet+mace+orb+sevenn": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.2,
+      "fpr": 0.0
+     },
+     "chgnet+mattersim+orb+sevenn": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.2,
+      "fpr": 0.0
+     },
+     "mace+mattersim+orb+sevenn": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.6,
+      "fpr": 0.0
+     }
+    }
+   },
+   "5": {
+    "n_committees": 1,
+    "precision": 1.0,
+    "recall": 0.2,
+    "fpr": 0.0,
+    "members": {
+     "chgnet+mace+mattersim+orb+sevenn": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.2,
+      "fpr": 0.0
+     }
+    }
+   }
+  },
+  "fpr_if_independent": 0.0,
+  "fpr_reduction": 0.027930829725829727,
+  "fpr_reduction_ci95": [
+   0.0,
+   0.08571428571428573
+  ]
+ },
+ "matbench-jdft2d-v1 :: exfoliable": {
+  "kind": "dft",
+  "target": "channel-2d-v1",
+  "window": [
+   null,
+   2.0
+  ],
+  "n": 128,
+  "n_true": 94,
+  "by_size": {
+   "1": {
+    "n_committees": 5,
+    "precision": 0.8801100038698582,
+    "recall": 0.8787234042553191,
+    "fpr": 0.33529411764705885,
+    "members": {
+     "chgnet": {
+      "tp": 85,
+      "fp": 14,
+      "fn": 9,
+      "tn": 20,
+      "precision": 0.8585858585858586,
+      "recall": 0.9042553191489362,
+      "fpr": 0.4117647058823529
+     },
+     "mace": {
+      "tp": 84,
+      "fp": 14,
+      "fn": 10,
+      "tn": 20,
+      "precision": 0.8571428571428571,
+      "recall": 0.8936170212765957,
+      "fpr": 0.4117647058823529
+     },
+     "mattersim": {
+      "tp": 80,
+      "fp": 11,
+      "fn": 14,
+      "tn": 23,
+      "precision": 0.8791208791208791,
+      "recall": 0.851063829787234,
+      "fpr": 0.3235294117647059
+     },
+     "orb": {
+      "tp": 79,
+      "fp": 6,
+      "fn": 15,
+      "tn": 28,
+      "precision": 0.9294117647058824,
+      "recall": 0.8404255319148937,
+      "fpr": 0.17647058823529413
+     },
+     "sevenn": {
+      "tp": 85,
+      "fp": 12,
+      "fn": 9,
+      "tn": 22,
+      "precision": 0.8762886597938144,
+      "recall": 0.9042553191489362,
+      "fpr": 0.35294117647058826
+     }
+    }
+   },
+   "2": {
+    "n_committees": 10,
+    "precision": 0.9247656329368141,
+    "recall": 0.825531914893617,
+    "fpr": 0.18823529411764703,
+    "members": {
+     "chgnet+mace": {
+      "tp": 80,
+      "fp": 10,
+      "fn": 14,
+      "tn": 24,
+      "precision": 0.8888888888888888,
+      "recall": 0.851063829787234,
+      "fpr": 0.29411764705882354
+     },
+     "chgnet+mattersim": {
+      "tp": 76,
+      "fp": 8,
+      "fn": 18,
+      "tn": 26,
+      "precision": 0.9047619047619048,
+      "recall": 0.8085106382978723,
+      "fpr": 0.23529411764705882
+     },
+     "chgnet+orb": {
+      "tp": 76,
+      "fp": 4,
+      "fn": 18,
+      "tn": 30,
+      "precision": 0.95,
+      "recall": 0.8085106382978723,
+      "fpr": 0.11764705882352941
+     },
+     "chgnet+sevenn": {
+      "tp": 78,
+      "fp": 7,
+      "fn": 16,
+      "tn": 27,
+      "precision": 0.9176470588235294,
+      "recall": 0.8297872340425532,
+      "fpr": 0.20588235294117646
+     },
+     "mace+mattersim": {
+      "tp": 79,
+      "fp": 8,
+      "fn": 15,
+      "tn": 26,
+      "precision": 0.9080459770114943,
+      "recall": 0.8404255319148937,
+      "fpr": 0.23529411764705882
+     },
+     "mace+orb": {
+      "tp": 78,
+      "fp": 3,
+      "fn": 16,
+      "tn": 31,
+      "precision": 0.9629629629629629,
+      "recall": 0.8297872340425532,
+      "fpr": 0.08823529411764706
+     },
+     "mace+sevenn": {
+      "tp": 81,
+      "fp": 9,
+      "fn": 13,
+      "tn": 25,
+      "precision": 0.9,
+      "recall": 0.8617021276595744,
+      "fpr": 0.2647058823529412
+     },
+     "mattersim+orb": {
+      "tp": 75,
+      "fp": 4,
+      "fn": 19,
+      "tn": 30,
+      "precision": 0.9493670886075949,
+      "recall": 0.7978723404255319,
+      "fpr": 0.11764705882352941
+     },
+     "mattersim+sevenn": {
+      "tp": 77,
+      "fp": 6,
+      "fn": 17,
+      "tn": 28,
+      "precision": 0.927710843373494,
+      "recall": 0.8191489361702128,
+      "fpr": 0.17647058823529413
+     },
+     "orb+sevenn": {
+      "tp": 76,
+      "fp": 5,
+      "fn": 18,
+      "tn": 29,
+      "precision": 0.9382716049382716,
+      "recall": 0.8085106382978723,
+      "fpr": 0.14705882352941177
+     }
+    }
+   },
+   "3": {
+    "n_committees": 10,
+    "precision": 0.9460705177268298,
+    "recall": 0.7946808510638297,
+    "fpr": 0.1264705882352941,
+    "members": {
+     "chgnet+mace+mattersim": {
+      "tp": 76,
+      "fp": 7,
+      "fn": 18,
+      "tn": 27,
+      "precision": 0.9156626506024096,
+      "recall": 0.8085106382978723,
+      "fpr": 0.20588235294117646
+     },
+     "chgnet+mace+orb": {
+      "tp": 75,
+      "fp": 3,
+      "fn": 19,
+      "tn": 31,
+      "precision": 0.9615384615384616,
+      "recall": 0.7978723404255319,
+      "fpr": 0.08823529411764706
+     },
+     "chgnet+mace+sevenn": {
+      "tp": 77,
+      "fp": 7,
+      "fn": 17,
+      "tn": 27,
+      "precision": 0.9166666666666666,
+      "recall": 0.8191489361702128,
+      "fpr": 0.20588235294117646
+     },
+     "chgnet+mattersim+orb": {
+      "tp": 73,
+      "fp": 3,
+      "fn": 21,
+      "tn": 31,
+      "precision": 0.9605263157894737,
+      "recall": 0.776595744680851,
+      "fpr": 0.08823529411764706
+     },
+     "chgnet+mattersim+sevenn": {
+      "tp": 73,
+      "fp": 5,
+      "fn": 21,
+      "tn": 29,
+      "precision": 0.9358974358974359,
+      "recall": 0.776595744680851,
+      "fpr": 0.14705882352941177
+     },
+     "chgnet+orb+sevenn": {
+      "tp": 73,
+      "fp": 3,
+      "fn": 21,
+      "tn": 31,
+      "precision": 0.9605263157894737,
+      "recall": 0.776595744680851,
+      "fpr": 0.08823529411764706
+     },
+     "mace+mattersim+orb": {
+      "tp": 75,
+      "fp": 3,
+      "fn": 19,
+      "tn": 31,
+      "precision": 0.9615384615384616,
+      "recall": 0.7978723404255319,
+      "fpr": 0.08823529411764706
+     },
+     "mace+mattersim+sevenn": {
+      "tp": 76,
+      "fp": 5,
+      "fn": 18,
+      "tn": 29,
+      "precision": 0.9382716049382716,
+      "recall": 0.8085106382978723,
+      "fpr": 0.14705882352941177
+     },
+     "mace+orb+sevenn": {
+      "tp": 76,
+      "fp": 3,
+      "fn": 18,
+      "tn": 31,
+      "precision": 0.9620253164556962,
+      "recall": 0.8085106382978723,
+      "fpr": 0.08823529411764706
+     },
+     "mattersim+orb+sevenn": {
+      "tp": 73,
+      "fp": 4,
+      "fn": 21,
+      "tn": 30,
+      "precision": 0.948051948051948,
+      "recall": 0.776595744680851,
+      "fpr": 0.11764705882352941
+     }
+    }
+   },
+   "4": {
+    "n_committees": 5,
+    "precision": 0.9553871685450632,
+    "recall": 0.7723404255319148,
+    "fpr": 0.1,
+    "members": {
+     "chgnet+mace+mattersim+orb": {
+      "tp": 73,
+      "fp": 3,
+      "fn": 21,
+      "tn": 31,
+      "precision": 0.9605263157894737,
+      "recall": 0.776595744680851,
+      "fpr": 0.08823529411764706
+     },
+     "chgnet+mace+mattersim+sevenn": {
+      "tp": 73,
+      "fp": 5,
+      "fn": 21,
+      "tn": 29,
+      "precision": 0.9358974358974359,
+      "recall": 0.776595744680851,
+      "fpr": 0.14705882352941177
+     },
+     "chgnet+mace+orb+sevenn": {
+      "tp": 73,
+      "fp": 3,
+      "fn": 21,
+      "tn": 31,
+      "precision": 0.9605263157894737,
+      "recall": 0.776595744680851,
+      "fpr": 0.08823529411764706
+     },
+     "chgnet+mattersim+orb+sevenn": {
+      "tp": 71,
+      "fp": 3,
+      "fn": 23,
+      "tn": 31,
+      "precision": 0.9594594594594594,
+      "recall": 0.7553191489361702,
+      "fpr": 0.08823529411764706
+     },
+     "mace+mattersim+orb+sevenn": {
+      "tp": 73,
+      "fp": 3,
+      "fn": 21,
+      "tn": 31,
+      "precision": 0.9605263157894737,
+      "recall": 0.776595744680851,
+      "fpr": 0.08823529411764706
+     }
+    }
+   },
+   "5": {
+    "n_committees": 1,
+    "precision": 0.9594594594594594,
+    "recall": 0.7553191489361702,
+    "fpr": 0.08823529411764706,
+    "members": {
+     "chgnet+mace+mattersim+orb+sevenn": {
+      "tp": 71,
+      "fp": 3,
+      "fn": 23,
+      "tn": 31,
+      "precision": 0.9594594594594594,
+      "recall": 0.7553191489361702,
+      "fpr": 0.08823529411764706
+     }
+    }
+   }
+  },
+  "fpr_if_independent": 0.0034165412432378755,
+  "fpr_reduction": 0.24658552263184266,
+  "fpr_reduction_ci95": [
+   0.16129032258064516,
+   0.3407516339869282
+  ]
+ },
+ "matbench-mp-gap-v1 :: band_gap_window": {
+  "kind": "dft",
+  "target": "pv-absorber-v1",
+  "window": [
+   0.7,
+   1.7
+  ],
+  "n": 21223,
+  "n_true": 2701,
+  "by_size": {
+   "1": {
+    "n_committees": 5,
+    "precision": 0.6609828063292924,
+    "recall": 0.6873750462791559,
+    "fpr": 0.051074398013173525,
+    "members": {
+     "chgnet": {
+      "tp": 1536,
+      "fp": 1082,
+      "fn": 1165,
+      "tn": 17440,
+      "precision": 0.586707410236822,
+      "recall": 0.5686782673084043,
+      "fpr": 0.05841701760069107
+     },
+     "mace": {
+      "tp": 1786,
+      "fp": 989,
+      "fn": 915,
+      "tn": 17533,
+      "precision": 0.6436036036036036,
+      "recall": 0.6612365790447983,
+      "fpr": 0.053395961559226865
+     },
+     "mattersim": {
+      "tp": 1932,
+      "fp": 980,
+      "fn": 769,
+      "tn": 17542,
+      "precision": 0.6634615384615384,
+      "recall": 0.7152906330988523,
+      "fpr": 0.05291005291005291
+     },
+     "orb": {
+      "tp": 2096,
+      "fp": 806,
+      "fn": 605,
+      "tn": 17716,
+      "precision": 0.7222605099931082,
+      "recall": 0.7760088855979267,
+      "fpr": 0.043515819026023105
+     },
+     "sevenn": {
+      "tp": 1933,
+      "fp": 873,
+      "fn": 768,
+      "tn": 17649,
+      "precision": 0.6888809693513899,
+      "recall": 0.7156608663457978,
+      "fpr": 0.047133138969873666
+     }
+    }
+   },
+   "2": {
+    "n_committees": 10,
+    "precision": 0.7638832519276998,
+    "recall": 0.5587930396149574,
+    "fpr": 0.025062088327394448,
+    "members": {
+     "chgnet+mace": {
+      "tp": 1301,
+      "fp": 525,
+      "fn": 1400,
+      "tn": 17997,
+      "precision": 0.712486308871851,
+      "recall": 0.481673454276194,
+      "fpr": 0.02834467120181406
+     },
+     "chgnet+mattersim": {
+      "tp": 1346,
+      "fp": 497,
+      "fn": 1355,
+      "tn": 18025,
+      "precision": 0.7303309820944113,
+      "recall": 0.4983339503887449,
+      "fpr": 0.026832955404383976
+     },
+     "chgnet+orb": {
+      "tp": 1375,
+      "fp": 380,
+      "fn": 1326,
+      "tn": 18142,
+      "precision": 0.7834757834757835,
+      "recall": 0.5090707145501666,
+      "fpr": 0.020516142965122556
+     },
+     "chgnet+sevenn": {
+      "tp": 1307,
+      "fp": 393,
+      "fn": 1394,
+      "tn": 18129,
+      "precision": 0.7688235294117647,
+      "recall": 0.48389485375786745,
+      "fpr": 0.02121801101392938
+     },
+     "mace+mattersim": {
+      "tp": 1547,
+      "fp": 520,
+      "fn": 1154,
+      "tn": 18002,
+      "precision": 0.7484276729559748,
+      "recall": 0.5727508330248057,
+      "fpr": 0.028074721952272973
+     },
+     "mace+orb": {
+      "tp": 1605,
+      "fp": 453,
+      "fn": 1096,
+      "tn": 18069,
+      "precision": 0.7798833819241983,
+      "recall": 0.594224361347649,
+      "fpr": 0.024457402008422415
+     },
+     "mace+sevenn": {
+      "tp": 1531,
+      "fp": 477,
+      "fn": 1170,
+      "tn": 18045,
+      "precision": 0.7624501992031872,
+      "recall": 0.5668271010736764,
+      "fpr": 0.02575315840621963
+     },
+     "mattersim+orb": {
+      "tp": 1727,
+      "fp": 487,
+      "fn": 974,
+      "tn": 18035,
+      "precision": 0.7800361336946703,
+      "recall": 0.6393928174750092,
+      "fpr": 0.026293056905301804
+     },
+     "mattersim+sevenn": {
+      "tp": 1631,
+      "fp": 483,
+      "fn": 1070,
+      "tn": 18039,
+      "precision": 0.7715231788079471,
+      "recall": 0.603850425768234,
+      "fpr": 0.026077097505668934
+     },
+     "orb+sevenn": {
+      "tp": 1723,
+      "fp": 427,
+      "fn": 978,
+      "tn": 18095,
+      "precision": 0.8013953488372093,
+      "recall": 0.6379118844872269,
+      "fpr": 0.02305366591080877
+     }
+    }
+   },
+   "3": {
+    "n_committees": 10,
+    "precision": 0.8105809038711067,
+    "recall": 0.48178452425027773,
+    "fpr": 0.01638591944714394,
+    "members": {
+     "chgnet+mace+mattersim": {
+      "tp": 1196,
+      "fp": 341,
+      "fn": 1505,
+      "tn": 18181,
+      "precision": 0.7781392322706572,
+      "recall": 0.44279896334690855,
+      "fpr": 0.018410538818702082
+     },
+     "chgnet+mace+orb": {
+      "tp": 1212,
+      "fp": 283,
+      "fn": 1489,
+      "tn": 18239,
+      "precision": 0.8107023411371237,
+      "recall": 0.44872269529803777,
+      "fpr": 0.015279127524025483
+     },
+     "chgnet+mace+sevenn": {
+      "tp": 1172,
+      "fp": 292,
+      "fn": 1529,
+      "tn": 18230,
+      "precision": 0.8005464480874317,
+      "recall": 0.43391336542021475,
+      "fpr": 0.015765036173199437
+     },
+     "chgnet+mattersim+orb": {
+      "tp": 1249,
+      "fp": 296,
+      "fn": 1452,
+      "tn": 18226,
+      "precision": 0.8084142394822007,
+      "recall": 0.46242132543502407,
+      "fpr": 0.015980995572832307
+     },
+     "chgnet+mattersim+sevenn": {
+      "tp": 1201,
+      "fp": 289,
+      "fn": 1500,
+      "tn": 18233,
+      "precision": 0.8060402684563759,
+      "recall": 0.4446501295816364,
+      "fpr": 0.015603066623474786
+     },
+     "chgnet+orb+sevenn": {
+      "tp": 1219,
+      "fp": 237,
+      "fn": 1482,
+      "tn": 18285,
+      "precision": 0.8372252747252747,
+      "recall": 0.4513143280266568,
+      "fpr": 0.01279559442824749
+     },
+     "mace+mattersim+orb": {
+      "tp": 1436,
+      "fp": 334,
+      "fn": 1265,
+      "tn": 18188,
+      "precision": 0.8112994350282486,
+      "recall": 0.5316549426138467,
+      "fpr": 0.018032609869344563
+     },
+     "mace+mattersim+sevenn": {
+      "tp": 1386,
+      "fp": 344,
+      "fn": 1315,
+      "tn": 18178,
+      "precision": 0.8011560693641618,
+      "recall": 0.513143280266568,
+      "fpr": 0.018572508368426735
+     },
+     "mace+orb+sevenn": {
+      "tp": 1429,
+      "fp": 303,
+      "fn": 1272,
+      "tn": 18219,
+      "precision": 0.8250577367205543,
+      "recall": 0.5290633098852277,
+      "fpr": 0.01635892452218983
+     },
+     "mattersim+orb+sevenn": {
+      "tp": 1513,
+      "fp": 316,
+      "fn": 1188,
+      "tn": 18206,
+      "precision": 0.8272279934390377,
+      "recall": 0.5601629026286561,
+      "fpr": 0.01706079257099665
+     }
+    }
+   },
+   "4": {
+    "n_committees": 5,
+    "precision": 0.8375591625596336,
+    "recall": 0.42850796001480934,
+    "fpr": 0.012115322319403952,
+    "members": {
+     "chgnet+mace+mattersim+orb": {
+      "tp": 1128,
+      "fp": 236,
+      "fn": 1573,
+      "tn": 18286,
+      "precision": 0.8269794721407625,
+      "recall": 0.4176231025546094,
+      "fpr": 0.012741604578339272
+     },
+     "chgnet+mace+mattersim+sevenn": {
+      "tp": 1098,
+      "fp": 233,
+      "fn": 1603,
+      "tn": 18289,
+      "precision": 0.8249436513899324,
+      "recall": 0.40651610514624215,
+      "fpr": 0.01257963502861462
+     },
+     "chgnet+mace+orb+sevenn": {
+      "tp": 1110,
+      "fp": 198,
+      "fn": 1591,
+      "tn": 18324,
+      "precision": 0.8486238532110092,
+      "recall": 0.410958904109589,
+      "fpr": 0.010689990281827016
+     },
+     "chgnet+mattersim+orb+sevenn": {
+      "tp": 1140,
+      "fp": 207,
+      "fn": 1561,
+      "tn": 18315,
+      "precision": 0.8463251670378619,
+      "recall": 0.4220659015179563,
+      "fpr": 0.011175898931000973
+     },
+     "mace+mattersim+orb+sevenn": {
+      "tp": 1311,
+      "fp": 248,
+      "fn": 1390,
+      "tn": 18274,
+      "precision": 0.8409236690186017,
+      "recall": 0.48537578674564974,
+      "fpr": 0.01338948277723788
+     }
+    }
+   },
+   "5": {
+    "n_committees": 1,
+    "precision": 0.8550488599348535,
+    "recall": 0.3887449092928545,
+    "fpr": 0.009610193283662671,
+    "members": {
+     "chgnet+mace+mattersim+orb+sevenn": {
+      "tp": 1050,
+      "fp": 178,
+      "fn": 1651,
+      "tn": 18344,
+      "precision": 0.8550488599348535,
+      "recall": 0.3887449092928545,
+      "fpr": 0.009610193283662671
+     }
+    }
+   }
+  },
+  "fpr_if_independent": 3.3850065566937945e-07,
+  "fpr_reduction": 0.04149252078246896,
+  "fpr_reduction_ci95": [
+   0.039450746882741465,
+   0.04341468848181005
+  ]
+ },
+ "mp-dfpt-permittivity-v1 :: high_permittivity": {
+  "kind": "dft",
+  "target": "dielectric-capacitor-v1",
+  "window": [
+   1.176,
+   null
+  ],
+  "n": 1457,
+  "n_true": 510,
+  "by_size": {
+   "1": {
+    "n_committees": 5,
+    "precision": 0.8804401148053966,
+    "recall": 0.823921568627451,
+    "fpr": 0.0604012671594509,
+    "members": {
+     "chgnet": {
+      "tp": 413,
+      "fp": 56,
+      "fn": 97,
+      "tn": 891,
+      "precision": 0.8805970149253731,
+      "recall": 0.8098039215686275,
+      "fpr": 0.059134107708553325
+     },
+     "mace": {
+      "tp": 413,
+      "fp": 47,
+      "fn": 97,
+      "tn": 900,
+      "precision": 0.8978260869565218,
+      "recall": 0.8098039215686275,
+      "fpr": 0.04963041182682154
+     },
+     "mattersim": {
+      "tp": 435,
+      "fp": 66,
+      "fn": 75,
+      "tn": 881,
+      "precision": 0.8682634730538922,
+      "recall": 0.8529411764705882,
+      "fpr": 0.06969376979936642
+     },
+     "orb": {
+      "tp": 428,
+      "fp": 60,
+      "fn": 82,
+      "tn": 887,
+      "precision": 0.8770491803278688,
+      "recall": 0.8392156862745098,
+      "fpr": 0.06335797254487856
+     },
+     "sevenn": {
+      "tp": 412,
+      "fp": 57,
+      "fn": 98,
+      "tn": 890,
+      "precision": 0.8784648187633263,
+      "recall": 0.807843137254902,
+      "fpr": 0.06019007391763464
+     }
+    }
+   },
+   "2": {
+    "n_committees": 10,
+    "precision": 0.9315807471802069,
+    "recall": 0.7652941176470588,
+    "fpr": 0.03041182682154171,
+    "members": {
+     "chgnet+mace": {
+      "tp": 387,
+      "fp": 24,
+      "fn": 123,
+      "tn": 923,
+      "precision": 0.9416058394160584,
+      "recall": 0.7588235294117647,
+      "fpr": 0.025343189017951427
+     },
+     "chgnet+mattersim": {
+      "tp": 398,
+      "fp": 33,
+      "fn": 112,
+      "tn": 914,
+      "precision": 0.9234338747099768,
+      "recall": 0.7803921568627451,
+      "fpr": 0.03484688489968321
+     },
+     "chgnet+orb": {
+      "tp": 389,
+      "fp": 27,
+      "fn": 121,
+      "tn": 920,
+      "precision": 0.9350961538461539,
+      "recall": 0.7627450980392156,
+      "fpr": 0.028511087645195353
+     },
+     "chgnet+sevenn": {
+      "tp": 379,
+      "fp": 27,
+      "fn": 131,
+      "tn": 920,
+      "precision": 0.9334975369458128,
+      "recall": 0.7431372549019608,
+      "fpr": 0.028511087645195353
+     },
+     "mace+mattersim": {
+      "tp": 396,
+      "fp": 29,
+      "fn": 114,
+      "tn": 918,
+      "precision": 0.9317647058823529,
+      "recall": 0.7764705882352941,
+      "fpr": 0.030623020063357972
+     },
+     "mace+orb": {
+      "tp": 387,
+      "fp": 25,
+      "fn": 123,
+      "tn": 922,
+      "precision": 0.9393203883495146,
+      "recall": 0.7588235294117647,
+      "fpr": 0.026399155227032733
+     },
+     "mace+sevenn": {
+      "tp": 378,
+      "fp": 23,
+      "fn": 132,
+      "tn": 924,
+      "precision": 0.942643391521197,
+      "recall": 0.7411764705882353,
+      "fpr": 0.024287222808870117
+     },
+     "mattersim+orb": {
+      "tp": 408,
+      "fp": 42,
+      "fn": 102,
+      "tn": 905,
+      "precision": 0.9066666666666666,
+      "recall": 0.8,
+      "fpr": 0.044350580781414996
+     },
+     "mattersim+sevenn": {
+      "tp": 395,
+      "fp": 30,
+      "fn": 115,
+      "tn": 917,
+      "precision": 0.9294117647058824,
+      "recall": 0.7745098039215687,
+      "fpr": 0.03167898627243928
+     },
+     "orb+sevenn": {
+      "tp": 386,
+      "fp": 28,
+      "fn": 124,
+      "tn": 919,
+      "precision": 0.9323671497584541,
+      "recall": 0.7568627450980392,
+      "fpr": 0.029567053854276663
+     }
+    }
+   },
+   "3": {
+    "n_committees": 10,
+    "precision": 0.95247697073622,
+    "recall": 0.7294117647058824,
+    "fpr": 0.019640971488912355,
+    "members": {
+     "chgnet+mace+mattersim": {
+      "tp": 377,
+      "fp": 19,
+      "fn": 133,
+      "tn": 928,
+      "precision": 0.952020202020202,
+      "recall": 0.7392156862745098,
+      "fpr": 0.02006335797254488
+     },
+     "chgnet+mace+orb": {
+      "tp": 371,
+      "fp": 16,
+      "fn": 139,
+      "tn": 931,
+      "precision": 0.958656330749354,
+      "recall": 0.7274509803921568,
+      "fpr": 0.01689545934530095
+     },
+     "chgnet+mace+sevenn": {
+      "tp": 364,
+      "fp": 14,
+      "fn": 146,
+      "tn": 933,
+      "precision": 0.9629629629629629,
+      "recall": 0.7137254901960784,
+      "fpr": 0.014783526927138331
+     },
+     "chgnet+mattersim+orb": {
+      "tp": 382,
+      "fp": 22,
+      "fn": 128,
+      "tn": 925,
+      "precision": 0.9455445544554455,
+      "recall": 0.7490196078431373,
+      "fpr": 0.023231256599788808
+     },
+     "chgnet+mattersim+sevenn": {
+      "tp": 371,
+      "fp": 20,
+      "fn": 139,
+      "tn": 927,
+      "precision": 0.948849104859335,
+      "recall": 0.7274509803921568,
+      "fpr": 0.021119324181626188
+     },
+     "chgnet+orb+sevenn": {
+      "tp": 365,
+      "fp": 17,
+      "fn": 145,
+      "tn": 930,
+      "precision": 0.9554973821989529,
+      "recall": 0.7156862745098039,
+      "fpr": 0.01795142555438226
+     },
+     "mace+mattersim+orb": {
+      "tp": 380,
+      "fp": 21,
+      "fn": 130,
+      "tn": 926,
+      "precision": 0.9476309226932669,
+      "recall": 0.7450980392156863,
+      "fpr": 0.022175290390707498
+     },
+     "mace+mattersim+sevenn": {
+      "tp": 370,
+      "fp": 18,
+      "fn": 140,
+      "tn": 929,
+      "precision": 0.9536082474226805,
+      "recall": 0.7254901960784313,
+      "fpr": 0.01900739176346357
+     },
+     "mace+orb+sevenn": {
+      "tp": 362,
+      "fp": 18,
+      "fn": 148,
+      "tn": 929,
+      "precision": 0.9526315789473684,
+      "recall": 0.7098039215686275,
+      "fpr": 0.01900739176346357
+     },
+     "mattersim+orb+sevenn": {
+      "tp": 378,
+      "fp": 21,
+      "fn": 132,
+      "tn": 926,
+      "precision": 0.9473684210526315,
+      "recall": 0.7411764705882353,
+      "fpr": 0.022175290390707498
+     }
+    }
+   },
+   "4": {
+    "n_committees": 5,
+    "precision": 0.9635169674325468,
+    "recall": 0.7039215686274509,
+    "fpr": 0.014361140443505806,
+    "members": {
+     "chgnet+mace+mattersim+orb": {
+      "tp": 366,
+      "fp": 14,
+      "fn": 144,
+      "tn": 933,
+      "precision": 0.9631578947368421,
+      "recall": 0.7176470588235294,
+      "fpr": 0.014783526927138331
+     },
+     "chgnet+mace+mattersim+sevenn": {
+      "tp": 358,
+      "fp": 13,
+      "fn": 152,
+      "tn": 934,
+      "precision": 0.9649595687331537,
+      "recall": 0.7019607843137254,
+      "fpr": 0.013727560718057022
+     },
+     "chgnet+mace+orb+sevenn": {
+      "tp": 353,
+      "fp": 12,
+      "fn": 157,
+      "tn": 935,
+      "precision": 0.9671232876712329,
+      "recall": 0.692156862745098,
+      "fpr": 0.012671594508975714
+     },
+     "chgnet+mattersim+orb+sevenn": {
+      "tp": 361,
+      "fp": 14,
+      "fn": 149,
+      "tn": 933,
+      "precision": 0.9626666666666667,
+      "recall": 0.707843137254902,
+      "fpr": 0.014783526927138331
+     },
+     "mace+mattersim+orb+sevenn": {
+      "tp": 357,
+      "fp": 15,
+      "fn": 153,
+      "tn": 932,
+      "precision": 0.9596774193548387,
+      "recall": 0.7,
+      "fpr": 0.01583949313621964
+     }
+    }
+   },
+   "5": {
+    "n_committees": 1,
+    "precision": 0.9694444444444444,
+    "recall": 0.6843137254901961,
+    "fpr": 0.011615628299894404,
+    "members": {
+     "chgnet+mace+mattersim+orb+sevenn": {
+      "tp": 349,
+      "fp": 11,
+      "fn": 161,
+      "tn": 936,
+      "precision": 0.9694444444444444,
+      "recall": 0.6843137254901961,
+      "fpr": 0.011615628299894404
+     }
+    }
+   }
+  },
+  "fpr_if_independent": 7.800205266414069e-07,
+  "fpr_reduction": 0.04882930439685583,
+  "fpr_reduction_ci95": [
+   0.039649194563302285,
+   0.05864211947798944
+  ]
+ },
+ "na-voltage-exp-v1 :: voltage_window": {
+  "kind": "experimental",
+  "target": "na-cathode-v1",
+  "window": [
+   2.8,
+   4.3
+  ],
+  "n": 6,
+  "n_true": 5,
+  "by_size": {
+   "1": {
+    "n_committees": 5,
+    "precision": 0.8266666666666668,
+    "recall": 0.96,
+    "fpr": 1.0,
+    "members": {
+     "chgnet": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "tn": 0,
+      "precision": 0.8,
+      "recall": 0.8,
+      "fpr": 1.0
+     },
+     "mace": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "fpr": 1.0
+     },
+     "mattersim": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "fpr": 1.0
+     },
+     "orb": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "fpr": 1.0
+     },
+     "sevenn": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "fpr": 1.0
+     }
+    }
+   },
+   "2": {
+    "n_committees": 10,
+    "precision": 0.82,
+    "recall": 0.9199999999999999,
+    "fpr": 1.0,
+    "members": {
+     "chgnet+mace": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "tn": 0,
+      "precision": 0.8,
+      "recall": 0.8,
+      "fpr": 1.0
+     },
+     "chgnet+mattersim": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "tn": 0,
+      "precision": 0.8,
+      "recall": 0.8,
+      "fpr": 1.0
+     },
+     "chgnet+orb": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "tn": 0,
+      "precision": 0.8,
+      "recall": 0.8,
+      "fpr": 1.0
+     },
+     "chgnet+sevenn": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "tn": 0,
+      "precision": 0.8,
+      "recall": 0.8,
+      "fpr": 1.0
+     },
+     "mace+mattersim": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "fpr": 1.0
+     },
+     "mace+orb": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "fpr": 1.0
+     },
+     "mace+sevenn": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "fpr": 1.0
+     },
+     "mattersim+orb": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "fpr": 1.0
+     },
+     "mattersim+sevenn": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "fpr": 1.0
+     },
+     "orb+sevenn": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "fpr": 1.0
+     }
+    }
+   },
+   "3": {
+    "n_committees": 10,
+    "precision": 0.8133333333333332,
+    "recall": 0.8800000000000001,
+    "fpr": 1.0,
+    "members": {
+     "chgnet+mace+mattersim": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "tn": 0,
+      "precision": 0.8,
+      "recall": 0.8,
+      "fpr": 1.0
+     },
+     "chgnet+mace+orb": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "tn": 0,
+      "precision": 0.8,
+      "recall": 0.8,
+      "fpr": 1.0
+     },
+     "chgnet+mace+sevenn": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "tn": 0,
+      "precision": 0.8,
+      "recall": 0.8,
+      "fpr": 1.0
+     },
+     "chgnet+mattersim+orb": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "tn": 0,
+      "precision": 0.8,
+      "recall": 0.8,
+      "fpr": 1.0
+     },
+     "chgnet+mattersim+sevenn": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "tn": 0,
+      "precision": 0.8,
+      "recall": 0.8,
+      "fpr": 1.0
+     },
+     "chgnet+orb+sevenn": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "tn": 0,
+      "precision": 0.8,
+      "recall": 0.8,
+      "fpr": 1.0
+     },
+     "mace+mattersim+orb": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "fpr": 1.0
+     },
+     "mace+mattersim+sevenn": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "fpr": 1.0
+     },
+     "mace+orb+sevenn": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "fpr": 1.0
+     },
+     "mattersim+orb+sevenn": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "fpr": 1.0
+     }
+    }
+   },
+   "4": {
+    "n_committees": 5,
+    "precision": 0.8066666666666666,
+    "recall": 0.8400000000000001,
+    "fpr": 1.0,
+    "members": {
+     "chgnet+mace+mattersim+orb": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "tn": 0,
+      "precision": 0.8,
+      "recall": 0.8,
+      "fpr": 1.0
+     },
+     "chgnet+mace+mattersim+sevenn": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "tn": 0,
+      "precision": 0.8,
+      "recall": 0.8,
+      "fpr": 1.0
+     },
+     "chgnet+mace+orb+sevenn": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "tn": 0,
+      "precision": 0.8,
+      "recall": 0.8,
+      "fpr": 1.0
+     },
+     "chgnet+mattersim+orb+sevenn": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "tn": 0,
+      "precision": 0.8,
+      "recall": 0.8,
+      "fpr": 1.0
+     },
+     "mace+mattersim+orb+sevenn": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "fpr": 1.0
+     }
+    }
+   },
+   "5": {
+    "n_committees": 1,
+    "precision": 0.8,
+    "recall": 0.8,
+    "fpr": 1.0,
+    "members": {
+     "chgnet+mace+mattersim+orb+sevenn": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "tn": 0,
+      "precision": 0.8,
+      "recall": 0.8,
+      "fpr": 1.0
+     }
+    }
+   }
+  },
+  "fpr_if_independent": 1.0,
+  "fpr_reduction": 0.0,
+  "fpr_reduction_ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "smidt-double-well-v1 :: double_well": {
+  "kind": "dft",
+  "target": "pb-free-ferroelectric-v1",
+  "window": [
+   2.0,
+   60.0
+  ],
+  "n": 45,
+  "n_true": 32,
+  "by_size": {
+   "1": {
+    "n_committees": 5,
+    "precision": 0.9098713444097204,
+    "recall": 0.8125,
+    "fpr": 0.2,
+    "members": {
+     "chgnet": {
+      "tp": 26,
+      "fp": 2,
+      "fn": 6,
+      "tn": 11,
+      "precision": 0.9285714285714286,
+      "recall": 0.8125,
+      "fpr": 0.15384615384615385
+     },
+     "mace": {
+      "tp": 25,
+      "fp": 2,
+      "fn": 7,
+      "tn": 11,
+      "precision": 0.9259259259259259,
+      "recall": 0.78125,
+      "fpr": 0.15384615384615385
+     },
+     "mattersim": {
+      "tp": 25,
+      "fp": 3,
+      "fn": 7,
+      "tn": 10,
+      "precision": 0.8928571428571429,
+      "recall": 0.78125,
+      "fpr": 0.23076923076923078
+     },
+     "orb": {
+      "tp": 27,
+      "fp": 4,
+      "fn": 5,
+      "tn": 9,
+      "precision": 0.8709677419354839,
+      "recall": 0.84375,
+      "fpr": 0.3076923076923077
+     },
+     "sevenn": {
+      "tp": 27,
+      "fp": 2,
+      "fn": 5,
+      "tn": 11,
+      "precision": 0.9310344827586207,
+      "recall": 0.84375,
+      "fpr": 0.15384615384615385
+     }
+    }
+   },
+   "2": {
+    "n_committees": 10,
+    "precision": 0.9411481481481483,
+    "recall": 0.740625,
+    "fpr": 0.11538461538461538,
+    "members": {
+     "chgnet+mace": {
+      "tp": 23,
+      "fp": 1,
+      "fn": 9,
+      "tn": 12,
+      "precision": 0.9583333333333334,
+      "recall": 0.71875,
+      "fpr": 0.07692307692307693
+     },
+     "chgnet+mattersim": {
+      "tp": 23,
+      "fp": 1,
+      "fn": 9,
+      "tn": 12,
+      "precision": 0.9583333333333334,
+      "recall": 0.71875,
+      "fpr": 0.07692307692307693
+     },
+     "chgnet+orb": {
+      "tp": 24,
+      "fp": 1,
+      "fn": 8,
+      "tn": 12,
+      "precision": 0.96,
+      "recall": 0.75,
+      "fpr": 0.07692307692307693
+     },
+     "chgnet+sevenn": {
+      "tp": 24,
+      "fp": 1,
+      "fn": 8,
+      "tn": 12,
+      "precision": 0.96,
+      "recall": 0.75,
+      "fpr": 0.07692307692307693
+     },
+     "mace+mattersim": {
+      "tp": 23,
+      "fp": 2,
+      "fn": 9,
+      "tn": 11,
+      "precision": 0.92,
+      "recall": 0.71875,
+      "fpr": 0.15384615384615385
+     },
+     "mace+orb": {
+      "tp": 23,
+      "fp": 2,
+      "fn": 9,
+      "tn": 11,
+      "precision": 0.92,
+      "recall": 0.71875,
+      "fpr": 0.15384615384615385
+     },
+     "mace+sevenn": {
+      "tp": 24,
+      "fp": 1,
+      "fn": 8,
+      "tn": 12,
+      "precision": 0.96,
+      "recall": 0.75,
+      "fpr": 0.07692307692307693
+     },
+     "mattersim+orb": {
+      "tp": 24,
+      "fp": 3,
+      "fn": 8,
+      "tn": 10,
+      "precision": 0.8888888888888888,
+      "recall": 0.75,
+      "fpr": 0.23076923076923078
+     },
+     "mattersim+sevenn": {
+      "tp": 24,
+      "fp": 1,
+      "fn": 8,
+      "tn": 12,
+      "precision": 0.96,
+      "recall": 0.75,
+      "fpr": 0.07692307692307693
+     },
+     "orb+sevenn": {
+      "tp": 25,
+      "fp": 2,
+      "fn": 7,
+      "tn": 11,
+      "precision": 0.9259259259259259,
+      "recall": 0.78125,
+      "fpr": 0.15384615384615385
+     }
+    }
+   },
+   "3": {
+    "n_committees": 10,
+    "precision": 0.9528820816864296,
+    "recall": 0.69375,
+    "fpr": 0.0846153846153846,
+    "members": {
+     "chgnet+mace+mattersim": {
+      "tp": 21,
+      "fp": 1,
+      "fn": 11,
+      "tn": 12,
+      "precision": 0.9545454545454546,
+      "recall": 0.65625,
+      "fpr": 0.07692307692307693
+     },
+     "chgnet+mace+orb": {
+      "tp": 22,
+      "fp": 1,
+      "fn": 10,
+      "tn": 12,
+      "precision": 0.9565217391304348,
+      "recall": 0.6875,
+      "fpr": 0.07692307692307693
+     },
+     "chgnet+mace+sevenn": {
+      "tp": 22,
+      "fp": 1,
+      "fn": 10,
+      "tn": 12,
+      "precision": 0.9565217391304348,
+      "recall": 0.6875,
+      "fpr": 0.07692307692307693
+     },
+     "chgnet+mattersim+orb": {
+      "tp": 23,
+      "fp": 1,
+      "fn": 9,
+      "tn": 12,
+      "precision": 0.9583333333333334,
+      "recall": 0.71875,
+      "fpr": 0.07692307692307693
+     },
+     "chgnet+mattersim+sevenn": {
+      "tp": 22,
+      "fp": 1,
+      "fn": 10,
+      "tn": 12,
+      "precision": 0.9565217391304348,
+      "recall": 0.6875,
+      "fpr": 0.07692307692307693
+     },
+     "chgnet+orb+sevenn": {
+      "tp": 23,
+      "fp": 1,
+      "fn": 9,
+      "tn": 12,
+      "precision": 0.9583333333333334,
+      "recall": 0.71875,
+      "fpr": 0.07692307692307693
+     },
+     "mace+mattersim+orb": {
+      "tp": 22,
+      "fp": 2,
+      "fn": 10,
+      "tn": 11,
+      "precision": 0.9166666666666666,
+      "recall": 0.6875,
+      "fpr": 0.15384615384615385
+     },
+     "mace+mattersim+sevenn": {
+      "tp": 22,
+      "fp": 1,
+      "fn": 10,
+      "tn": 12,
+      "precision": 0.9565217391304348,
+      "recall": 0.6875,
+      "fpr": 0.07692307692307693
+     },
+     "mace+orb+sevenn": {
+      "tp": 22,
+      "fp": 1,
+      "fn": 10,
+      "tn": 12,
+      "precision": 0.9565217391304348,
+      "recall": 0.6875,
+      "fpr": 0.07692307692307693
+     },
+     "mattersim+orb+sevenn": {
+      "tp": 23,
+      "fp": 1,
+      "fn": 9,
+      "tn": 12,
+      "precision": 0.9583333333333334,
+      "recall": 0.71875,
+      "fpr": 0.07692307692307693
+     }
+    }
+   },
+   "4": {
+    "n_committees": 5,
+    "precision": 0.9545078110295503,
+    "recall": 0.65625,
+    "fpr": 0.07692307692307693,
+    "members": {
+     "chgnet+mace+mattersim+orb": {
+      "tp": 21,
+      "fp": 1,
+      "fn": 11,
+      "tn": 12,
+      "precision": 0.9545454545454546,
+      "recall": 0.65625,
+      "fpr": 0.07692307692307693
+     },
+     "chgnet+mace+mattersim+sevenn": {
+      "tp": 20,
+      "fp": 1,
+      "fn": 12,
+      "tn": 12,
+      "precision": 0.9523809523809523,
+      "recall": 0.625,
+      "fpr": 0.07692307692307693
+     },
+     "chgnet+mace+orb+sevenn": {
+      "tp": 21,
+      "fp": 1,
+      "fn": 11,
+      "tn": 12,
+      "precision": 0.9545454545454546,
+      "recall": 0.65625,
+      "fpr": 0.07692307692307693
+     },
+     "chgnet+mattersim+orb+sevenn": {
+      "tp": 22,
+      "fp": 1,
+      "fn": 10,
+      "tn": 12,
+      "precision": 0.9565217391304348,
+      "recall": 0.6875,
+      "fpr": 0.07692307692307693
+     },
+     "mace+mattersim+orb+sevenn": {
+      "tp": 21,
+      "fp": 1,
+      "fn": 11,
+      "tn": 12,
+      "precision": 0.9545454545454546,
+      "recall": 0.65625,
+      "fpr": 0.07692307692307693
+     }
+    }
+   },
+   "5": {
+    "n_committees": 1,
+    "precision": 0.9523809523809523,
+    "recall": 0.625,
+    "fpr": 0.07692307692307693,
+    "members": {
+     "chgnet+mace+mattersim+orb+sevenn": {
+      "tp": 20,
+      "fp": 1,
+      "fn": 12,
+      "tn": 12,
+      "precision": 0.9523809523809523,
+      "recall": 0.625,
+      "fpr": 0.07692307692307693
+     }
+    }
+   }
+  },
+  "fpr_if_independent": 0.0002585559113691883,
+  "fpr_reduction": 0.11960891553018556,
+  "fpr_reduction_ci95": [
+   0.018181818181818184,
+   0.25
+  ]
+ },
+ "smidt-polarization-v1 :: polarization": {
+  "kind": "dft",
+  "target": "pb-free-ferroelectric-v1",
+  "window": [
+   10.0,
+   null
+  ],
+  "n": 45,
+  "n_true": 31,
+  "by_size": {
+   "1": {
+    "n_committees": 5,
+    "precision": 0.9719029374201789,
+    "recall": 0.8903225806451612,
+    "fpr": 0.05714285714285714,
+    "members": {
+     "chgnet": {
+      "tp": 28,
+      "fp": 1,
+      "fn": 3,
+      "tn": 13,
+      "precision": 0.9655172413793104,
+      "recall": 0.9032258064516129,
+      "fpr": 0.07142857142857142
+     },
+     "mace": {
+      "tp": 26,
+      "fp": 1,
+      "fn": 5,
+      "tn": 13,
+      "precision": 0.9629629629629629,
+      "recall": 0.8387096774193549,
+      "fpr": 0.07142857142857142
+     },
+     "mattersim": {
+      "tp": 28,
+      "fp": 1,
+      "fn": 3,
+      "tn": 13,
+      "precision": 0.9655172413793104,
+      "recall": 0.9032258064516129,
+      "fpr": 0.07142857142857142
+     },
+     "orb": {
+      "tp": 28,
+      "fp": 1,
+      "fn": 3,
+      "tn": 13,
+      "precision": 0.9655172413793104,
+      "recall": 0.9032258064516129,
+      "fpr": 0.07142857142857142
+     },
+     "sevenn": {
+      "tp": 28,
+      "fp": 0,
+      "fn": 3,
+      "tn": 14,
+      "precision": 1.0,
+      "recall": 0.9032258064516129,
+      "fpr": 0.0
+     }
+    }
+   },
+   "2": {
+    "n_committees": 10,
+    "precision": 0.9781553057415128,
+    "recall": 0.864516129032258,
+    "fpr": 0.04285714285714286,
+    "members": {
+     "chgnet+mace": {
+      "tp": 25,
+      "fp": 1,
+      "fn": 6,
+      "tn": 13,
+      "precision": 0.9615384615384616,
+      "recall": 0.8064516129032258,
+      "fpr": 0.07142857142857142
+     },
+     "chgnet+mattersim": {
+      "tp": 27,
+      "fp": 1,
+      "fn": 4,
+      "tn": 13,
+      "precision": 0.9642857142857143,
+      "recall": 0.8709677419354839,
+      "fpr": 0.07142857142857142
+     },
+     "chgnet+orb": {
+      "tp": 27,
+      "fp": 1,
+      "fn": 4,
+      "tn": 13,
+      "precision": 0.9642857142857143,
+      "recall": 0.8709677419354839,
+      "fpr": 0.07142857142857142
+     },
+     "chgnet+sevenn": {
+      "tp": 27,
+      "fp": 0,
+      "fn": 4,
+      "tn": 14,
+      "precision": 1.0,
+      "recall": 0.8709677419354839,
+      "fpr": 0.0
+     },
+     "mace+mattersim": {
+      "tp": 26,
+      "fp": 1,
+      "fn": 5,
+      "tn": 13,
+      "precision": 0.9629629629629629,
+      "recall": 0.8387096774193549,
+      "fpr": 0.07142857142857142
+     },
+     "mace+orb": {
+      "tp": 26,
+      "fp": 1,
+      "fn": 5,
+      "tn": 13,
+      "precision": 0.9629629629629629,
+      "recall": 0.8387096774193549,
+      "fpr": 0.07142857142857142
+     },
+     "mace+sevenn": {
+      "tp": 26,
+      "fp": 0,
+      "fn": 5,
+      "tn": 14,
+      "precision": 1.0,
+      "recall": 0.8387096774193549,
+      "fpr": 0.0
+     },
+     "mattersim+orb": {
+      "tp": 28,
+      "fp": 1,
+      "fn": 3,
+      "tn": 13,
+      "precision": 0.9655172413793104,
+      "recall": 0.9032258064516129,
+      "fpr": 0.07142857142857142
+     },
+     "mattersim+sevenn": {
+      "tp": 28,
+      "fp": 0,
+      "fn": 3,
+      "tn": 14,
+      "precision": 1.0,
+      "recall": 0.9032258064516129,
+      "fpr": 0.0
+     },
+     "orb+sevenn": {
+      "tp": 28,
+      "fp": 0,
+      "fn": 3,
+      "tn": 14,
+      "precision": 1.0,
+      "recall": 0.9032258064516129,
+      "fpr": 0.0
+     }
+    }
+   },
+   "3": {
+    "n_committees": 10,
+    "precision": 0.98503256003256,
+    "recall": 0.8451612903225806,
+    "fpr": 0.02857142857142857,
+    "members": {
+     "chgnet+mace+mattersim": {
+      "tp": 25,
+      "fp": 1,
+      "fn": 6,
+      "tn": 13,
+      "precision": 0.9615384615384616,
+      "recall": 0.8064516129032258,
+      "fpr": 0.07142857142857142
+     },
+     "chgnet+mace+orb": {
+      "tp": 25,
+      "fp": 1,
+      "fn": 6,
+      "tn": 13,
+      "precision": 0.9615384615384616,
+      "recall": 0.8064516129032258,
+      "fpr": 0.07142857142857142
+     },
+     "chgnet+mace+sevenn": {
+      "tp": 25,
+      "fp": 0,
+      "fn": 6,
+      "tn": 14,
+      "precision": 1.0,
+      "recall": 0.8064516129032258,
+      "fpr": 0.0
+     },
+     "chgnet+mattersim+orb": {
+      "tp": 27,
+      "fp": 1,
+      "fn": 4,
+      "tn": 13,
+      "precision": 0.9642857142857143,
+      "recall": 0.8709677419354839,
+      "fpr": 0.07142857142857142
+     },
+     "chgnet+mattersim+sevenn": {
+      "tp": 27,
+      "fp": 0,
+      "fn": 4,
+      "tn": 14,
+      "precision": 1.0,
+      "recall": 0.8709677419354839,
+      "fpr": 0.0
+     },
+     "chgnet+orb+sevenn": {
+      "tp": 27,
+      "fp": 0,
+      "fn": 4,
+      "tn": 14,
+      "precision": 1.0,
+      "recall": 0.8709677419354839,
+      "fpr": 0.0
+     },
+     "mace+mattersim+orb": {
+      "tp": 26,
+      "fp": 1,
+      "fn": 5,
+      "tn": 13,
+      "precision": 0.9629629629629629,
+      "recall": 0.8387096774193549,
+      "fpr": 0.07142857142857142
+     },
+     "mace+mattersim+sevenn": {
+      "tp": 26,
+      "fp": 0,
+      "fn": 5,
+      "tn": 14,
+      "precision": 1.0,
+      "recall": 0.8387096774193549,
+      "fpr": 0.0
+     },
+     "mace+orb+sevenn": {
+      "tp": 26,
+      "fp": 0,
+      "fn": 5,
+      "tn": 14,
+      "precision": 1.0,
+      "recall": 0.8387096774193549,
+      "fpr": 0.0
+     },
+     "mattersim+orb+sevenn": {
+      "tp": 28,
+      "fp": 0,
+      "fn": 3,
+      "tn": 14,
+      "precision": 1.0,
+      "recall": 0.9032258064516129,
+      "fpr": 0.0
+     }
+    }
+   },
+   "4": {
+    "n_committees": 5,
+    "precision": 0.9923076923076923,
+    "recall": 0.8258064516129032,
+    "fpr": 0.014285714285714285,
+    "members": {
+     "chgnet+mace+mattersim+orb": {
+      "tp": 25,
+      "fp": 1,
+      "fn": 6,
+      "tn": 13,
+      "precision": 0.9615384615384616,
+      "recall": 0.8064516129032258,
+      "fpr": 0.07142857142857142
+     },
+     "chgnet+mace+mattersim+sevenn": {
+      "tp": 25,
+      "fp": 0,
+      "fn": 6,
+      "tn": 14,
+      "precision": 1.0,
+      "recall": 0.8064516129032258,
+      "fpr": 0.0
+     },
+     "chgnet+mace+orb+sevenn": {
+      "tp": 25,
+      "fp": 0,
+      "fn": 6,
+      "tn": 14,
+      "precision": 1.0,
+      "recall": 0.8064516129032258,
+      "fpr": 0.0
+     },
+     "chgnet+mattersim+orb+sevenn": {
+      "tp": 27,
+      "fp": 0,
+      "fn": 4,
+      "tn": 14,
+      "precision": 1.0,
+      "recall": 0.8709677419354839,
+      "fpr": 0.0
+     },
+     "mace+mattersim+orb+sevenn": {
+      "tp": 26,
+      "fp": 0,
+      "fn": 5,
+      "tn": 14,
+      "precision": 1.0,
+      "recall": 0.8387096774193549,
+      "fpr": 0.0
+     }
+    }
+   },
+   "5": {
+    "n_committees": 1,
+    "precision": 1.0,
+    "recall": 0.8064516129032258,
+    "fpr": 0.0,
+    "members": {
+     "chgnet+mace+mattersim+orb+sevenn": {
+      "tp": 25,
+      "fp": 0,
+      "fn": 6,
+      "tn": 14,
+      "precision": 1.0,
+      "recall": 0.8064516129032258,
+      "fpr": 0.0
+     }
+    }
+   }
+  },
+  "fpr_if_independent": 0.0,
+  "fpr_reduction": 0.0552906362310309,
+  "fpr_reduction_ci95": [
+   0.0,
+   0.1882913165266106
+  ]
+ }
+}

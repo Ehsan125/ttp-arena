@@ -1,0 +1,43 @@
+{
+  "benchmark": "matbench-jdft2d-v1",
+  "version": 1,
+  "domain": "two_d",
+  "quantity": "log10_exfoliation_meV_atom",
+  "kind": "dft",
+  "reference_sha256": "0a50cc9a304f057ba850ef7a05baa5ca0b901d5a575dfda0e6567d0cd821663b",
+  "locked": true,
+  "model": "chgnet:0.3.0",
+  "family": 6,
+  "metrics": {
+    "n": 128,
+    "n_failed": 0,
+    "unit": "log10 meV/atom",
+    "mae": 0.127599,
+    "mae_ci95": [
+      0.093986,
+      0.171108
+    ],
+    "rmse": 0.258186,
+    "bias": 0.024316,
+    "spearman": 0.6186,
+    "pearson_r": 0.5005
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 1.0,
+    "gpu_kwh": 1.6114378847818929e-06,
+    "method": "nvml-power-sampling",
+    "items": 128,
+    "items_per_kwh": 79432165.0
+  },
+  "certificate": {
+    "benchmark": "matbench-jdft2d-v1",
+    "model": "chgnet:0.3.0",
+    "lean_file": "lean-claims/Claims/Bench_f2965b825ddc.lean",
+    "n": 128,
+    "sum_abs_micro": 16332626,
+    "certified_mae": 0.127599,
+    "python_mae": 0.127599,
+    "lean_build_ok": true
+  }
+}

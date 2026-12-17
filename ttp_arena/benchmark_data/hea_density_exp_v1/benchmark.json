@@ -1,0 +1,15 @@
+{
+  "name": "hea-density-exp-v1",
+  "version": 1,
+  "domain": "hea",
+  "quantity": "density_g_cm3",
+  "unit": "g/cm^3",
+  "kind": "experimental",
+  "source": "Borg et al., Expanded dataset of mechanical properties and observed phases of multi-principal element alloys, Sci. Data 7, 430 (2020), doi:10.1038/s41597-020-00768-9; per-row DOIs of the original measurements",
+  "license": "facts; compilation as published by Citrine Informatics",
+  "evaluator": "alloy:density",
+  "covers": [
+    "density"
+  ],
+  "description": "MEASURED density_g_cm3 of 22 single-phase bcc/fcc alloys at room temperature (median per composition). The model relaxes one seeded quasi-random supercell."
+}

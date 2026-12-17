@@ -1,0 +1,71 @@
+{
+  "domain": "mof",
+  "model": "chgnet:0.3.0",
+  "n_candidates": 50,
+  "n_controls": 10,
+  "seed": 0,
+  "inputs_sha256": "4549894c32ebacc310e270ec0d07cc5baed710178d53972c52933701f0a31c10",
+  "checkpoints": {
+    "chgnet_0.3.0_e29f68s314m37.pth.tar": {
+      "sha256": "d14ab7c0f093efe64b60a7bcd540bca10e74fb7f46c86108a079af60524659d1",
+      "bytes": 4863221
+    },
+    "chgnet-0.3.0__co2_capacity.pt": {
+      "sha256": "90ed17964b09362393b9626f1fa034d6769cfb8670d1829dd27c996a779ea4ef",
+      "bytes": 203671
+    }
+  },
+  "heads": {
+    "co2_capacity": {
+      "model": "chgnet:0.3.0",
+      "property": "CO2 working capacity 0.1 -> 2.5 bar at 298 K in mol/kg (GCMC, hMOF)",
+      "column": "co2_working_capacity_mol_kg",
+      "unit": "mol/kg",
+      "dataset": "hmof_co2",
+      "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+      "n_train": 6400,
+      "n_test": 1600,
+      "val_mae": 0.8982,
+      "test_metrics": {
+        "n": 1600,
+        "mae_mol/kg": 0.8945,
+        "mae_mol/kg_ci95": [
+          0.8483,
+          0.9426
+        ],
+        "rmse_mol/kg": 1.3395,
+        "bias_mol/kg": -0.0626,
+        "spearman": 0.8537,
+        "pearson_r": 0.8281,
+        "frac_within_0.5mol/kg": 0.4525,
+        "frac_within_1mol/kg": 0.6856
+      }
+    }
+  },
+  "software": {
+    "python": "3.11.14",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "packages": {
+      "ttp-arena": "0.4.0",
+      "torch": "2.15.0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "ase": "3.30.0",
+      "pymatgen": "2026.10.24",
+      "e3nn": "0.6.0",
+      "mace-torch": "0.3.17",
+      "sevenn": "0.13.0",
+      "chgnet": "0.4.2"
+    },
+    "gpu": "NVIDIA GeForce RTX 4090, 595.112.07, 24564 MiB",
+    "git_commit": "75d66455f18caa2fff9e88a76974bab4d93724c9"
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 248.0,
+    "gpu_kwh": 0.005009547051029575,
+    "method": "nvml-power-sampling",
+    "items": 60,
+    "items_per_kwh": 11977.1
+  }
+}

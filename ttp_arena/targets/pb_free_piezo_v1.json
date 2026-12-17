@@ -1,0 +1,97 @@
+{
+  "name": "pb-free-piezo-v1",
+  "domain": "piezoelectric",
+  "kind": "generic",
+  "description": "Lead-free piezoelectric insulator: largest piezoelectric stress coefficient of at least 1 C/m^2 for every model family, in a point group that allows the effect, stable.",
+  "raw": [
+    "log10_eij_max",
+    "piezo_class",
+    "band_gap_eV",
+    "e_above_hull_eV_per_atom",
+    "min_phonon_freq_meV"
+  ],
+  "gates": [
+    {
+      "gate": "response",
+      "quantity": "log10_eij_max",
+      "min": 0.0,
+      "why": "max |e_ij| >= 1 C/m^2"
+    },
+    {
+      "gate": "symmetry_allowed",
+      "quantity": "piezo_class",
+      "min": 1.0,
+      "why": "one of the 20 piezoelectric point groups"
+    },
+    {
+      "gate": "insulating",
+      "quantity": "band_gap_eV",
+      "min": 1.5,
+      "why": "holds the poling field (PBE scale)"
+    },
+    {
+      "gate": "thermodynamic_stability",
+      "quantity": "e_above_hull_eV_per_atom",
+      "max": 0.05,
+      "why": "plausibly synthesizable"
+    },
+    {
+      "gate": "dynamical_stability",
+      "quantity": "min_phonon_freq_meV",
+      "min": -0.5,
+      "why": "no imaginary modes at 0 K"
+    }
+  ],
+  "spreads": [
+    {
+      "quantity": "log10_eij_max",
+      "max": 0.3,
+      "why": "models agree within a factor of 2"
+    }
+  ],
+  "min_models": 2,
+  "forbidden_elements": [
+    "Tc",
+    "Pm",
+    "Po",
+    "At",
+    "Rn",
+    "Fr",
+    "Ra",
+    "Ac",
+    "Th",
+    "Pa",
+    "U",
+    "Np",
+    "Pu",
+    "Pb",
+    "Cd",
+    "Hg",
+    "Tl",
+    "Be"
+  ],
+  "lab_policy": {
+    "values": [
+      "d33_pC_N",
+      "loss_tangent_1kHz",
+      "n_samples"
+    ],
+    "gates": [
+      {
+        "value": "d33_pC_N",
+        "min": 10.0,
+        "why": "Berlincourt meter, cross-checked by resonance"
+      },
+      {
+        "value": "loss_tangent_1kHz",
+        "max": 0.05,
+        "why": "low loss"
+      },
+      {
+        "value": "n_samples",
+        "min": 2,
+        "why": "independent samples or devices"
+      }
+    ]
+  }
+}

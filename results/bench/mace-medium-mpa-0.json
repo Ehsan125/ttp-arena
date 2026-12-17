@@ -11,7 +11,7 @@
       "mae_V": 0.1753,
       "mae_V_ci95": [
         0.1429,
-        0.211
+        0.2111
       ],
       "rmse_V": 0.3981,
       "bias_V": -0.0367,
@@ -24,9 +24,10 @@
   },
   "energy": {
     "gpu": "NVIDIA GeForce RTX 4090",
-    "wall_seconds": 259.7,
-    "gpu_kwh": 0.007155998888888889,
+    "wall_seconds": 505.7,
+    "gpu_kwh": 0.014065952222222223,
+    "method": "nvml-energy-counter",
     "items": 396,
-    "items_per_kwh": 55338.2
+    "items_per_kwh": 28153.1
   }
 }

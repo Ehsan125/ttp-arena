@@ -1,0 +1,103 @@
+{
+  "name": "thermoelectric-v1",
+  "domain": "thermoelectric",
+  "kind": "generic",
+  "description": "Lead-free thermoelectric: large Seebeck coefficient and power factor (600 K, 1e20 cm^-3, constant relaxation time) with a low Slack lattice thermal conductivity at 300 K, stable. zT is a lab gate because no model here predicts the carrier relaxation time.",
+  "raw": [
+    "seebeck_uV_K",
+    "log10_power_factor",
+    "log10_kappa_W_mK",
+    "e_above_hull_eV_per_atom",
+    "min_phonon_freq_meV"
+  ],
+  "gates": [
+    {
+      "gate": "seebeck",
+      "quantity": "seebeck_uV_K",
+      "min": 150.0,
+      "why": "|S| of a good degenerate semiconductor"
+    },
+    {
+      "gate": "power_factor",
+      "quantity": "log10_power_factor",
+      "min": 3.0,
+      "why": "PF >= 1000 uW/(m K^2)"
+    },
+    {
+      "gate": "low_thermal_conductivity",
+      "quantity": "log10_kappa_W_mK",
+      "max": 0.477121,
+      "why": "kappa_L <= 3 W/(m K) at 300 K"
+    },
+    {
+      "gate": "thermodynamic_stability",
+      "quantity": "e_above_hull_eV_per_atom",
+      "max": 0.05,
+      "why": "plausibly synthesizable"
+    },
+    {
+      "gate": "dynamical_stability",
+      "quantity": "min_phonon_freq_meV",
+      "min": -0.5,
+      "why": "no imaginary modes at 0 K"
+    }
+  ],
+  "spreads": [
+    {
+      "quantity": "log10_power_factor",
+      "max": 0.3,
+      "why": "models agree on the power factor within a factor of 2"
+    },
+    {
+      "quantity": "log10_kappa_W_mK",
+      "max": 0.5,
+      "why": "models agree on kappa within a factor of 3.2"
+    }
+  ],
+  "min_models": 2,
+  "forbidden_elements": [
+    "Tc",
+    "Pm",
+    "Po",
+    "At",
+    "Rn",
+    "Fr",
+    "Ra",
+    "Ac",
+    "Th",
+    "Pa",
+    "U",
+    "Np",
+    "Pu",
+    "Pb",
+    "Cd",
+    "Hg",
+    "Tl",
+    "Be",
+    "As"
+  ],
+  "lab_policy": {
+    "values": [
+      "zT_max",
+      "seebeck_uV_K",
+      "n_samples"
+    ],
+    "gates": [
+      {
+        "value": "zT_max",
+        "min": 1.0,
+        "why": "figure of merit from S, sigma, kappa on the same sample"
+      },
+      {
+        "value": "seebeck_uV_K",
+        "min": 100.0,
+        "why": "measured |S| at 600 K"
+      },
+      {
+        "value": "n_samples",
+        "min": 2,
+        "why": "independent samples or devices"
+      }
+    ]
+  }
+}

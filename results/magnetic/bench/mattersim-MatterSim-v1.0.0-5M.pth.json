@@ -1,0 +1,28 @@
+{
+  "domain": "magnetic",
+  "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+  "benchmarks": [
+    "jarvis-magnetization-v1"
+  ],
+  "metrics": {
+    "jarvis_magnetization_v1": {
+      "n": 2800,
+      "n_failed": 0,
+      "unit": "T",
+      "mae": 0.05252,
+      "mae_ci95": [
+        0.048576,
+        0.056683
+      ],
+      "rmse": 0.118316,
+      "bias": -0.002302,
+      "spearman": 0.9143,
+      "pearson_r": 0.9217
+    }
+  },
+  "energy": {
+    "wall_seconds": 1.9,
+    "gpu_kwh": 2.881444840774752e-05,
+    "items": 2800
+  }
+}

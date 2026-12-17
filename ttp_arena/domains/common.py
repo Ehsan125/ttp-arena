@@ -96,9 +96,12 @@ def add_novelty(df: pd.DataFrame, cache_dir: Path, prior_art: bool = True, conte
 
 def mp_ground_states(formulas: list[str], cache_dir: Path) -> dict[str, dict]:
     """Lowest-energy Materials Project entry per formula: {formula: {material_id, structure, band_gap, e_hull}}."""
+    from pymatgen.core import Composition
+
     cache = Path(cache_dir) / "mp_ground_states.json"
     store = json.loads(cache.read_text()) if cache.exists() else {}
-    missing = [f for f in formulas if f not in store]
+    pretty = {f: Composition(f).reduced_formula for f in formulas}  # the database writes PbTe as TePb
+    missing = sorted({p for p in pretty.values() if p not in store})
     if missing:
         from ..mp_data import get_mpr
 
@@ -114,7 +117,7 @@ def mp_ground_states(formulas: list[str], cache_dir: Path) -> dict[str, dict]:
                 store[f] = {"material_id": str(d["material_id"]), "structure": st if isinstance(st, dict) else st.as_dict(),
                             "band_gap": d["band_gap"], "e_hull": d["energy_above_hull"]}  # fmt: skip
         cache.write_text(json.dumps(store))
-    return {f: store[f] for f in formulas if f in store}
+    return {f: store[p] for f, p in pretty.items() if p in store}
 
 
 def mp_pool(name: str, cache_dir: Path, query: dict, keep, n: int, seed: int = 0, exclude_ids: set | None = None) -> list[dict]:
@@ -150,4 +153,24 @@ def mp_pool(name: str, cache_dir: Path, query: dict, keep, n: int, seed: int = 0
            for d in picked if str(d["material_id"]) in structs]  # fmt: skip
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps(out))
+    return out
+
+
+def mp_candidates(name: str, cache_dir: Path, query: dict, controls: list[str], n: int, keep=None) -> list:
+    """Controls (Materials Project ground states of well-known compounds) + a seeded pool, as driver candidates."""
+    from pymatgen.core import Composition, Structure
+
+    from .driver import Candidate
+
+    def key(f: str) -> str:
+        return Composition(f).reduced_formula
+
+    out = [Candidate(f"{d['material_id']}:{f}", {"structure": Structure.from_dict(d["structure"])}, True,
+                     {"formula_key": key(f), "mp_gap_eV": d["band_gap"]})
+           for f, d in (mp_ground_states(controls, cache_dir) if controls else {}).items()]  # fmt: skip
+    have = {c.extra["formula_key"] for c in out}
+    for d in mp_pool(name, cache_dir, query, keep or (lambda d: True), n):
+        if key(d["formula"]) not in have:
+            out.append(Candidate(f"{d['material_id']}:{d['formula']}", {"structure": Structure.from_dict(d["structure"])}, False,
+                                 {"formula_key": key(d["formula"]), "mp_gap_eV": d["mp_band_gap_eV"]}))  # fmt: skip
     return out

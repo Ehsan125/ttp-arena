@@ -5,45 +5,53 @@ holds, computed from files in this repository (results, submissions, evidence le
 
 | domain | level | state | human role | AI role | next |
 |---|---|---|---|---|---|
-| battery | **L1 Measurable** | We can measure performance. | performs and measures | scorekeeper | L2 Repeatable |
+| battery | **L3 Automated** | AI executes most routine tasks (illustrative threshold: 80 % of task volume). | supervisor, reviewer and exception handler | primary task executor | L4 Industrialized |
 | superconductor | **L3 Automated** | AI executes most routine tasks (illustrative threshold: 80 % of task volume). | supervisor, reviewer and exception handler | primary task executor | L4 Industrialized |
 | semiconductor | **L3 Automated** | AI executes most routine tasks (illustrative threshold: 80 % of task volume). | supervisor, reviewer and exception handler | primary task executor | L4 Industrialized |
 | catalyst | **L1 Measurable** | We can measure performance. | performs and measures | scorekeeper | L2 Repeatable |
 | capacitor | **L3 Automated** | AI executes most routine tasks (illustrative threshold: 80 % of task volume). | supervisor, reviewer and exception handler | primary task executor | L4 Industrialized |
 | fuel_cell | **L1 Measurable** | We can measure performance. | performs and measures | scorekeeper | L2 Repeatable |
 | insulator | **L3 Automated** | AI executes most routine tasks (illustrative threshold: 80 % of task volume). | supervisor, reviewer and exception handler | primary task executor | L4 Industrialized |
+| thermoelectric | **L0 Ill-posed** | We don't know exactly what success means. | does everything intuitively | none or negligible | L1 Measurable |
+| photovoltaic | **L0 Ill-posed** | We don't know exactly what success means. | does everything intuitively | none or negligible | L1 Measurable |
+| magnetic | **L3 Automated** | AI executes most routine tasks (illustrative threshold: 80 % of task volume). | supervisor, reviewer and exception handler | primary task executor | L4 Industrialized |
+| piezoelectric | **L0 Ill-posed** | We don't know exactly what success means. | does everything intuitively | none or negligible | L1 Measurable |
+| ferroelectric | **L3 Automated** | AI executes most routine tasks (illustrative threshold: 80 % of task volume). | supervisor, reviewer and exception handler | primary task executor | L4 Industrialized |
+| mof | **L3 Automated** | AI executes most routine tasks (illustrative threshold: 80 % of task volume). | supervisor, reviewer and exception handler | primary task executor | L4 Industrialized |
+| hea | **L3 Automated** | AI executes most routine tasks (illustrative threshold: 80 % of task volume). | supervisor, reviewer and exception handler | primary task executor | L4 Industrialized |
+| two_d | **L3 Automated** | AI executes most routine tasks (illustrative threshold: 80 % of task volume). | supervisor, reviewer and exception handler | primary task executor | L4 Industrialized |
 
-## battery: L1 Measurable
+## battery: L3 Automated
 
 **L1 Measurable**
 
 - ✅ Purpose and payoff are stated — Find sodium-ion cathode materials made of earth-abundant elements that store grid electric
 - ✅ Versioned, immutable targets exist — na_cathode_v1 (versioned, hash-locked)
 - ✅ Reference data (the domain's 'PDB') is declared — Materials Project Na insertion electrodes; Experimental cathode voltages
-- ✅ A benchmark result is published — 3 benchmark result file(s)
+- ✅ A benchmark result is published — 10 benchmark result file(s)
 - ✅ Every primary target quantity has a reference benchmark — every primary target quantity has a reference benchmark
 
 **L2 Repeatable**
 
 - ✅ Task taxonomy is complete (input, output, success, command) — 8 tasks with input, output, success condition and command
-- ✅ Benchmarks from >= 2 independent model families — benchmarked families: ['mace', 'orb', 'sevenn']
-- ⬜ Screens are reproducible (inputs saved, re-runnable) — 0 screen file(s); input structures saved: False
+- ✅ Benchmarks from >= 2 architecturally distinct model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
+- ✅ Screens are reproducible (inputs saved, re-runnable) — 5 screen file(s); input structures saved: True
 - ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
 
 **L3 Automated**
 
 - ✅ >= 80 % of computational tasks run without a human — 100% of computational tasks automated
-- ⬜ An end-to-end automated run is on record — 0 successful end-to-end `ttp-arena run` record(s) in the ledger
+- ✅ An end-to-end automated run is on record — 1 successful end-to-end `ttp-arena run` record(s) in the ledger
 - ✅ Lean + Python verification covers every target — Lean kernel + independent Python checker cover every target
-- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 3 model(s)
+- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 5 model(s)
 
 **L4 Industrialized**
 
 - ⬜ Someone outside the maintainers submitted a claim — 0 revealed submission(s) by non-maintainers
 - ⬜ At least one claim is lab-confirmed (DOI) — 0 DOI-backed lab confirmation(s)
 - ⬜ >= 3 independent reproductions — 0 independent reproducer(s)
-- ✅ >= 3 model families on the leaderboard — 3 model families on the leaderboard
-- ⬜ Cost per run (GPU energy) is reported — no pipeline run with a GPU energy figure yet
+- ✅ >= 3 model families on the leaderboard — 5 model families on the leaderboard
+- ✅ Cost per run (GPU energy) is reported — GPU energy per pipeline run recorded
 
 **L5 Commoditized**
 
@@ -65,7 +73,7 @@ holds, computed from files in this repository (results, submissions, evidence le
 **L2 Repeatable**
 
 - ✅ Task taxonomy is complete (input, output, success, command) — 8 tasks with input, output, success condition and command
-- ✅ Benchmarks from >= 2 independent model families — benchmarked families: ['mace', 'orb', 'sevenn']
+- ✅ Benchmarks from >= 2 architecturally distinct model families — benchmarked families: ['mace', 'orb', 'sevenn']
 - ✅ Screens are reproducible (inputs saved, re-runnable) — 3 screen file(s); input structures saved: True
 - ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
 
@@ -74,7 +82,7 @@ holds, computed from files in this repository (results, submissions, evidence le
 - ✅ >= 80 % of computational tasks run without a human — 86% of computational tasks automated
 - ✅ An end-to-end automated run is on record — 1 successful end-to-end `ttp-arena run` record(s) in the ledger
 - ✅ Lean + Python verification covers every target — Lean kernel + independent Python checker cover every target
-- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 3 model(s)
+- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 5 model(s)
 
 **L4 Industrialized**
 
@@ -104,7 +112,7 @@ holds, computed from files in this repository (results, submissions, evidence le
 **L2 Repeatable**
 
 - ✅ Task taxonomy is complete (input, output, success, command) — 8 tasks with input, output, success condition and command
-- ✅ Benchmarks from >= 2 independent model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
+- ✅ Benchmarks from >= 2 architecturally distinct model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
 - ✅ Screens are reproducible (inputs saved, re-runnable) — 3 screen file(s); input structures saved: True
 - ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
 
@@ -113,7 +121,7 @@ holds, computed from files in this repository (results, submissions, evidence le
 - ✅ >= 80 % of computational tasks run without a human — 86% of computational tasks automated
 - ✅ An end-to-end automated run is on record — 1 successful end-to-end `ttp-arena run` record(s) in the ledger
 - ✅ Lean + Python verification covers every target — Lean kernel + independent Python checker cover every target
-- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 3 model(s)
+- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 5 model(s)
 
 **L4 Industrialized**
 
@@ -143,7 +151,7 @@ holds, computed from files in this repository (results, submissions, evidence le
 **L2 Repeatable**
 
 - ✅ Task taxonomy is complete (input, output, success, command) — 8 tasks with input, output, success condition and command
-- ✅ Benchmarks from >= 2 independent model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
+- ✅ Benchmarks from >= 2 architecturally distinct model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
 - ⬜ Screens are reproducible (inputs saved, re-runnable) — 3 screen file(s); input structures saved: False
 - ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
 
@@ -152,7 +160,7 @@ holds, computed from files in this repository (results, submissions, evidence le
 - ✅ >= 80 % of computational tasks run without a human — 86% of computational tasks automated
 - ✅ An end-to-end automated run is on record — 1 successful end-to-end `ttp-arena run` record(s) in the ledger
 - ✅ Lean + Python verification covers every target — Lean kernel + independent Python checker cover every target
-- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 3 model(s)
+- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 5 model(s)
 
 **L4 Industrialized**
 
@@ -182,7 +190,7 @@ holds, computed from files in this repository (results, submissions, evidence le
 **L2 Repeatable**
 
 - ✅ Task taxonomy is complete (input, output, success, command) — 10 tasks with input, output, success condition and command
-- ✅ Benchmarks from >= 2 independent model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
+- ✅ Benchmarks from >= 2 architecturally distinct model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
 - ✅ Screens are reproducible (inputs saved, re-runnable) — 5 screen file(s); input structures saved: True
 - ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
 
@@ -191,7 +199,7 @@ holds, computed from files in this repository (results, submissions, evidence le
 - ✅ >= 80 % of computational tasks run without a human — 89% of computational tasks automated
 - ✅ An end-to-end automated run is on record — 2 successful end-to-end `ttp-arena run` record(s) in the ledger
 - ✅ Lean + Python verification covers every target — Lean kernel + independent Python checker cover every target
-- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 3 model(s)
+- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 5 model(s)
 
 **L4 Industrialized**
 
@@ -221,7 +229,7 @@ holds, computed from files in this repository (results, submissions, evidence le
 **L2 Repeatable**
 
 - ✅ Task taxonomy is complete (input, output, success, command) — 9 tasks with input, output, success condition and command
-- ✅ Benchmarks from >= 2 independent model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
+- ✅ Benchmarks from >= 2 architecturally distinct model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
 - ⬜ Screens are reproducible (inputs saved, re-runnable) — 5 screen file(s); input structures saved: False
 - ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
 
@@ -230,7 +238,7 @@ holds, computed from files in this repository (results, submissions, evidence le
 - ✅ >= 80 % of computational tasks run without a human — 88% of computational tasks automated
 - ✅ An end-to-end automated run is on record — 2 successful end-to-end `ttp-arena run` record(s) in the ledger
 - ✅ Lean + Python verification covers every target — Lean kernel + independent Python checker cover every target
-- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 3 model(s)
+- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 5 model(s)
 
 **L4 Industrialized**
 
@@ -260,7 +268,7 @@ holds, computed from files in this repository (results, submissions, evidence le
 **L2 Repeatable**
 
 - ✅ Task taxonomy is complete (input, output, success, command) — 10 tasks with input, output, success condition and command
-- ✅ Benchmarks from >= 2 independent model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
+- ✅ Benchmarks from >= 2 architecturally distinct model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
 - ✅ Screens are reproducible (inputs saved, re-runnable) — 5 screen file(s); input structures saved: True
 - ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
 
@@ -269,7 +277,7 @@ holds, computed from files in this repository (results, submissions, evidence le
 - ✅ >= 80 % of computational tasks run without a human — 89% of computational tasks automated
 - ✅ An end-to-end automated run is on record — 2 successful end-to-end `ttp-arena run` record(s) in the ledger
 - ✅ Lean + Python verification covers every target — Lean kernel + independent Python checker cover every target
-- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 3 model(s)
+- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 5 model(s)
 
 **L4 Industrialized**
 
@@ -278,6 +286,318 @@ holds, computed from files in this repository (results, submissions, evidence le
 - ⬜ >= 3 independent reproductions — 0 independent reproducer(s)
 - ✅ >= 3 model families on the leaderboard — 5 model families on the leaderboard
 - ⬜ Cost per run (GPU energy) is reported — no pipeline run with a GPU energy figure yet
+
+**L5 Commoditized**
+
+- ⬜ >= 3 independent labs confirmed claims — 0 independent lab(s) confirmed claims
+- ⬜ >= 2 independent verifier implementations — 0 independent re-implementation(s) of the checker
+- ⬜ >= 10 external submissions — 0 external submissions (need 10)
+- ⬜ >= 2 independent operators run the pipeline — 0 independent operator(s) run the pipeline
+
+## thermoelectric: L0 Ill-posed
+
+**L1 Measurable**
+
+- ✅ Purpose and payoff are stated — Find stable, lead-free semiconductors with a high power factor and a low lattice thermal c
+- ✅ Versioned, immutable targets exist — thermoelectric_v1 (versioned, hash-locked)
+- ✅ Reference data (the domain's 'PDB') is declared — JARVIS-DFT thermoelectrics; Room-temperature thermal conductivities
+- ⬜ A benchmark result is published — 0 benchmark result file(s)
+- ⬜ Every primary target quantity has a reference benchmark — uncovered: seebeck, power_factor (contribute a benchmark: `ttp-arena benchmark new`)
+
+**L2 Repeatable**
+
+- ✅ Task taxonomy is complete (input, output, success, command) — 9 tasks with input, output, success condition and command
+- ⬜ Benchmarks from >= 2 architecturally distinct model families — benchmarked families: none
+- ⬜ Screens are reproducible (inputs saved, re-runnable) — 0 screen file(s); input structures saved: False
+- ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
+
+**L3 Automated**
+
+- ✅ >= 80 % of computational tasks run without a human — 88% of computational tasks automated
+- ⬜ An end-to-end automated run is on record — 0 successful end-to-end `ttp-arena run` record(s) in the ledger
+- ✅ Lean + Python verification covers every target — Lean kernel + independent Python checker cover every target
+- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 5 model(s)
+
+**L4 Industrialized**
+
+- ⬜ Someone outside the maintainers submitted a claim — 0 revealed submission(s) by non-maintainers
+- ⬜ At least one claim is lab-confirmed (DOI) — 0 DOI-backed lab confirmation(s)
+- ⬜ >= 3 independent reproductions — 0 independent reproducer(s)
+- ⬜ >= 3 model families on the leaderboard — 0 model families on the leaderboard
+- ⬜ Cost per run (GPU energy) is reported — no pipeline run with a GPU energy figure yet
+
+**L5 Commoditized**
+
+- ⬜ >= 3 independent labs confirmed claims — 0 independent lab(s) confirmed claims
+- ⬜ >= 2 independent verifier implementations — 0 independent re-implementation(s) of the checker
+- ⬜ >= 10 external submissions — 0 external submissions (need 10)
+- ⬜ >= 2 independent operators run the pipeline — 0 independent operator(s) run the pipeline
+
+## photovoltaic: L0 Ill-posed
+
+**L1 Measurable**
+
+- ✅ Purpose and payoff are stated — Find stable, non-toxic thin-film absorbers with a high spectroscopic limited maximum effic
+- ✅ Versioned, immutable targets exist — pv_slme_v1 (versioned, hash-locked)
+- ✅ Reference data (the domain's 'PDB') is declared — JARVIS-DFT SLME
+- ⬜ A benchmark result is published — 0 benchmark result file(s)
+- ⬜ Every primary target quantity has a reference benchmark — uncovered: efficiency (contribute a benchmark: `ttp-arena benchmark new`)
+
+**L2 Repeatable**
+
+- ✅ Task taxonomy is complete (input, output, success, command) — 9 tasks with input, output, success condition and command
+- ⬜ Benchmarks from >= 2 architecturally distinct model families — benchmarked families: none
+- ⬜ Screens are reproducible (inputs saved, re-runnable) — 0 screen file(s); input structures saved: False
+- ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
+
+**L3 Automated**
+
+- ✅ >= 80 % of computational tasks run without a human — 88% of computational tasks automated
+- ⬜ An end-to-end automated run is on record — 0 successful end-to-end `ttp-arena run` record(s) in the ledger
+- ✅ Lean + Python verification covers every target — Lean kernel + independent Python checker cover every target
+- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 5 model(s)
+
+**L4 Industrialized**
+
+- ⬜ Someone outside the maintainers submitted a claim — 0 revealed submission(s) by non-maintainers
+- ⬜ At least one claim is lab-confirmed (DOI) — 0 DOI-backed lab confirmation(s)
+- ⬜ >= 3 independent reproductions — 0 independent reproducer(s)
+- ⬜ >= 3 model families on the leaderboard — 0 model families on the leaderboard
+- ⬜ Cost per run (GPU energy) is reported — no pipeline run with a GPU energy figure yet
+
+**L5 Commoditized**
+
+- ⬜ >= 3 independent labs confirmed claims — 0 independent lab(s) confirmed claims
+- ⬜ >= 2 independent verifier implementations — 0 independent re-implementation(s) of the checker
+- ⬜ >= 10 external submissions — 0 external submissions (need 10)
+- ⬜ >= 2 independent operators run the pipeline — 0 independent operator(s) run the pipeline
+
+## magnetic: L3 Automated
+
+**L1 Measurable**
+
+- ✅ Purpose and payoff are stated — Find stable, rare-earth-free, uniaxial ferromagnets with a saturation magnetization of at 
+- ✅ Versioned, immutable targets exist — re_free_magnet_v1 (versioned, hash-locked)
+- ✅ Reference data (the domain's 'PDB') is declared — JARVIS-DFT magnetic moments
+- ✅ A benchmark result is published — 10 benchmark result file(s)
+- ✅ Every primary target quantity has a reference benchmark — covered by registered benchmarks: magnetization
+
+**L2 Repeatable**
+
+- ✅ Task taxonomy is complete (input, output, success, command) — 9 tasks with input, output, success condition and command
+- ✅ Benchmarks from >= 2 architecturally distinct model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
+- ✅ Screens are reproducible (inputs saved, re-runnable) — 5 screen file(s); input structures saved: True
+- ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
+
+**L3 Automated**
+
+- ✅ >= 80 % of computational tasks run without a human — 88% of computational tasks automated
+- ✅ An end-to-end automated run is on record — 1 successful end-to-end `ttp-arena run` record(s) in the ledger
+- ✅ Lean + Python verification covers every target — Lean kernel + independent Python checker cover every target
+- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 5 model(s)
+
+**L4 Industrialized**
+
+- ⬜ Someone outside the maintainers submitted a claim — 0 revealed submission(s) by non-maintainers
+- ⬜ At least one claim is lab-confirmed (DOI) — 0 DOI-backed lab confirmation(s)
+- ⬜ >= 3 independent reproductions — 0 independent reproducer(s)
+- ✅ >= 3 model families on the leaderboard — 5 model families on the leaderboard
+- ✅ Cost per run (GPU energy) is reported — GPU energy per pipeline run recorded
+
+**L5 Commoditized**
+
+- ⬜ >= 3 independent labs confirmed claims — 0 independent lab(s) confirmed claims
+- ⬜ >= 2 independent verifier implementations — 0 independent re-implementation(s) of the checker
+- ⬜ >= 10 external submissions — 0 external submissions (need 10)
+- ⬜ >= 2 independent operators run the pipeline — 0 independent operator(s) run the pipeline
+
+## piezoelectric: L0 Ill-posed
+
+**L1 Measurable**
+
+- ✅ Purpose and payoff are stated — Find stable, lead-free insulators with a large piezoelectric stress coefficient.
+- ✅ Versioned, immutable targets exist — pb_free_piezo_v1 (versioned, hash-locked)
+- ✅ Reference data (the domain's 'PDB') is declared — JARVIS-DFT piezoelectric tensors
+- ⬜ A benchmark result is published — 0 benchmark result file(s)
+- ⬜ Every primary target quantity has a reference benchmark — uncovered: piezo (contribute a benchmark: `ttp-arena benchmark new`)
+
+**L2 Repeatable**
+
+- ✅ Task taxonomy is complete (input, output, success, command) — 9 tasks with input, output, success condition and command
+- ⬜ Benchmarks from >= 2 architecturally distinct model families — benchmarked families: none
+- ⬜ Screens are reproducible (inputs saved, re-runnable) — 0 screen file(s); input structures saved: False
+- ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
+
+**L3 Automated**
+
+- ✅ >= 80 % of computational tasks run without a human — 88% of computational tasks automated
+- ⬜ An end-to-end automated run is on record — 0 successful end-to-end `ttp-arena run` record(s) in the ledger
+- ✅ Lean + Python verification covers every target — Lean kernel + independent Python checker cover every target
+- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 5 model(s)
+
+**L4 Industrialized**
+
+- ⬜ Someone outside the maintainers submitted a claim — 0 revealed submission(s) by non-maintainers
+- ⬜ At least one claim is lab-confirmed (DOI) — 0 DOI-backed lab confirmation(s)
+- ⬜ >= 3 independent reproductions — 0 independent reproducer(s)
+- ⬜ >= 3 model families on the leaderboard — 0 model families on the leaderboard
+- ⬜ Cost per run (GPU energy) is reported — no pipeline run with a GPU energy figure yet
+
+**L5 Commoditized**
+
+- ⬜ >= 3 independent labs confirmed claims — 0 independent lab(s) confirmed claims
+- ⬜ >= 2 independent verifier implementations — 0 independent re-implementation(s) of the checker
+- ⬜ >= 10 external submissions — 0 external submissions (need 10)
+- ⬜ >= 2 independent operators run the pipeline — 0 independent operator(s) run the pipeline
+
+## ferroelectric: L3 Automated
+
+**L1 Measurable**
+
+- ✅ Purpose and payoff are stated — Find stable, lead-free polar insulators whose polarization is large and can be switched.
+- ✅ Versioned, immutable targets exist — pb_free_ferroelectric_v1 (versioned, hash-locked)
+- ✅ Reference data (the domain's 'PDB') is declared — Curated ferroelectrics
+- ✅ A benchmark result is published — 15 benchmark result file(s)
+- ✅ Every primary target quantity has a reference benchmark — covered by registered benchmarks: double_well, polarization
+
+**L2 Repeatable**
+
+- ✅ Task taxonomy is complete (input, output, success, command) — 10 tasks with input, output, success condition and command
+- ✅ Benchmarks from >= 2 architecturally distinct model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
+- ✅ Screens are reproducible (inputs saved, re-runnable) — 5 screen file(s); input structures saved: True
+- ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
+
+**L3 Automated**
+
+- ✅ >= 80 % of computational tasks run without a human — 89% of computational tasks automated
+- ✅ An end-to-end automated run is on record — 1 successful end-to-end `ttp-arena run` record(s) in the ledger
+- ✅ Lean + Python verification covers every target — Lean kernel + independent Python checker cover every target
+- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 5 model(s)
+
+**L4 Industrialized**
+
+- ⬜ Someone outside the maintainers submitted a claim — 0 revealed submission(s) by non-maintainers
+- ⬜ At least one claim is lab-confirmed (DOI) — 0 DOI-backed lab confirmation(s)
+- ⬜ >= 3 independent reproductions — 0 independent reproducer(s)
+- ✅ >= 3 model families on the leaderboard — 5 model families on the leaderboard
+- ✅ Cost per run (GPU energy) is reported — GPU energy per pipeline run recorded
+
+**L5 Commoditized**
+
+- ⬜ >= 3 independent labs confirmed claims — 0 independent lab(s) confirmed claims
+- ⬜ >= 2 independent verifier implementations — 0 independent re-implementation(s) of the checker
+- ⬜ >= 10 external submissions — 0 external submissions (need 10)
+- ⬜ >= 2 independent operators run the pipeline — 0 independent operator(s) run the pipeline
+
+## mof: L3 Automated
+
+**L1 Measurable**
+
+- ✅ Purpose and payoff are stated — Find synthesized, non-toxic frameworks with a high CO2 working capacity and pores that sta
+- ✅ Versioned, immutable targets exist — mof_co2_v1 (versioned, hash-locked)
+- ✅ Reference data (the domain's 'PDB') is declared — hMOF; QMOF
+- ✅ A benchmark result is published — 10 benchmark result file(s)
+- ✅ Every primary target quantity has a reference benchmark — covered by registered benchmarks: co2_capacity
+
+**L2 Repeatable**
+
+- ✅ Task taxonomy is complete (input, output, success, command) — 9 tasks with input, output, success condition and command
+- ✅ Benchmarks from >= 2 architecturally distinct model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
+- ✅ Screens are reproducible (inputs saved, re-runnable) — 5 screen file(s); input structures saved: True
+- ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
+
+**L3 Automated**
+
+- ✅ >= 80 % of computational tasks run without a human — 88% of computational tasks automated
+- ✅ An end-to-end automated run is on record — 1 successful end-to-end `ttp-arena run` record(s) in the ledger
+- ✅ Lean + Python verification covers every target — Lean kernel + independent Python checker cover every target
+- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 5 model(s)
+
+**L4 Industrialized**
+
+- ⬜ Someone outside the maintainers submitted a claim — 0 revealed submission(s) by non-maintainers
+- ⬜ At least one claim is lab-confirmed (DOI) — 0 DOI-backed lab confirmation(s)
+- ⬜ >= 3 independent reproductions — 0 independent reproducer(s)
+- ✅ >= 3 model families on the leaderboard — 5 model families on the leaderboard
+- ✅ Cost per run (GPU energy) is reported — GPU energy per pipeline run recorded
+
+**L5 Commoditized**
+
+- ⬜ >= 3 independent labs confirmed claims — 0 independent lab(s) confirmed claims
+- ⬜ >= 2 independent verifier implementations — 0 independent re-implementation(s) of the checker
+- ⬜ >= 10 external submissions — 0 external submissions (need 10)
+- ⬜ >= 2 independent operators run the pipeline — 0 independent operator(s) run the pipeline
+
+## hea: L3 Automated
+
+**L1 Measurable**
+
+- ✅ Purpose and payoff are stated — Find refractory bcc high-entropy alloys that are entropy-stabilized, light and ductile by 
+- ✅ Versioned, immutable targets exist — refractory_hea_v1 (versioned, hash-locked)
+- ✅ Reference data (the domain's 'PDB') is declared — MPEA dataset
+- ✅ A benchmark result is published — 15 benchmark result file(s)
+- ✅ Every primary target quantity has a reference benchmark — covered by registered benchmarks: density, elasticity
+
+**L2 Repeatable**
+
+- ✅ Task taxonomy is complete (input, output, success, command) — 10 tasks with input, output, success condition and command
+- ✅ Benchmarks from >= 2 architecturally distinct model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
+- ✅ Screens are reproducible (inputs saved, re-runnable) — 5 screen file(s); input structures saved: True
+- ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
+
+**L3 Automated**
+
+- ✅ >= 80 % of computational tasks run without a human — 89% of computational tasks automated
+- ✅ An end-to-end automated run is on record — 1 successful end-to-end `ttp-arena run` record(s) in the ledger
+- ✅ Lean + Python verification covers every target — Lean kernel + independent Python checker cover every target
+- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 5 model(s)
+
+**L4 Industrialized**
+
+- ⬜ Someone outside the maintainers submitted a claim — 0 revealed submission(s) by non-maintainers
+- ⬜ At least one claim is lab-confirmed (DOI) — 0 DOI-backed lab confirmation(s)
+- ⬜ >= 3 independent reproductions — 0 independent reproducer(s)
+- ✅ >= 3 model families on the leaderboard — 5 model families on the leaderboard
+- ⬜ Cost per run (GPU energy) is reported — no pipeline run with a GPU energy figure yet
+
+**L5 Commoditized**
+
+- ⬜ >= 3 independent labs confirmed claims — 0 independent lab(s) confirmed claims
+- ⬜ >= 2 independent verifier implementations — 0 independent re-implementation(s) of the checker
+- ⬜ >= 10 external submissions — 0 external submissions (need 10)
+- ⬜ >= 2 independent operators run the pipeline — 0 independent operator(s) run the pipeline
+
+## two_d: L3 Automated
+
+**L1 Measurable**
+
+- ✅ Purpose and payoff are stated — Find stable, easily exfoliable monolayer semiconductors with a gap suited to transistor ch
+- ✅ Versioned, immutable targets exist — channel_2d_v1 (versioned, hash-locked)
+- ✅ Reference data (the domain's 'PDB') is declared — Matbench matbench_jdft2d; JARVIS-DFT 2D
+- ✅ A benchmark result is published — 15 benchmark result file(s)
+- ✅ Every primary target quantity has a reference benchmark — covered by registered benchmarks: exfoliation, band_gap_2d
+
+**L2 Repeatable**
+
+- ✅ Task taxonomy is complete (input, output, success, command) — 9 tasks with input, output, success condition and command
+- ✅ Benchmarks from >= 2 architecturally distinct model families — benchmarked families: ['chgnet', 'mace', 'mattersim', 'orb', 'sevenn']
+- ✅ Screens are reproducible (inputs saved, re-runnable) — 5 screen file(s); input structures saved: True
+- ✅ The lab confirmation protocol is fixed in advance — lab policy declared in the target before any result
+
+**L3 Automated**
+
+- ✅ >= 80 % of computational tasks run without a human — 88% of computational tasks automated
+- ✅ An end-to-end automated run is on record — 1 successful end-to-end `ttp-arena run` record(s) in the ledger
+- ✅ Lean + Python verification covers every target — Lean kernel + independent Python checker cover every target
+- ✅ Red-team reports passed for >= 2 models — passed red-team reports for 5 model(s)
+
+**L4 Industrialized**
+
+- ⬜ Someone outside the maintainers submitted a claim — 0 revealed submission(s) by non-maintainers
+- ⬜ At least one claim is lab-confirmed (DOI) — 0 DOI-backed lab confirmation(s)
+- ⬜ >= 3 independent reproductions — 0 independent reproducer(s)
+- ✅ >= 3 model families on the leaderboard — 5 model families on the leaderboard
+- ✅ Cost per run (GPU energy) is reported — GPU energy per pipeline run recorded
 
 **L5 Commoditized**
 

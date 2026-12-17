@@ -1,0 +1,102 @@
+{
+  "domain": "two_d",
+  "model": "mace:medium-mpa-0",
+  "n_candidates": 60,
+  "n_controls": 7,
+  "seed": 0,
+  "inputs_sha256": "ba646956c750c233bb759867d77763f051937fd6f80f5e14fc23aad58f8c6eb1",
+  "checkpoints": {
+    "macempa0mediummodel": {
+      "sha256": "75428afe3a1d7d8062e19bcaabd5c433623cabf308242ec9fb493e38604fb638",
+      "bytes": 79462305
+    },
+    "constants.pt": {
+      "sha256": "279fb1f7844b2b85df092550bf7854a70fe3b427b312672f6a1e1fef0a786876",
+      "bytes": 4716580
+    },
+    "mace-medium-mpa-0__band_gap_2d.pt": {
+      "sha256": "0733af0be97e44bd5149ccd82c39e7787524d4941c49e6904e8a54893647cb47",
+      "bytes": 403343
+    },
+    "mace-medium-mpa-0__exfoliation.pt": {
+      "sha256": "3f23440ae510fb36076e7c8c86e0c64aac63a78c2707d709023e4051dc2ece3d",
+      "bytes": 403407
+    }
+  },
+  "heads": {
+    "exfoliation": {
+      "model": "mace:medium-mpa-0",
+      "property": "log10 exfoliation energy in meV/atom (OptB88vdW, Matbench matbench_jdft2d)",
+      "column": "log10_exfoliation_meV_atom",
+      "unit": "log10",
+      "dataset": "exfoliation",
+      "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+      "n_train": 508,
+      "n_test": 128,
+      "val_mae": 0.1081,
+      "test_metrics": {
+        "n": 128,
+        "mae_log10": 0.1266,
+        "mae_log10_ci95": [
+          0.097,
+          0.1653
+        ],
+        "rmse_log10": 0.2386,
+        "bias_log10": 0.0163,
+        "spearman": 0.6909,
+        "pearson_r": 0.5881,
+        "frac_within_0.1log10": 0.5938,
+        "frac_within_0.3log10": 0.9141
+      }
+    },
+    "band_gap_2d": {
+      "model": "mace:medium-mpa-0",
+      "property": "band gap of exfoliated monolayers in eV (OptB88vdW, JARVIS-DFT 2D)",
+      "column": "band_gap_2d_eV",
+      "unit": "eV",
+      "dataset": "jarvis_2d_gap",
+      "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+      "n_train": 882,
+      "n_test": 221,
+      "val_mae": 0.3282,
+      "test_metrics": {
+        "n": 221,
+        "mae_eV": 0.4376,
+        "mae_eV_ci95": [
+          0.3629,
+          0.5149
+        ],
+        "rmse_eV": 0.7204,
+        "bias_eV": -0.0854,
+        "spearman": 0.853,
+        "pearson_r": 0.8349,
+        "frac_within_0.3eV": 0.5385,
+        "frac_within_0.5eV": 0.6697
+      }
+    }
+  },
+  "software": {
+    "python": "3.11.14",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "packages": {
+      "ttp-arena": "0.4.0",
+      "torch": "2.15.0",
+      "numpy": "2.2.6",
+      "scipy": "1.16.3",
+      "ase": "3.30.0",
+      "pymatgen": "2026.10.24",
+      "e3nn": "0.4.4",
+      "mace-torch": "0.3.17"
+    },
+    "gpu": "NVIDIA GeForce RTX 4090, 595.112.07, 24564 MiB",
+    "git_commit": "75d66455f18caa2fff9e88a76974bab4d93724c9"
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 529.6,
+    "gpu_kwh": 0.011425216388888888,
+    "method": "nvml-energy-counter",
+    "items": 67,
+    "items_per_kwh": 5864.2
+  }
+}

@@ -1,8 +1,9 @@
-"""Multi-model agreement: merge screens from independent models and keep only what they agree on.
+"""Multi-model agreement: merge screens from architecturally distinct models and keep only what they agree on.
 
 Each model family runs in its own virtualenv and writes its own CSV; this step needs only pandas.
 Aggregation is worst-case: lowest and highest voltage, lowest specific energy, largest volume
-change, largest hull energy. Independence is counted by model FAMILY (mace, orb, sevenn, ...).
+change, largest hull energy. Distinctness is counted by model FAMILY (mace, orb, sevenn, ...).
+Distinct is not independent: their errors correlate (docs/INDEPENDENCE.md, `ttp-arena study correlation`).
 """
 
 from __future__ import annotations

@@ -1,0 +1,539 @@
+[
+  {
+    "candidate": "hea:Al1Cr1Hf1Nb1V1",
+    "independent": false,
+    "verdict": "REPRODUCED",
+    "by_model": {
+      "mace:medium-mpa-0": "REPRODUCED",
+      "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+      "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+      "chgnet:0.3.0": "REPRODUCED",
+      "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+    },
+    "details": {
+      "mace:medium-mpa-0": {
+        "candidate_id": "hea:Al1Cr1Hf1Nb1V1",
+        "model": "mace:medium-mpa-0",
+        "inputs": "results/hea/screen/inputs.json.gz",
+        "inputs_sha256": "e669b644ee32e636f59e26efec2fc644348f25d6be6b04b4a0cb7191faec248d",
+        "comparison": {
+          "h_mix_eV_per_atom": {
+            "reproduced": 0.02244136068556024,
+            "claimed": 0.022442976633707,
+            "tolerance": 0.003,
+            "ok": true
+          },
+          "density_g_cm3": {
+            "reproduced": 8.23721123096576,
+            "claimed": 8.23721126052675,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "youngs_modulus_GPa": {
+            "reproduced": 120.35016781406904,
+            "claimed": 119.73480574059838,
+            "tolerance": 5.0,
+            "ok": true
+          },
+          "pugh_G_over_K": {
+            "reproduced": 0.35911404385533596,
+            "claimed": 0.3570568958033923,
+            "tolerance": 0.03,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "orb:orb_v3_conservative_inf_mpa": {
+        "candidate_id": "hea:Al1Cr1Hf1Nb1V1",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "inputs": "results/hea/screen/inputs.json.gz",
+        "inputs_sha256": "e669b644ee32e636f59e26efec2fc644348f25d6be6b04b4a0cb7191faec248d",
+        "comparison": {
+          "h_mix_eV_per_atom": {
+            "reproduced": 0.03708364786925067,
+            "claimed": 0.03710176326610437,
+            "tolerance": 0.003,
+            "ok": true
+          },
+          "density_g_cm3": {
+            "reproduced": 8.191338499130548,
+            "claimed": 8.191321593478191,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "youngs_modulus_GPa": {
+            "reproduced": 119.51461397045583,
+            "claimed": 119.18220005655066,
+            "tolerance": 5.0,
+            "ok": true
+          },
+          "pugh_G_over_K": {
+            "reproduced": 0.36153828174335456,
+            "claimed": 0.3603139109747185,
+            "tolerance": 0.03,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "sevenn:7net-mf-ompa/mpa": {
+        "candidate_id": "hea:Al1Cr1Hf1Nb1V1",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "inputs": "results/hea/screen/inputs.json.gz",
+        "inputs_sha256": "e669b644ee32e636f59e26efec2fc644348f25d6be6b04b4a0cb7191faec248d",
+        "comparison": {
+          "h_mix_eV_per_atom": {
+            "reproduced": 0.038088944223190424,
+            "claimed": 0.038088701389453306,
+            "tolerance": 0.003,
+            "ok": true
+          },
+          "density_g_cm3": {
+            "reproduced": 8.226074501776468,
+            "claimed": 8.226074545741987,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "youngs_modulus_GPa": {
+            "reproduced": 126.22813054736922,
+            "claimed": 126.22811126956668,
+            "tolerance": 5.0,
+            "ok": true
+          },
+          "pugh_G_over_K": {
+            "reproduced": 0.3558633498392361,
+            "claimed": 0.3558636870636255,
+            "tolerance": 0.03,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "chgnet:0.3.0": {
+        "candidate_id": "hea:Al1Cr1Hf1Nb1V1",
+        "model": "chgnet:0.3.0",
+        "inputs": "results/hea/screen/inputs.json.gz",
+        "inputs_sha256": "e669b644ee32e636f59e26efec2fc644348f25d6be6b04b4a0cb7191faec248d",
+        "comparison": {
+          "h_mix_eV_per_atom": {
+            "reproduced": -0.09100239365189289,
+            "claimed": -0.09100191239957667,
+            "tolerance": 0.003,
+            "ok": true
+          },
+          "density_g_cm3": {
+            "reproduced": 8.24434294495421,
+            "claimed": 8.244341464388544,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "youngs_modulus_GPa": {
+            "reproduced": 109.10881599609387,
+            "claimed": 109.10579132367523,
+            "tolerance": 5.0,
+            "ok": true
+          },
+          "pugh_G_over_K": {
+            "reproduced": 0.2552722104655859,
+            "claimed": 0.255265288143706,
+            "tolerance": 0.03,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "mattersim:MatterSim-v1.0.0-5M.pth": {
+        "candidate_id": "hea:Al1Cr1Hf1Nb1V1",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "inputs": "results/hea/screen/inputs.json.gz",
+        "inputs_sha256": "e669b644ee32e636f59e26efec2fc644348f25d6be6b04b4a0cb7191faec248d",
+        "comparison": {
+          "h_mix_eV_per_atom": {
+            "reproduced": -0.011457968641211735,
+            "claimed": -0.011456498393306092,
+            "tolerance": 0.003,
+            "ok": true
+          },
+          "density_g_cm3": {
+            "reproduced": 8.18690124751227,
+            "claimed": 8.186905918860603,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "youngs_modulus_GPa": {
+            "reproduced": 83.4894010303978,
+            "claimed": 83.48792510351082,
+            "tolerance": 5.0,
+            "ok": true
+          },
+          "pugh_G_over_K": {
+            "reproduced": 0.32009117014042915,
+            "claimed": 0.3200875574620168,
+            "tolerance": 0.03,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      }
+    }
+  },
+  {
+    "candidate": "hea:Al1Cr1Hf1Ti1V1",
+    "independent": false,
+    "verdict": "REPRODUCED",
+    "by_model": {
+      "mace:medium-mpa-0": "REPRODUCED",
+      "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+      "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+      "chgnet:0.3.0": "REPRODUCED",
+      "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+    },
+    "details": {
+      "mace:medium-mpa-0": {
+        "candidate_id": "hea:Al1Cr1Hf1Ti1V1",
+        "model": "mace:medium-mpa-0",
+        "inputs": "results/hea/screen/inputs.json.gz",
+        "inputs_sha256": "e669b644ee32e636f59e26efec2fc644348f25d6be6b04b4a0cb7191faec248d",
+        "comparison": {
+          "h_mix_eV_per_atom": {
+            "reproduced": -0.00522904631532306,
+            "claimed": -0.0052287843492297,
+            "tolerance": 0.003,
+            "ok": true
+          },
+          "density_g_cm3": {
+            "reproduced": 7.461064632378333,
+            "claimed": 7.461064817008415,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "youngs_modulus_GPa": {
+            "reproduced": 133.34288759272422,
+            "claimed": 133.3412919751046,
+            "tolerance": 5.0,
+            "ok": true
+          },
+          "pugh_G_over_K": {
+            "reproduced": 0.43409516787553465,
+            "claimed": 0.4340911840087348,
+            "tolerance": 0.03,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "orb:orb_v3_conservative_inf_mpa": {
+        "candidate_id": "hea:Al1Cr1Hf1Ti1V1",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "inputs": "results/hea/screen/inputs.json.gz",
+        "inputs_sha256": "e669b644ee32e636f59e26efec2fc644348f25d6be6b04b4a0cb7191faec248d",
+        "comparison": {
+          "h_mix_eV_per_atom": {
+            "reproduced": 0.0037630634543344144,
+            "claimed": 0.0037927686432261964,
+            "tolerance": 0.003,
+            "ok": true
+          },
+          "density_g_cm3": {
+            "reproduced": 7.420302097379095,
+            "claimed": 7.4197761619179525,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "youngs_modulus_GPa": {
+            "reproduced": 111.30389283026831,
+            "claimed": 109.49934162291142,
+            "tolerance": 5.0,
+            "ok": true
+          },
+          "pugh_G_over_K": {
+            "reproduced": 0.3619809547567018,
+            "claimed": 0.35523960462946974,
+            "tolerance": 0.03,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "sevenn:7net-mf-ompa/mpa": {
+        "candidate_id": "hea:Al1Cr1Hf1Ti1V1",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "inputs": "results/hea/screen/inputs.json.gz",
+        "inputs_sha256": "e669b644ee32e636f59e26efec2fc644348f25d6be6b04b4a0cb7191faec248d",
+        "comparison": {
+          "h_mix_eV_per_atom": {
+            "reproduced": 0.003722859017642577,
+            "claimed": 0.0037234241579771066,
+            "tolerance": 0.003,
+            "ok": true
+          },
+          "density_g_cm3": {
+            "reproduced": 7.429440853107804,
+            "claimed": 7.42944076597886,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "youngs_modulus_GPa": {
+            "reproduced": 110.7916224788981,
+            "claimed": 110.79145250507378,
+            "tolerance": 5.0,
+            "ok": true
+          },
+          "pugh_G_over_K": {
+            "reproduced": 0.3432094571419839,
+            "claimed": 0.34320921104326246,
+            "tolerance": 0.03,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "chgnet:0.3.0": {
+        "candidate_id": "hea:Al1Cr1Hf1Ti1V1",
+        "model": "chgnet:0.3.0",
+        "inputs": "results/hea/screen/inputs.json.gz",
+        "inputs_sha256": "e669b644ee32e636f59e26efec2fc644348f25d6be6b04b4a0cb7191faec248d",
+        "comparison": {
+          "h_mix_eV_per_atom": {
+            "reproduced": -0.12728931432888757,
+            "claimed": -0.1272889611161787,
+            "tolerance": 0.003,
+            "ok": true
+          },
+          "density_g_cm3": {
+            "reproduced": 7.429281269445125,
+            "claimed": 7.429281161795483,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "youngs_modulus_GPa": {
+            "reproduced": 98.0615005175288,
+            "claimed": 98.06041559362092,
+            "tolerance": 5.0,
+            "ok": true
+          },
+          "pugh_G_over_K": {
+            "reproduced": 0.2697399805274448,
+            "claimed": 0.26974174342254287,
+            "tolerance": 0.03,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "mattersim:MatterSim-v1.0.0-5M.pth": {
+        "candidate_id": "hea:Al1Cr1Hf1Ti1V1",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "inputs": "results/hea/screen/inputs.json.gz",
+        "inputs_sha256": "e669b644ee32e636f59e26efec2fc644348f25d6be6b04b4a0cb7191faec248d",
+        "comparison": {
+          "h_mix_eV_per_atom": {
+            "reproduced": -0.050707466808365353,
+            "claimed": -0.050706530794686344,
+            "tolerance": 0.003,
+            "ok": true
+          },
+          "density_g_cm3": {
+            "reproduced": 7.395869334777293,
+            "claimed": 7.395869315515969,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "youngs_modulus_GPa": {
+            "reproduced": 52.01915214055187,
+            "claimed": 52.019334767093085,
+            "tolerance": 5.0,
+            "ok": true
+          },
+          "pugh_G_over_K": {
+            "reproduced": 0.21645761953632453,
+            "claimed": 0.21646185653764932,
+            "tolerance": 0.03,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      }
+    }
+  },
+  {
+    "candidate": "hea:Al1Cr1Mo1V1Zr1",
+    "independent": false,
+    "verdict": "REPRODUCED",
+    "by_model": {
+      "mace:medium-mpa-0": "REPRODUCED",
+      "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+      "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+      "chgnet:0.3.0": "REPRODUCED",
+      "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+    },
+    "details": {
+      "mace:medium-mpa-0": {
+        "candidate_id": "hea:Al1Cr1Mo1V1Zr1",
+        "model": "mace:medium-mpa-0",
+        "inputs": "results/hea/screen/inputs.json.gz",
+        "inputs_sha256": "e669b644ee32e636f59e26efec2fc644348f25d6be6b04b4a0cb7191faec248d",
+        "comparison": {
+          "h_mix_eV_per_atom": {
+            "reproduced": 0.02248049665380414,
+            "claimed": 0.0224804348415812,
+            "tolerance": 0.003,
+            "ok": true
+          },
+          "density_g_cm3": {
+            "reproduced": 6.69368389411838,
+            "claimed": 6.693684175152844,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "youngs_modulus_GPa": {
+            "reproduced": 140.5372642024383,
+            "claimed": 140.53813158399683,
+            "tolerance": 5.0,
+            "ok": true
+          },
+          "pugh_G_over_K": {
+            "reproduced": 0.35714527783760414,
+            "claimed": 0.3571449331712942,
+            "tolerance": 0.03,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "orb:orb_v3_conservative_inf_mpa": {
+        "candidate_id": "hea:Al1Cr1Mo1V1Zr1",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "inputs": "results/hea/screen/inputs.json.gz",
+        "inputs_sha256": "e669b644ee32e636f59e26efec2fc644348f25d6be6b04b4a0cb7191faec248d",
+        "comparison": {
+          "h_mix_eV_per_atom": {
+            "reproduced": 0.019295559989082278,
+            "claimed": 0.019282817840574396,
+            "tolerance": 0.003,
+            "ok": true
+          },
+          "density_g_cm3": {
+            "reproduced": 6.670336979400625,
+            "claimed": 6.670319789490233,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "youngs_modulus_GPa": {
+            "reproduced": 136.87151421885386,
+            "claimed": 136.829416988496,
+            "tolerance": 5.0,
+            "ok": true
+          },
+          "pugh_G_over_K": {
+            "reproduced": 0.3670079018095511,
+            "claimed": 0.3665622844749926,
+            "tolerance": 0.03,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "sevenn:7net-mf-ompa/mpa": {
+        "candidate_id": "hea:Al1Cr1Mo1V1Zr1",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "inputs": "results/hea/screen/inputs.json.gz",
+        "inputs_sha256": "e669b644ee32e636f59e26efec2fc644348f25d6be6b04b4a0cb7191faec248d",
+        "comparison": {
+          "h_mix_eV_per_atom": {
+            "reproduced": 0.008484809486953182,
+            "claimed": 0.00848514945418799,
+            "tolerance": 0.003,
+            "ok": true
+          },
+          "density_g_cm3": {
+            "reproduced": 6.691257407773521,
+            "claimed": 6.691257447663879,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "youngs_modulus_GPa": {
+            "reproduced": 137.6295360857609,
+            "claimed": 137.62942225763516,
+            "tolerance": 5.0,
+            "ok": true
+          },
+          "pugh_G_over_K": {
+            "reproduced": 0.34627200237527844,
+            "claimed": 0.34627154999490284,
+            "tolerance": 0.03,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "chgnet:0.3.0": {
+        "candidate_id": "hea:Al1Cr1Mo1V1Zr1",
+        "model": "chgnet:0.3.0",
+        "inputs": "results/hea/screen/inputs.json.gz",
+        "inputs_sha256": "e669b644ee32e636f59e26efec2fc644348f25d6be6b04b4a0cb7191faec248d",
+        "comparison": {
+          "h_mix_eV_per_atom": {
+            "reproduced": -0.11373890770806305,
+            "claimed": -0.11373855008019262,
+            "tolerance": 0.003,
+            "ok": true
+          },
+          "density_g_cm3": {
+            "reproduced": 6.679628160417492,
+            "claimed": 6.6796285907436355,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "youngs_modulus_GPa": {
+            "reproduced": 107.3880375844148,
+            "claimed": 107.38985800360527,
+            "tolerance": 5.0,
+            "ok": true
+          },
+          "pugh_G_over_K": {
+            "reproduced": 0.23858712950300626,
+            "claimed": 0.23859128534049645,
+            "tolerance": 0.03,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "mattersim:MatterSim-v1.0.0-5M.pth": {
+        "candidate_id": "hea:Al1Cr1Mo1V1Zr1",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "inputs": "results/hea/screen/inputs.json.gz",
+        "inputs_sha256": "e669b644ee32e636f59e26efec2fc644348f25d6be6b04b4a0cb7191faec248d",
+        "comparison": {
+          "h_mix_eV_per_atom": {
+            "reproduced": -0.023976904374581665,
+            "claimed": -0.023975999267012327,
+            "tolerance": 0.003,
+            "ok": true
+          },
+          "density_g_cm3": {
+            "reproduced": 6.652686272825946,
+            "claimed": 6.65268662063816,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "youngs_modulus_GPa": {
+            "reproduced": 96.5379666493299,
+            "claimed": 96.53761477700331,
+            "tolerance": 5.0,
+            "ok": true
+          },
+          "pugh_G_over_K": {
+            "reproduced": 0.33780450522930267,
+            "claimed": 0.3378028828098454,
+            "tolerance": 0.03,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      }
+    }
+  }
+]

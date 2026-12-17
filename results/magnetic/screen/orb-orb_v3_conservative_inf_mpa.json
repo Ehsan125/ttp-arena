@@ -1,0 +1,70 @@
+{
+  "domain": "magnetic",
+  "model": "orb:orb_v3_conservative_inf_mpa",
+  "n_candidates": 60,
+  "n_controls": 8,
+  "seed": 0,
+  "inputs_sha256": "45c9978da13348144456b0e458115bb11fa2348cebf556bd8c2acac13df32938",
+  "checkpoints": {
+    "e3106cc9506964e2f567df0dd27fe0d437432ff9b1954de8b7f1c07426c48f72.ea21ddc845408d9e6d1e3c4c3bd59803a9f8daf5829350045b8a8a4448a10d3c": {
+      "sha256": "bd1840d1488f3cd01d213970d9618a63f971590ad45e5e83bf5404d4b95d216a",
+      "bytes": 102097517
+    },
+    "orb-orb_v3_conservative_inf_mpa__magnetization.pt": {
+      "sha256": "070de70b6d234194ce91b0768ff248d2cb538d3c2b51d3f1f21bc42d24eb1d86",
+      "bytes": 403631
+    }
+  },
+  "heads": {
+    "magnetization": {
+      "model": "orb:orb_v3_conservative_inf_mpa",
+      "property": "mu0*M of the ferromagnetic DFT cell in tesla (OptB88vdW, JARVIS-DFT)",
+      "column": "mu0_Ms_T",
+      "unit": "T",
+      "dataset": "jarvis_magnetization",
+      "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+      "n_train": 11200,
+      "n_test": 2800,
+      "val_mae": 0.0479,
+      "test_metrics": {
+        "n": 2800,
+        "mae_T": 0.049,
+        "mae_T_ci95": [
+          0.0457,
+          0.0526
+        ],
+        "rmse_T": 0.1049,
+        "bias_T": -0.0039,
+        "spearman": 0.9269,
+        "pearson_r": 0.9389,
+        "frac_within_0.05T": 0.7375,
+        "frac_within_0.1T": 0.8664
+      }
+    }
+  },
+  "software": {
+    "python": "3.11.14",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "packages": {
+      "ttp-arena": "0.4.0",
+      "torch": "2.15.0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "ase": "3.30.0",
+      "pymatgen": "2026.10.24",
+      "e3nn": "0.4.4",
+      "mace-torch": "0.3.17",
+      "orb-models": "0.5.5"
+    },
+    "gpu": "NVIDIA GeForce RTX 4090, 595.112.07, 24564 MiB",
+    "git_commit": "736ea422c06f3420a6b85b3c893d10a86d7a1430"
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 369.7,
+    "gpu_kwh": 0.00811592052350511,
+    "method": "nvidia-smi-power-sampling",
+    "items": 68,
+    "items_per_kwh": 8378.6
+  }
+}

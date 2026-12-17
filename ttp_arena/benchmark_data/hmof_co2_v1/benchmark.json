@@ -1,0 +1,15 @@
+{
+  "name": "hmof-co2-v1",
+  "version": 1,
+  "domain": "mof",
+  "quantity": "co2_working_capacity_mol_kg",
+  "unit": "mol/kg",
+  "kind": "literature",
+  "source": "hMOF (Bobbitt et al., J. Phys. Chem. C 120, 27328 (2016), doi:10.1021/acs.jpcc.6b08729), JARVIS mirror on Figshare, file 30972655",
+  "license": "public NIST JARVIS data (no licence string on Figshare); only identifiers and values are redistributed here",
+  "evaluator": "head:co2_capacity",
+  "covers": [
+    "co2_capacity"
+  ],
+  "description": "CO2 working capacity 0.1 to 2.5 bar of hypothetical MOFs, grand-canonical Monte Carlo with a classical force field. 1,600 of 8,000 rows, held out from every head's training (Matbench fold protocol, fold 0)."
+}

@@ -1,0 +1,56 @@
+{
+  "chgnet-0.3.0": {
+    "checkpoints": {
+      "chgnet_0.3.0_e29f68s314m37.pth.tar": {
+        "bytes": 4863221,
+        "sha256": "d14ab7c0f093efe64b60a7bcd540bca10e74fb7f46c86108a079af60524659d1"
+      }
+    },
+    "heads": {},
+    "model": "chgnet:0.3.0"
+  },
+  "mace-medium-mpa-0": {
+    "checkpoints": {
+      "constants.pt": {
+        "bytes": 4716580,
+        "sha256": "279fb1f7844b2b85df092550bf7854a70fe3b427b312672f6a1e1fef0a786876"
+      },
+      "macempa0mediummodel": {
+        "bytes": 79462305,
+        "sha256": "75428afe3a1d7d8062e19bcaabd5c433623cabf308242ec9fb493e38604fb638"
+      }
+    },
+    "heads": {},
+    "model": "mace:medium-mpa-0"
+  },
+  "mattersim-MatterSim-v1.0.0-5M.pth": {
+    "checkpoints": {
+      "mattersim-v1.0.0-5M.pth": {
+        "bytes": 91176875,
+        "sha256": "e3df9fa708725e3d453140646c7d1838324b347a3d1214cf1440522146f872b5"
+      }
+    },
+    "heads": {},
+    "model": "mattersim:MatterSim-v1.0.0-5M.pth"
+  },
+  "orb-orb_v3_conservative_inf_mpa": {
+    "checkpoints": {
+      "e3106cc9506964e2f567df0dd27fe0d437432ff9b1954de8b7f1c07426c48f72.ea21ddc845408d9e6d1e3c4c3bd59803a9f8daf5829350045b8a8a4448a10d3c": {
+        "bytes": 102097517,
+        "sha256": "bd1840d1488f3cd01d213970d9618a63f971590ad45e5e83bf5404d4b95d216a"
+      }
+    },
+    "heads": {},
+    "model": "orb:orb_v3_conservative_inf_mpa"
+  },
+  "sevenn-7net-mf-ompa-mpa": {
+    "checkpoints": {
+      "checkpoint_sevennet_mf_ompa.pth": {
+        "bytes": 103285162,
+        "sha256": "7b7c97509f063cc49bcd4ce9205524a8ac937cbbbc453026eac14b8f4f1f91c8"
+      }
+    },
+    "heads": {},
+    "model": "sevenn:7net-mf-ompa/mpa"
+  }
+}
