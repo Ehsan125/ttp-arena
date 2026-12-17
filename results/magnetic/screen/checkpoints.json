@@ -1,0 +1,206 @@
+{
+  "chgnet-0.3.0": {
+    "checkpoints": {
+      "chgnet-0.3.0__magnetization.pt": {
+        "bytes": 203621,
+        "sha256": "92cba306e218e86593f1161b1e3ff9cd81d5c78d0ae5ede0113e7d4bff3df019"
+      },
+      "chgnet_0.3.0_e29f68s314m37.pth.tar": {
+        "bytes": 4863221,
+        "sha256": "d14ab7c0f093efe64b60a7bcd540bca10e74fb7f46c86108a079af60524659d1"
+      }
+    },
+    "heads": {
+      "magnetization": {
+        "column": "mu0_Ms_T",
+        "dataset": "jarvis_magnetization",
+        "model": "chgnet:0.3.0",
+        "n_test": 2800,
+        "n_train": 11200,
+        "property": "mu0*M of the ferromagnetic DFT cell in tesla (OptB88vdW, JARVIS-DFT)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_T": -0.0034,
+          "frac_within_0.05T": 0.6918,
+          "frac_within_0.1T": 0.835,
+          "mae_T": 0.0552,
+          "mae_T_ci95": [
+            0.0516,
+            0.0589
+          ],
+          "n": 2800,
+          "pearson_r": 0.9309,
+          "rmse_T": 0.1112,
+          "spearman": 0.907
+        },
+        "unit": "T",
+        "val_mae": 0.0559
+      }
+    },
+    "model": "chgnet:0.3.0"
+  },
+  "mace-medium-mpa-0": {
+    "checkpoints": {
+      "constants.pt": {
+        "bytes": 4716580,
+        "sha256": "279fb1f7844b2b85df092550bf7854a70fe3b427b312672f6a1e1fef0a786876"
+      },
+      "mace-medium-mpa-0__magnetization.pt": {
+        "bytes": 403435,
+        "sha256": "05cc77e29cb0f0ef9011e9871311e4eda78c60c19a5abc727f18205ebd710701"
+      },
+      "macempa0mediummodel": {
+        "bytes": 79462305,
+        "sha256": "75428afe3a1d7d8062e19bcaabd5c433623cabf308242ec9fb493e38604fb638"
+      }
+    },
+    "heads": {
+      "magnetization": {
+        "column": "mu0_Ms_T",
+        "dataset": "jarvis_magnetization",
+        "model": "mace:medium-mpa-0",
+        "n_test": 2800,
+        "n_train": 11200,
+        "property": "mu0*M of the ferromagnetic DFT cell in tesla (OptB88vdW, JARVIS-DFT)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_T": -0.0052,
+          "frac_within_0.05T": 0.7186,
+          "frac_within_0.1T": 0.8493,
+          "mae_T": 0.0539,
+          "mae_T_ci95": [
+            0.0498,
+            0.058
+          ],
+          "n": 2800,
+          "pearson_r": 0.9204,
+          "rmse_T": 0.1192,
+          "spearman": 0.9106
+        },
+        "unit": "T",
+        "val_mae": 0.0569
+      }
+    },
+    "model": "mace:medium-mpa-0"
+  },
+  "mattersim-MatterSim-v1.0.0-5M.pth": {
+    "checkpoints": {
+      "mattersim-MatterSim-v1.0.0-5M.pth__magnetization.pt": {
+        "bytes": 403659,
+        "sha256": "154a248742e5b56a2345ed7f0f4155c32d19efba46fb6e743d437081fced4aa0"
+      },
+      "mattersim-v1.0.0-5M.pth": {
+        "bytes": 91176875,
+        "sha256": "e3df9fa708725e3d453140646c7d1838324b347a3d1214cf1440522146f872b5"
+      }
+    },
+    "heads": {
+      "magnetization": {
+        "column": "mu0_Ms_T",
+        "dataset": "jarvis_magnetization",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "n_test": 2800,
+        "n_train": 11200,
+        "property": "mu0*M of the ferromagnetic DFT cell in tesla (OptB88vdW, JARVIS-DFT)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_T": -0.0023,
+          "frac_within_0.05T": 0.7204,
+          "frac_within_0.1T": 0.8611,
+          "mae_T": 0.0525,
+          "mae_T_ci95": [
+            0.0486,
+            0.0567
+          ],
+          "n": 2800,
+          "pearson_r": 0.9217,
+          "rmse_T": 0.1183,
+          "spearman": 0.9143
+        },
+        "unit": "T",
+        "val_mae": 0.0546
+      }
+    },
+    "model": "mattersim:MatterSim-v1.0.0-5M.pth"
+  },
+  "orb-orb_v3_conservative_inf_mpa": {
+    "checkpoints": {
+      "e3106cc9506964e2f567df0dd27fe0d437432ff9b1954de8b7f1c07426c48f72.ea21ddc845408d9e6d1e3c4c3bd59803a9f8daf5829350045b8a8a4448a10d3c": {
+        "bytes": 102097517,
+        "sha256": "bd1840d1488f3cd01d213970d9618a63f971590ad45e5e83bf5404d4b95d216a"
+      },
+      "orb-orb_v3_conservative_inf_mpa__magnetization.pt": {
+        "bytes": 403631,
+        "sha256": "070de70b6d234194ce91b0768ff248d2cb538d3c2b51d3f1f21bc42d24eb1d86"
+      }
+    },
+    "heads": {
+      "magnetization": {
+        "column": "mu0_Ms_T",
+        "dataset": "jarvis_magnetization",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "n_test": 2800,
+        "n_train": 11200,
+        "property": "mu0*M of the ferromagnetic DFT cell in tesla (OptB88vdW, JARVIS-DFT)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_T": -0.0039,
+          "frac_within_0.05T": 0.7375,
+          "frac_within_0.1T": 0.8664,
+          "mae_T": 0.049,
+          "mae_T_ci95": [
+            0.0457,
+            0.0526
+          ],
+          "n": 2800,
+          "pearson_r": 0.9389,
+          "rmse_T": 0.1049,
+          "spearman": 0.9269
+        },
+        "unit": "T",
+        "val_mae": 0.0479
+      }
+    },
+    "model": "orb:orb_v3_conservative_inf_mpa"
+  },
+  "sevenn-7net-mf-ompa-mpa": {
+    "checkpoints": {
+      "checkpoint_sevennet_mf_ompa.pth": {
+        "bytes": 103285162,
+        "sha256": "7b7c97509f063cc49bcd4ce9205524a8ac937cbbbc453026eac14b8f4f1f91c8"
+      },
+      "sevenn-7net-mf-ompa-mpa__magnetization.pt": {
+        "bytes": 270399,
+        "sha256": "83b4bec692d4e34a22484e50914e7bd822683675e93bed48b31ea901301b618e"
+      }
+    },
+    "heads": {
+      "magnetization": {
+        "column": "mu0_Ms_T",
+        "dataset": "jarvis_magnetization",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "n_test": 2800,
+        "n_train": 11200,
+        "property": "mu0*M of the ferromagnetic DFT cell in tesla (OptB88vdW, JARVIS-DFT)",
+        "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+        "test_metrics": {
+          "bias_T": -0.0054,
+          "frac_within_0.05T": 0.6886,
+          "frac_within_0.1T": 0.8282,
+          "mae_T": 0.0581,
+          "mae_T_ci95": [
+            0.0542,
+            0.0622
+          ],
+          "n": 2800,
+          "pearson_r": 0.9158,
+          "rmse_T": 0.1225,
+          "spearman": 0.9018
+        },
+        "unit": "T",
+        "val_mae": 0.0585
+      }
+    },
+    "model": "sevenn:7net-mf-ompa/mpa"
+  }
+}

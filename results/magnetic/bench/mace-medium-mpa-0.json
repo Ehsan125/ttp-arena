@@ -1,0 +1,28 @@
+{
+  "domain": "magnetic",
+  "model": "mace:medium-mpa-0",
+  "benchmarks": [
+    "jarvis-magnetization-v1"
+  ],
+  "metrics": {
+    "jarvis_magnetization_v1": {
+      "n": 2800,
+      "n_failed": 0,
+      "unit": "T",
+      "mae": 0.053862,
+      "mae_ci95": [
+        0.04984,
+        0.058037
+      ],
+      "rmse": 0.11917,
+      "bias": -0.005235,
+      "spearman": 0.9106,
+      "pearson_r": 0.9204
+    }
+  },
+  "energy": {
+    "wall_seconds": 1.8,
+    "gpu_kwh": 5.721111111111111e-06,
+    "items": 2800
+  }
+}

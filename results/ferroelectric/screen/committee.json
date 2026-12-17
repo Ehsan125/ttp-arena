@@ -1,0 +1,23 @@
+{
+  "target": "pb-free-ferroelectric-v1",
+  "domain": "ferroelectric",
+  "models": [
+    "chgnet:0.3.0",
+    "mace:medium-mpa-0",
+    "mattersim:MatterSim-v1.0.0-5M.pth",
+    "orb:orb_v3_conservative_inf_mpa",
+    "sevenn:7net-mf-ompa/mpa"
+  ],
+  "n_candidates": 60,
+  "n_passing": 0,
+  "gate_failure_counts": {
+    "dynamical_stability": 74,
+    "thermodynamic_stability": 72,
+    "double_well": 51,
+    "polarization": 46,
+    "double_well_meV_models_agree": 19,
+    "insulating": 16,
+    "no_forbidden_elements": 11,
+    "polarization_uC_cm2_models_agree": 9
+  }
+}

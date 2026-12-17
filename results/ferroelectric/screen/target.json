@@ -1,0 +1,144 @@
+{
+  "description": "Lead-free ferroelectric: polar phase 2 to 60 meV/atom below its non-polar parent for every model family (re-derived in Lean from the two raw energies), point-charge polarization of at least 10 uC/cm^2, insulating, stable.",
+  "domain": "ferroelectric",
+  "forbidden_elements": [
+    "Tc",
+    "Pm",
+    "Po",
+    "At",
+    "Rn",
+    "Fr",
+    "Ra",
+    "Ac",
+    "Th",
+    "Pa",
+    "U",
+    "Np",
+    "Pu",
+    "Pb",
+    "Cd",
+    "Hg",
+    "Tl",
+    "Be"
+  ],
+  "gates": [
+    {
+      "gate": "double_well",
+      "max": 60.0,
+      "min": 2.0,
+      "quantity": "double_well_meV",
+      "why": "deep enough to survive, shallow enough to switch"
+    },
+    {
+      "gate": "polarization",
+      "min": 10.0,
+      "quantity": "polarization_uC_cm2",
+      "why": "useful remanent polarization"
+    },
+    {
+      "gate": "insulating",
+      "min": 1.5,
+      "quantity": "band_gap_eV",
+      "why": "leakage (PBE scale)"
+    },
+    {
+      "gate": "thermodynamic_stability",
+      "max": 0.05,
+      "quantity": "e_above_hull_eV_per_atom",
+      "why": "plausibly synthesizable"
+    },
+    {
+      "gate": "dynamical_stability",
+      "min": -0.5,
+      "quantity": "min_phonon_freq_meV",
+      "why": "no imaginary modes at 0 K"
+    }
+  ],
+  "kind": "generic",
+  "lab_policy": {
+    "gates": [
+      {
+        "min": 5.0,
+        "value": "remanent_polarization_uC_cm2",
+        "why": "PUND-corrected"
+      },
+      {
+        "max": 0.001,
+        "value": "leakage_A_cm2",
+        "why": "at the coercive field"
+      },
+      {
+        "min": 6.0,
+        "value": "switching_cycles_log10",
+        "why": "endurance >= 1e6 cycles"
+      },
+      {
+        "min": 2,
+        "value": "n_samples",
+        "why": "independent samples or devices"
+      }
+    ],
+    "values": [
+      "remanent_polarization_uC_cm2",
+      "leakage_A_cm2",
+      "switching_cycles_log10",
+      "n_samples"
+    ]
+  },
+  "min_models": 2,
+  "name": "pb-free-ferroelectric-v1",
+  "quantities": [
+    {
+      "name": "double_well_meV",
+      "terms": {
+        "e_nonpolar_eV_per_atom": 1000,
+        "e_polar_eV_per_atom": -1000
+      },
+      "why": "1000 x (E(non-polar) - E(polar))"
+    },
+    {
+      "name": "polarization_uC_cm2",
+      "terms": {
+        "polarization_uC_cm2": 1
+      }
+    },
+    {
+      "name": "band_gap_eV",
+      "terms": {
+        "band_gap_eV": 1
+      }
+    },
+    {
+      "name": "e_above_hull_eV_per_atom",
+      "terms": {
+        "e_above_hull_eV_per_atom": 1
+      }
+    },
+    {
+      "name": "min_phonon_freq_meV",
+      "terms": {
+        "min_phonon_freq_meV": 1
+      }
+    }
+  ],
+  "raw": [
+    "e_polar_eV_per_atom",
+    "e_nonpolar_eV_per_atom",
+    "polarization_uC_cm2",
+    "band_gap_eV",
+    "e_above_hull_eV_per_atom",
+    "min_phonon_freq_meV"
+  ],
+  "spreads": [
+    {
+      "max": 15.0,
+      "quantity": "double_well_meV",
+      "why": "models agree within 15 meV/atom"
+    },
+    {
+      "max": 15.0,
+      "quantity": "polarization_uC_cm2",
+      "why": "models agree within 15 uC/cm^2"
+    }
+  ]
+}

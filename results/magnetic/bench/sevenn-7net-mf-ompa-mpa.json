@@ -1,0 +1,28 @@
+{
+  "domain": "magnetic",
+  "model": "sevenn:7net-mf-ompa/mpa",
+  "benchmarks": [
+    "jarvis-magnetization-v1"
+  ],
+  "metrics": {
+    "jarvis_magnetization_v1": {
+      "n": 2800,
+      "n_failed": 0,
+      "unit": "T",
+      "mae": 0.058073,
+      "mae_ci95": [
+        0.05425,
+        0.062191
+      ],
+      "rmse": 0.122455,
+      "bias": -0.005421,
+      "spearman": 0.9018,
+      "pearson_r": 0.9158
+    }
+  },
+  "energy": {
+    "wall_seconds": 1.8,
+    "gpu_kwh": 5.932309750640223e-06,
+    "items": 2800
+  }
+}

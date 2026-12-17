@@ -1,0 +1,33 @@
+{
+  "benchmark": "smidt-polarization-v1",
+  "version": 1,
+  "domain": "ferroelectric",
+  "quantity": "polarization_uC_cm2",
+  "kind": "dft",
+  "reference_sha256": "080fb416e4828e84a2d5e0bc7f19b5051e7b53ce2916cd6e30ad9621b10af998",
+  "locked": true,
+  "model": "orb:orb_v3_conservative_inf_mpa",
+  "family": 2,
+  "metrics": {
+    "n": 45,
+    "n_failed": 0,
+    "unit": "uC/cm^2",
+    "mae": 10.32247,
+    "mae_ci95": [
+      7.525699,
+      13.23288
+    ],
+    "rmse": 14.38274,
+    "bias": -4.879704,
+    "spearman": 0.8904,
+    "pearson_r": 0.9129
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 2.0,
+    "gpu_kwh": 2.730781505078986e-05,
+    "method": "nvidia-smi-power-sampling",
+    "items": 45,
+    "items_per_kwh": 1647879.9
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "target": "re-free-magnet-v1",
+  "domain": "magnetic",
+  "models": [
+    "chgnet:0.3.0",
+    "mace:medium-mpa-0",
+    "mattersim:MatterSim-v1.0.0-5M.pth",
+    "orb:orb_v3_conservative_inf_mpa",
+    "sevenn:7net-mf-ompa/mpa"
+  ],
+  "n_candidates": 60,
+  "n_passing": 0,
+  "gate_failure_counts": {
+    "thermodynamic_stability": 63,
+    "magnetization": 61,
+    "dynamical_stability": 57,
+    "easy_axis_possible": 33,
+    "mu0_Ms_T_models_agree": 26,
+    "no_forbidden_elements": 15
+  }
+}

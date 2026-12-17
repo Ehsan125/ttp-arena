@@ -1,0 +1,73 @@
+{
+  "domain": "magnetic",
+  "model": "mace:medium-mpa-0",
+  "n_candidates": 60,
+  "n_controls": 8,
+  "seed": 0,
+  "inputs_sha256": "45c9978da13348144456b0e458115bb11fa2348cebf556bd8c2acac13df32938",
+  "checkpoints": {
+    "macempa0mediummodel": {
+      "sha256": "75428afe3a1d7d8062e19bcaabd5c433623cabf308242ec9fb493e38604fb638",
+      "bytes": 79462305
+    },
+    "constants.pt": {
+      "sha256": "279fb1f7844b2b85df092550bf7854a70fe3b427b312672f6a1e1fef0a786876",
+      "bytes": 4716580
+    },
+    "mace-medium-mpa-0__magnetization.pt": {
+      "sha256": "05cc77e29cb0f0ef9011e9871311e4eda78c60c19a5abc727f18205ebd710701",
+      "bytes": 403435
+    }
+  },
+  "heads": {
+    "magnetization": {
+      "model": "mace:medium-mpa-0",
+      "property": "mu0*M of the ferromagnetic DFT cell in tesla (OptB88vdW, JARVIS-DFT)",
+      "column": "mu0_Ms_T",
+      "unit": "T",
+      "dataset": "jarvis_magnetization",
+      "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on the other folds, tested on fold 0",
+      "n_train": 11200,
+      "n_test": 2800,
+      "val_mae": 0.0569,
+      "test_metrics": {
+        "n": 2800,
+        "mae_T": 0.0539,
+        "mae_T_ci95": [
+          0.0498,
+          0.058
+        ],
+        "rmse_T": 0.1192,
+        "bias_T": -0.0052,
+        "spearman": 0.9106,
+        "pearson_r": 0.9204,
+        "frac_within_0.05T": 0.7186,
+        "frac_within_0.1T": 0.8493
+      }
+    }
+  },
+  "software": {
+    "python": "3.11.14",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "packages": {
+      "ttp-arena": "0.4.0",
+      "torch": "2.15.0",
+      "numpy": "2.2.6",
+      "scipy": "1.16.3",
+      "ase": "3.30.0",
+      "pymatgen": "2026.10.24",
+      "e3nn": "0.4.4",
+      "mace-torch": "0.3.17"
+    },
+    "gpu": "NVIDIA GeForce RTX 4090, 595.112.07, 24564 MiB",
+    "git_commit": "736ea422c06f3420a6b85b3c893d10a86d7a1430"
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 434.6,
+    "gpu_kwh": 0.008287745,
+    "method": "nvml-energy-counter",
+    "items": 68,
+    "items_per_kwh": 8204.9
+  }
+}

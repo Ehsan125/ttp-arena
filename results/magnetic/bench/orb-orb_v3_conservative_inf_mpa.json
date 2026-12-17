@@ -1,0 +1,28 @@
+{
+  "domain": "magnetic",
+  "model": "orb:orb_v3_conservative_inf_mpa",
+  "benchmarks": [
+    "jarvis-magnetization-v1"
+  ],
+  "metrics": {
+    "jarvis_magnetization_v1": {
+      "n": 2800,
+      "n_failed": 0,
+      "unit": "T",
+      "mae": 0.049008,
+      "mae_ci95": [
+        0.045716,
+        0.052604
+      ],
+      "rmse": 0.104861,
+      "bias": -0.003947,
+      "spearman": 0.9269,
+      "pearson_r": 0.9389
+    }
+  },
+  "energy": {
+    "wall_seconds": 1.9,
+    "gpu_kwh": 6.182135858664292e-06,
+    "items": 2800
+  }
+}

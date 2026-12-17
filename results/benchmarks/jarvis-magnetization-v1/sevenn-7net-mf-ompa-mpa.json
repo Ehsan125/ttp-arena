@@ -1,0 +1,33 @@
+{
+  "benchmark": "jarvis-magnetization-v1",
+  "version": 1,
+  "domain": "magnetic",
+  "quantity": "mu0_Ms_T",
+  "kind": "dft",
+  "reference_sha256": "adf6bf0abea38f2d63071a207a2687a091ceb05890cec2bfdbd8ef11acdd8a34",
+  "locked": true,
+  "model": "sevenn:7net-mf-ompa/mpa",
+  "family": 3,
+  "metrics": {
+    "n": 2800,
+    "n_failed": 0,
+    "unit": "T",
+    "mae": 0.058073,
+    "mae_ci95": [
+      0.05425,
+      0.062191
+    ],
+    "rmse": 0.122455,
+    "bias": -0.005421,
+    "spearman": 0.9018,
+    "pearson_r": 0.9158
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 1.8,
+    "gpu_kwh": 5.932309750640223e-06,
+    "method": "nvidia-smi-power-sampling",
+    "items": 2800,
+    "items_per_kwh": 471991537.5
+  }
+}

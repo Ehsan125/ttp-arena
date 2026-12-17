@@ -1,0 +1,43 @@
+{
+  "domain": "ferroelectric",
+  "model": "sevenn:7net-mf-ompa/mpa",
+  "benchmarks": [
+    "smidt-double-well-v1",
+    "smidt-polarization-v1"
+  ],
+  "metrics": {
+    "smidt_double_well_v1": {
+      "n": 45,
+      "n_failed": 0,
+      "unit": "meV/atom",
+      "mae": 6.16101,
+      "mae_ci95": [
+        2.392026,
+        11.355995
+      ],
+      "rmse": 16.59409,
+      "bias": 0.229526,
+      "spearman": 0.8349,
+      "pearson_r": 0.9798
+    },
+    "smidt_polarization_v1": {
+      "n": 45,
+      "n_failed": 0,
+      "unit": "uC/cm^2",
+      "mae": 9.958253,
+      "mae_ci95": [
+        7.147497,
+        12.897088
+      ],
+      "rmse": 14.073285,
+      "bias": -5.31827,
+      "spearman": 0.8972,
+      "pearson_r": 0.9204
+    }
+  },
+  "energy": {
+    "wall_seconds": 260.2,
+    "gpu_kwh": 0.0063790764112389604,
+    "items": 90
+  }
+}

@@ -1,0 +1,449 @@
+[
+  {
+    "candidate": "mp-aaacrecr:Zr2MnFe3",
+    "independent": false,
+    "verdict": "NOT_REPRODUCED",
+    "by_model": {
+      "mace:medium-mpa-0": "REPRODUCED",
+      "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+      "sevenn:7net-mf-ompa/mpa": "NOT_REPRODUCED",
+      "chgnet:0.3.0": "NOT_REPRODUCED",
+      "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+    },
+    "details": {
+      "mace:medium-mpa-0": {
+        "candidate_id": "mp-aaacrecr:Zr2MnFe3",
+        "model": "mace:medium-mpa-0",
+        "inputs": "results/magnetic/screen/inputs.json.gz",
+        "inputs_sha256": "45c9978da13348144456b0e458115bb11fa2348cebf556bd8c2acac13df32938",
+        "comparison": {
+          "mu0_Ms_T": {
+            "reproduced": 0.7517418265342712,
+            "claimed": 0.7517467737197876,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "uniaxial": {
+            "reproduced": 1.0,
+            "claimed": 1.0,
+            "tolerance": 0.0,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 1.7432082179965236,
+            "claimed": 1.747247681755696,
+            "tolerance": 0.5,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "orb:orb_v3_conservative_inf_mpa": {
+        "candidate_id": "mp-aaacrecr:Zr2MnFe3",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "inputs": "results/magnetic/screen/inputs.json.gz",
+        "inputs_sha256": "45c9978da13348144456b0e458115bb11fa2348cebf556bd8c2acac13df32938",
+        "comparison": {
+          "mu0_Ms_T": {
+            "reproduced": 0.6583972573280334,
+            "claimed": 0.6587387919425964,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "uniaxial": {
+            "reproduced": 1.0,
+            "claimed": 1.0,
+            "tolerance": 0.0,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 1.889482852453577,
+            "claimed": 1.961526723774025,
+            "tolerance": 0.5,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "sevenn:7net-mf-ompa/mpa": {
+        "candidate_id": "mp-aaacrecr:Zr2MnFe3",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "inputs": "results/magnetic/screen/inputs.json.gz",
+        "inputs_sha256": "45c9978da13348144456b0e458115bb11fa2348cebf556bd8c2acac13df32938",
+        "comparison": {
+          "mu0_Ms_T": {
+            "reproduced": 0.8251264095306396,
+            "claimed": 0.8251265287399292,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "uniaxial": {
+            "reproduced": 1.0,
+            "claimed": 1.0,
+            "tolerance": 0.0,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 1.8239154760416278,
+            "claimed": 1.0734187693548893,
+            "tolerance": 0.5,
+            "ok": false
+          }
+        },
+        "verdict": "NOT_REPRODUCED"
+      },
+      "chgnet:0.3.0": {
+        "candidate_id": "mp-aaacrecr:Zr2MnFe3",
+        "model": "chgnet:0.3.0",
+        "inputs": "results/magnetic/screen/inputs.json.gz",
+        "inputs_sha256": "45c9978da13348144456b0e458115bb11fa2348cebf556bd8c2acac13df32938",
+        "comparison": {
+          "mu0_Ms_T": {
+            "reproduced": 0.7462642788887024,
+            "claimed": 0.746266782283783,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "uniaxial": {
+            "reproduced": 1.0,
+            "claimed": 1.0,
+            "tolerance": 0.0,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": -0.7816429417730105,
+            "claimed": -0.1378676746595199,
+            "tolerance": 0.5,
+            "ok": false
+          }
+        },
+        "verdict": "NOT_REPRODUCED"
+      },
+      "mattersim:MatterSim-v1.0.0-5M.pth": {
+        "candidate_id": "mp-aaacrecr:Zr2MnFe3",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "inputs": "results/magnetic/screen/inputs.json.gz",
+        "inputs_sha256": "45c9978da13348144456b0e458115bb11fa2348cebf556bd8c2acac13df32938",
+        "comparison": {
+          "mu0_Ms_T": {
+            "reproduced": 0.7837778925895691,
+            "claimed": 0.7837781310081482,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "uniaxial": {
+            "reproduced": 1.0,
+            "claimed": 1.0,
+            "tolerance": 0.0,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 1.0533058444307413,
+            "claimed": 1.123396970164671,
+            "tolerance": 0.5,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      }
+    }
+  },
+  {
+    "candidate": "mp-aaacfaae:MnGa",
+    "independent": false,
+    "verdict": "NOT_REPRODUCED",
+    "by_model": {
+      "mace:medium-mpa-0": "REPRODUCED",
+      "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+      "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+      "chgnet:0.3.0": "NOT_REPRODUCED",
+      "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+    },
+    "details": {
+      "mace:medium-mpa-0": {
+        "candidate_id": "mp-aaacfaae:MnGa",
+        "model": "mace:medium-mpa-0",
+        "inputs": "results/magnetic/screen/inputs.json.gz",
+        "inputs_sha256": "45c9978da13348144456b0e458115bb11fa2348cebf556bd8c2acac13df32938",
+        "comparison": {
+          "mu0_Ms_T": {
+            "reproduced": 1.1165069341659546,
+            "claimed": 1.116504192352295,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "uniaxial": {
+            "reproduced": 1.0,
+            "claimed": 1.0,
+            "tolerance": 0.0,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 3.8653436839747823,
+            "claimed": 3.980392927741329,
+            "tolerance": 0.5,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "orb:orb_v3_conservative_inf_mpa": {
+        "candidate_id": "mp-aaacfaae:MnGa",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "inputs": "results/magnetic/screen/inputs.json.gz",
+        "inputs_sha256": "45c9978da13348144456b0e458115bb11fa2348cebf556bd8c2acac13df32938",
+        "comparison": {
+          "mu0_Ms_T": {
+            "reproduced": 1.2193454504013062,
+            "claimed": 1.2192926406860352,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "uniaxial": {
+            "reproduced": 1.0,
+            "claimed": 1.0,
+            "tolerance": 0.0,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 2.4515658911498313,
+            "claimed": 2.261857577982222,
+            "tolerance": 0.5,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "sevenn:7net-mf-ompa/mpa": {
+        "candidate_id": "mp-aaacfaae:MnGa",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "inputs": "results/magnetic/screen/inputs.json.gz",
+        "inputs_sha256": "45c9978da13348144456b0e458115bb11fa2348cebf556bd8c2acac13df32938",
+        "comparison": {
+          "mu0_Ms_T": {
+            "reproduced": 1.0641264915466309,
+            "claimed": 1.06412672996521,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "uniaxial": {
+            "reproduced": 1.0,
+            "claimed": 1.0,
+            "tolerance": 0.0,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 4.2289282752537645,
+            "claimed": 4.149056334509076,
+            "tolerance": 0.5,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "chgnet:0.3.0": {
+        "candidate_id": "mp-aaacfaae:MnGa",
+        "model": "chgnet:0.3.0",
+        "inputs": "results/magnetic/screen/inputs.json.gz",
+        "inputs_sha256": "45c9978da13348144456b0e458115bb11fa2348cebf556bd8c2acac13df32938",
+        "comparison": {
+          "mu0_Ms_T": {
+            "reproduced": 1.0682915449142456,
+            "claimed": 1.0682930946350098,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "uniaxial": {
+            "reproduced": 1.0,
+            "claimed": 1.0,
+            "tolerance": 0.0,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": -11.54103487361972,
+            "claimed": -9.005349262512741,
+            "tolerance": 0.5,
+            "ok": false
+          }
+        },
+        "verdict": "NOT_REPRODUCED"
+      },
+      "mattersim:MatterSim-v1.0.0-5M.pth": {
+        "candidate_id": "mp-aaacfaae:MnGa",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "inputs": "results/magnetic/screen/inputs.json.gz",
+        "inputs_sha256": "45c9978da13348144456b0e458115bb11fa2348cebf556bd8c2acac13df32938",
+        "comparison": {
+          "mu0_Ms_T": {
+            "reproduced": 1.0175504684448242,
+            "claimed": 1.017549753189087,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "uniaxial": {
+            "reproduced": 1.0,
+            "claimed": 1.0,
+            "tolerance": 0.0,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 2.2790525459176747,
+            "claimed": 2.0780354454937124,
+            "tolerance": 0.5,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      }
+    }
+  },
+  {
+    "candidate": "mp-aaaaadgp:Fe3Si",
+    "independent": false,
+    "verdict": "NOT_REPRODUCED",
+    "by_model": {
+      "mace:medium-mpa-0": "REPRODUCED",
+      "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+      "sevenn:7net-mf-ompa/mpa": "NOT_REPRODUCED",
+      "chgnet:0.3.0": "NOT_REPRODUCED",
+      "mattersim:MatterSim-v1.0.0-5M.pth": "NOT_REPRODUCED"
+    },
+    "details": {
+      "mace:medium-mpa-0": {
+        "candidate_id": "mp-aaaaadgp:Fe3Si",
+        "model": "mace:medium-mpa-0",
+        "inputs": "results/magnetic/screen/inputs.json.gz",
+        "inputs_sha256": "45c9978da13348144456b0e458115bb11fa2348cebf556bd8c2acac13df32938",
+        "comparison": {
+          "mu0_Ms_T": {
+            "reproduced": 1.3492425680160522,
+            "claimed": 1.3492430448532104,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "uniaxial": {
+            "reproduced": 0.0,
+            "claimed": 0.0,
+            "tolerance": 0.0,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 2.5921895720094503,
+            "claimed": 2.592212824240979,
+            "tolerance": 0.5,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "orb:orb_v3_conservative_inf_mpa": {
+        "candidate_id": "mp-aaaaadgp:Fe3Si",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "inputs": "results/magnetic/screen/inputs.json.gz",
+        "inputs_sha256": "45c9978da13348144456b0e458115bb11fa2348cebf556bd8c2acac13df32938",
+        "comparison": {
+          "mu0_Ms_T": {
+            "reproduced": 1.3250547647476196,
+            "claimed": 1.3249616622924805,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "uniaxial": {
+            "reproduced": 0.0,
+            "claimed": 0.0,
+            "tolerance": 0.0,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 2.8359961017794286,
+            "claimed": 2.834586272935138,
+            "tolerance": 0.5,
+            "ok": true
+          }
+        },
+        "verdict": "REPRODUCED"
+      },
+      "sevenn:7net-mf-ompa/mpa": {
+        "candidate_id": "mp-aaaaadgp:Fe3Si",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "inputs": "results/magnetic/screen/inputs.json.gz",
+        "inputs_sha256": "45c9978da13348144456b0e458115bb11fa2348cebf556bd8c2acac13df32938",
+        "comparison": {
+          "mu0_Ms_T": {
+            "reproduced": 1.3176482915878296,
+            "claimed": 1.31764817237854,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "uniaxial": {
+            "reproduced": 0.0,
+            "claimed": 0.0,
+            "tolerance": 0.0,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 3.944123184254309,
+            "claimed": 3.0311367640932123,
+            "tolerance": 0.5,
+            "ok": false
+          }
+        },
+        "verdict": "NOT_REPRODUCED"
+      },
+      "chgnet:0.3.0": {
+        "candidate_id": "mp-aaaaadgp:Fe3Si",
+        "model": "chgnet:0.3.0",
+        "inputs": "results/magnetic/screen/inputs.json.gz",
+        "inputs_sha256": "45c9978da13348144456b0e458115bb11fa2348cebf556bd8c2acac13df32938",
+        "comparison": {
+          "mu0_Ms_T": {
+            "reproduced": 1.2696473598480225,
+            "claimed": 1.2696501016616821,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "uniaxial": {
+            "reproduced": 0.0,
+            "claimed": 0.0,
+            "tolerance": 0.0,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": -21.730757483235966,
+            "claimed": -20.685694936595876,
+            "tolerance": 0.5,
+            "ok": false
+          }
+        },
+        "verdict": "NOT_REPRODUCED"
+      },
+      "mattersim:MatterSim-v1.0.0-5M.pth": {
+        "candidate_id": "mp-aaaaadgp:Fe3Si",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "inputs": "results/magnetic/screen/inputs.json.gz",
+        "inputs_sha256": "45c9978da13348144456b0e458115bb11fa2348cebf556bd8c2acac13df32938",
+        "comparison": {
+          "mu0_Ms_T": {
+            "reproduced": 1.3380378484725952,
+            "claimed": 1.3380379676818848,
+            "tolerance": 0.05,
+            "ok": true
+          },
+          "uniaxial": {
+            "reproduced": 0.0,
+            "claimed": 0.0,
+            "tolerance": 0.0,
+            "ok": true
+          },
+          "min_phonon_freq_meV": {
+            "reproduced": 1.8157894912015038,
+            "claimed": 2.52238904764145,
+            "tolerance": 0.5,
+            "ok": false
+          }
+        },
+        "verdict": "NOT_REPRODUCED"
+      }
+    }
+  }
+]

@@ -1,0 +1,282 @@
+{
+  "domain": "magnetic",
+  "target": "re-free-magnet-v1",
+  "models": [
+    "mace:medium-mpa-0",
+    "orb:orb_v3_conservative_inf_mpa",
+    "sevenn:7net-mf-ompa/mpa",
+    "chgnet:0.3.0",
+    "mattersim:MatterSim-v1.0.0-5M.pth"
+  ],
+  "screens": [
+    "results/magnetic/screen/mace-medium-mpa-0.csv",
+    "results/magnetic/screen/orb-orb_v3_conservative_inf_mpa.csv",
+    "results/magnetic/screen/sevenn-7net-mf-ompa-mpa.csv",
+    "results/magnetic/screen/chgnet-0.3.0.csv",
+    "results/magnetic/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv"
+  ],
+  "committee": "results/magnetic/screen/committee.csv",
+  "commitment": "803246169cf96925c4c65d6fb3ab7af7abbcd6cfc05527f6bcba3a2c92df0b45",
+  "registered_utc": "20261217T132427Z",
+  "committed_files": [
+    "checkpoints.json",
+    "chgnet-0.3.0.csv",
+    "committee.csv",
+    "inputs.json.gz",
+    "mace-medium-mpa-0.csv",
+    "mattersim-MatterSim-v1.0.0-5M.pth.csv",
+    "orb-orb_v3_conservative_inf_mpa.csv",
+    "sevenn-7net-mf-ompa-mpa.csv",
+    "target.json"
+  ],
+  "n_passing": 0,
+  "n_candidates": 60,
+  "certificates": [],
+  "work_orders": [],
+  "self_rerun": [
+    {
+      "candidate": "mp-aaacrecr:Zr2MnFe3",
+      "independent": false,
+      "verdict": "NOT_REPRODUCED",
+      "by_model": {
+        "mace:medium-mpa-0": "REPRODUCED",
+        "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+        "sevenn:7net-mf-ompa/mpa": "NOT_REPRODUCED",
+        "chgnet:0.3.0": "NOT_REPRODUCED",
+        "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+      }
+    },
+    {
+      "candidate": "mp-aaacfaae:MnGa",
+      "independent": false,
+      "verdict": "NOT_REPRODUCED",
+      "by_model": {
+        "mace:medium-mpa-0": "REPRODUCED",
+        "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+        "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+        "chgnet:0.3.0": "NOT_REPRODUCED",
+        "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+      }
+    },
+    {
+      "candidate": "mp-aaaaadgp:Fe3Si",
+      "independent": false,
+      "verdict": "NOT_REPRODUCED",
+      "by_model": {
+        "mace:medium-mpa-0": "REPRODUCED",
+        "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+        "sevenn:7net-mf-ompa/mpa": "NOT_REPRODUCED",
+        "chgnet:0.3.0": "NOT_REPRODUCED",
+        "mattersim:MatterSim-v1.0.0-5M.pth": "NOT_REPRODUCED"
+      }
+    }
+  ],
+  "energy_by_model_kwh": {
+    "mace-medium-mpa-0": 0.008287745,
+    "orb-orb_v3_conservative_inf_mpa": 0.00811592052350511,
+    "sevenn-7net-mf-ompa-mpa": 0.03656162635819856,
+    "chgnet-0.3.0": 0.008842622875057585,
+    "mattersim-MatterSim-v1.0.0-5M.pth": 0.009131925498361126
+  },
+  "energy_kwh": 0.07093984025512237,
+  "ok": true,
+  "steps": [
+    {
+      "stage": "bench",
+      "cmd": ".venv-mace/bin/ttp-arena bench --model mace:medium-mpa-0 --domain magnetic --out results --cache .cache/v040b",
+      "rc": 0,
+      "seconds": 2.5,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-mace/bin/ttp-arena screen --model mace:medium-mpa-0 --domain magnetic --out results --cache .cache/v040b --target re_free_magnet_v1",
+      "rc": 0,
+      "seconds": 754.5,
+      "tail": ""
+    },
+    {
+      "stage": "bench",
+      "cmd": ".venv-orb/bin/ttp-arena bench --model orb:orb_v3_conservative_inf_mpa --domain magnetic --out results --cache .cache/v040b",
+      "rc": 0,
+      "seconds": 2.6,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-orb/bin/ttp-arena screen --model orb:orb_v3_conservative_inf_mpa --domain magnetic --out results --cache .cache/v040b --target re_free_magnet_v1",
+      "rc": 0,
+      "seconds": 428.9,
+      "tail": ""
+    },
+    {
+      "stage": "bench",
+      "cmd": ".venv-sevenn/bin/ttp-arena bench --model sevenn:7net-mf-ompa/mpa --domain magnetic --out results --cache .cache/v040b",
+      "rc": 0,
+      "seconds": 2.5,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-sevenn/bin/ttp-arena screen --model sevenn:7net-mf-ompa/mpa --domain magnetic --out results --cache .cache/v040b --target re_free_magnet_v1",
+      "rc": 0,
+      "seconds": 959.7,
+      "tail": ""
+    },
+    {
+      "stage": "bench",
+      "cmd": ".venv-chgnet/bin/ttp-arena bench --model chgnet:0.3.0 --domain magnetic --out results --cache .cache/v040b",
+      "rc": 0,
+      "seconds": 3.0,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-chgnet/bin/ttp-arena screen --model chgnet:0.3.0 --domain magnetic --out results --cache .cache/v040b --target re_free_magnet_v1",
+      "rc": 0,
+      "seconds": 512.5,
+      "tail": ""
+    },
+    {
+      "stage": "bench",
+      "cmd": ".venv-mattersim/bin/ttp-arena bench --model mattersim:MatterSim-v1.0.0-5M.pth --domain magnetic --out results --cache .cache/v040b",
+      "rc": 0,
+      "seconds": 2.6,
+      "tail": ""
+    },
+    {
+      "stage": "screen",
+      "cmd": ".venv-mattersim/bin/ttp-arena screen --model mattersim:MatterSim-v1.0.0-5M.pth --domain magnetic --out results --cache .cache/v040b --target re_free_magnet_v1",
+      "rc": 0,
+      "seconds": 426.2,
+      "tail": ""
+    },
+    {
+      "stage": "committee",
+      "cmd": "(in process)",
+      "rc": 0,
+      "seconds": 0.04,
+      "tail": ""
+    },
+    {
+      "stage": "commit",
+      "cmd": "(in process)",
+      "rc": 0,
+      "seconds": 0.02,
+      "tail": ""
+    },
+    {
+      "stage": "actuate",
+      "cmd": "(in process)",
+      "rc": 0,
+      "seconds": 0.31,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mace/bin/ttp-arena reproduce --domain magnetic --model mace:medium-mpa-0 --candidate mp-aaacrecr:Zr2MnFe3 --cache .cache/v040b --structures results/magnetic/screen/inputs.json.gz --json results/magnetic/screen/self_rerun/mace.json --against results/magnetic/screen/mace-medium-mpa-0.csv results/magnetic/screen/orb-orb_v3_conservative_inf_mpa.csv results/magnetic/screen/sevenn-7net-mf-ompa-mpa.csv results/magnetic/screen/chgnet-0.3.0.csv results/magnetic/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 9.1,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-orb/bin/ttp-arena reproduce --domain magnetic --model orb:orb_v3_conservative_inf_mpa --candidate mp-aaacrecr:Zr2MnFe3 --cache .cache/v040b --structures results/magnetic/screen/inputs.json.gz --json results/magnetic/screen/self_rerun/orb.json --against results/magnetic/screen/mace-medium-mpa-0.csv results/magnetic/screen/orb-orb_v3_conservative_inf_mpa.csv results/magnetic/screen/sevenn-7net-mf-ompa-mpa.csv results/magnetic/screen/chgnet-0.3.0.csv results/magnetic/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 44.4,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-sevenn/bin/ttp-arena reproduce --domain magnetic --model sevenn:7net-mf-ompa/mpa --candidate mp-aaacrecr:Zr2MnFe3 --cache .cache/v040b --structures results/magnetic/screen/inputs.json.gz --json results/magnetic/screen/self_rerun/sevenn.json --against results/magnetic/screen/mace-medium-mpa-0.csv results/magnetic/screen/orb-orb_v3_conservative_inf_mpa.csv results/magnetic/screen/sevenn-7net-mf-ompa-mpa.csv results/magnetic/screen/chgnet-0.3.0.csv results/magnetic/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 1,
+      "seconds": 10.7,
+      "tail": "t`.\n  warnings.warn(\n/home/ehsanirshad/projects/ttp-arena/.venv-sevenn/lib/python3.11/site-packages/sevenn/calculator.py:93: UserWarning: No tensor product accelerator is enabled for SevenNetCalculator. SevenNet may run much slower without a TP accelerator. Please refer to the accelerator section of the documentation.\n  util.warn_no_tp_accelerator('SevenNetCalculator')\n/home/ehsanirshad/projects/ttp-arena/.venv-mace/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\n"
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-chgnet/bin/ttp-arena reproduce --domain magnetic --model chgnet:0.3.0 --candidate mp-aaacrecr:Zr2MnFe3 --cache .cache/v040b --structures results/magnetic/screen/inputs.json.gz --json results/magnetic/screen/self_rerun/chgnet.json --against results/magnetic/screen/mace-medium-mpa-0.csv results/magnetic/screen/orb-orb_v3_conservative_inf_mpa.csv results/magnetic/screen/sevenn-7net-mf-ompa-mpa.csv results/magnetic/screen/chgnet-0.3.0.csv results/magnetic/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 1,
+      "seconds": 6.0,
+      "tail": "3783,\n      \"tolerance\": 0.05,\n      \"ok\": true\n    },\n    \"uniaxial\": {\n      \"reproduced\": 1.0,\n      \"claimed\": 1.0,\n      \"tolerance\": 0.0,\n      \"ok\": true\n    },\n    \"min_phonon_freq_meV\": {\n      \"reproduced\": -0.7816429417730105,\n      \"claimed\": -0.1378676746595199,\n      \"tolerance\": 0.5,\n      \"ok\": false\n    }\n  },\n  \"verdict\": \"NOT_REPRODUCED\"\n}\n/home/ehsanirshad/projects/ttp-arena/.venv-chgnet/lib/python3.11/site-packages/chgnet/model/model.py:898: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\nConsider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)\n  volumes = torch.tensor(volumes, dtype=TORCH_DTYPE, device=atomic_numbers.device)\n"
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mattersim/bin/ttp-arena reproduce --domain magnetic --model mattersim:MatterSim-v1.0.0-5M.pth --candidate mp-aaacrecr:Zr2MnFe3 --cache .cache/v040b --structures results/magnetic/screen/inputs.json.gz --json results/magnetic/screen/self_rerun/mattersim.json --against results/magnetic/screen/mace-medium-mpa-0.csv results/magnetic/screen/orb-orb_v3_conservative_inf_mpa.csv results/magnetic/screen/sevenn-7net-mf-ompa-mpa.csv results/magnetic/screen/chgnet-0.3.0.csv results/magnetic/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 7.2,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mace/bin/ttp-arena reproduce --domain magnetic --model mace:medium-mpa-0 --candidate mp-aaacfaae:MnGa --cache .cache/v040b --structures results/magnetic/screen/inputs.json.gz --json results/magnetic/screen/self_rerun/mace.json --against results/magnetic/screen/mace-medium-mpa-0.csv results/magnetic/screen/orb-orb_v3_conservative_inf_mpa.csv results/magnetic/screen/sevenn-7net-mf-ompa-mpa.csv results/magnetic/screen/chgnet-0.3.0.csv results/magnetic/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 6.9,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-orb/bin/ttp-arena reproduce --domain magnetic --model orb:orb_v3_conservative_inf_mpa --candidate mp-aaacfaae:MnGa --cache .cache/v040b --structures results/magnetic/screen/inputs.json.gz --json results/magnetic/screen/self_rerun/orb.json --against results/magnetic/screen/mace-medium-mpa-0.csv results/magnetic/screen/orb-orb_v3_conservative_inf_mpa.csv results/magnetic/screen/sevenn-7net-mf-ompa-mpa.csv results/magnetic/screen/chgnet-0.3.0.csv results/magnetic/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 12.7,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-sevenn/bin/ttp-arena reproduce --domain magnetic --model sevenn:7net-mf-ompa/mpa --candidate mp-aaacfaae:MnGa --cache .cache/v040b --structures results/magnetic/screen/inputs.json.gz --json results/magnetic/screen/self_rerun/sevenn.json --against results/magnetic/screen/mace-medium-mpa-0.csv results/magnetic/screen/orb-orb_v3_conservative_inf_mpa.csv results/magnetic/screen/sevenn-7net-mf-ompa-mpa.csv results/magnetic/screen/chgnet-0.3.0.csv results/magnetic/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 8.9,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-chgnet/bin/ttp-arena reproduce --domain magnetic --model chgnet:0.3.0 --candidate mp-aaacfaae:MnGa --cache .cache/v040b --structures results/magnetic/screen/inputs.json.gz --json results/magnetic/screen/self_rerun/chgnet.json --against results/magnetic/screen/mace-medium-mpa-0.csv results/magnetic/screen/orb-orb_v3_conservative_inf_mpa.csv results/magnetic/screen/sevenn-7net-mf-ompa-mpa.csv results/magnetic/screen/chgnet-0.3.0.csv results/magnetic/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 1,
+      "seconds": 4.3,
+      "tail": "350098,\n      \"tolerance\": 0.05,\n      \"ok\": true\n    },\n    \"uniaxial\": {\n      \"reproduced\": 1.0,\n      \"claimed\": 1.0,\n      \"tolerance\": 0.0,\n      \"ok\": true\n    },\n    \"min_phonon_freq_meV\": {\n      \"reproduced\": -11.54103487361972,\n      \"claimed\": -9.005349262512741,\n      \"tolerance\": 0.5,\n      \"ok\": false\n    }\n  },\n  \"verdict\": \"NOT_REPRODUCED\"\n}\n/home/ehsanirshad/projects/ttp-arena/.venv-chgnet/lib/python3.11/site-packages/chgnet/model/model.py:898: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\nConsider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)\n  volumes = torch.tensor(volumes, dtype=TORCH_DTYPE, device=atomic_numbers.device)\n"
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mattersim/bin/ttp-arena reproduce --domain magnetic --model mattersim:MatterSim-v1.0.0-5M.pth --candidate mp-aaacfaae:MnGa --cache .cache/v040b --structures results/magnetic/screen/inputs.json.gz --json results/magnetic/screen/self_rerun/mattersim.json --against results/magnetic/screen/mace-medium-mpa-0.csv results/magnetic/screen/orb-orb_v3_conservative_inf_mpa.csv results/magnetic/screen/sevenn-7net-mf-ompa-mpa.csv results/magnetic/screen/chgnet-0.3.0.csv results/magnetic/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 6.3,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mace/bin/ttp-arena reproduce --domain magnetic --model mace:medium-mpa-0 --candidate mp-aaaaadgp:Fe3Si --cache .cache/v040b --structures results/magnetic/screen/inputs.json.gz --json results/magnetic/screen/self_rerun/mace.json --against results/magnetic/screen/mace-medium-mpa-0.csv results/magnetic/screen/orb-orb_v3_conservative_inf_mpa.csv results/magnetic/screen/sevenn-7net-mf-ompa-mpa.csv results/magnetic/screen/chgnet-0.3.0.csv results/magnetic/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 8.4,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-orb/bin/ttp-arena reproduce --domain magnetic --model orb:orb_v3_conservative_inf_mpa --candidate mp-aaaaadgp:Fe3Si --cache .cache/v040b --structures results/magnetic/screen/inputs.json.gz --json results/magnetic/screen/self_rerun/orb.json --against results/magnetic/screen/mace-medium-mpa-0.csv results/magnetic/screen/orb-orb_v3_conservative_inf_mpa.csv results/magnetic/screen/sevenn-7net-mf-ompa-mpa.csv results/magnetic/screen/chgnet-0.3.0.csv results/magnetic/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 0,
+      "seconds": 13.2,
+      "tail": ""
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-sevenn/bin/ttp-arena reproduce --domain magnetic --model sevenn:7net-mf-ompa/mpa --candidate mp-aaaaadgp:Fe3Si --cache .cache/v040b --structures results/magnetic/screen/inputs.json.gz --json results/magnetic/screen/self_rerun/sevenn.json --against results/magnetic/screen/mace-medium-mpa-0.csv results/magnetic/screen/orb-orb_v3_conservative_inf_mpa.csv results/magnetic/screen/sevenn-7net-mf-ompa-mpa.csv results/magnetic/screen/chgnet-0.3.0.csv results/magnetic/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 1,
+      "seconds": 11.1,
+      "tail": "t`.\n  warnings.warn(\n/home/ehsanirshad/projects/ttp-arena/.venv-sevenn/lib/python3.11/site-packages/sevenn/calculator.py:93: UserWarning: No tensor product accelerator is enabled for SevenNetCalculator. SevenNet may run much slower without a TP accelerator. Please refer to the accelerator section of the documentation.\n  util.warn_no_tp_accelerator('SevenNetCalculator')\n/home/ehsanirshad/projects/ttp-arena/.venv-mace/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\n"
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-chgnet/bin/ttp-arena reproduce --domain magnetic --model chgnet:0.3.0 --candidate mp-aaaaadgp:Fe3Si --cache .cache/v040b --structures results/magnetic/screen/inputs.json.gz --json results/magnetic/screen/self_rerun/chgnet.json --against results/magnetic/screen/mace-medium-mpa-0.csv results/magnetic/screen/orb-orb_v3_conservative_inf_mpa.csv results/magnetic/screen/sevenn-7net-mf-ompa-mpa.csv results/magnetic/screen/chgnet-0.3.0.csv results/magnetic/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 1,
+      "seconds": 6.3,
+      "tail": "6821,\n      \"tolerance\": 0.05,\n      \"ok\": true\n    },\n    \"uniaxial\": {\n      \"reproduced\": 0.0,\n      \"claimed\": 0.0,\n      \"tolerance\": 0.0,\n      \"ok\": true\n    },\n    \"min_phonon_freq_meV\": {\n      \"reproduced\": -21.730757483235966,\n      \"claimed\": -20.685694936595876,\n      \"tolerance\": 0.5,\n      \"ok\": false\n    }\n  },\n  \"verdict\": \"NOT_REPRODUCED\"\n}\n/home/ehsanirshad/projects/ttp-arena/.venv-chgnet/lib/python3.11/site-packages/chgnet/model/model.py:898: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\nConsider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)\n  volumes = torch.tensor(volumes, dtype=TORCH_DTYPE, device=atomic_numbers.device)\n"
+    },
+    {
+      "stage": "reproduce",
+      "cmd": ".venv-mattersim/bin/ttp-arena reproduce --domain magnetic --model mattersim:MatterSim-v1.0.0-5M.pth --candidate mp-aaaaadgp:Fe3Si --cache .cache/v040b --structures results/magnetic/screen/inputs.json.gz --json results/magnetic/screen/self_rerun/mattersim.json --against results/magnetic/screen/mace-medium-mpa-0.csv results/magnetic/screen/orb-orb_v3_conservative_inf_mpa.csv results/magnetic/screen/sevenn-7net-mf-ompa-mpa.csv results/magnetic/screen/chgnet-0.3.0.csv results/magnetic/screen/mattersim-MatterSim-v1.0.0-5M.pth.csv",
+      "rc": 1,
+      "seconds": 7.8,
+      "tail": "ages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.\n  warnings.warn(\n/home/ehsanirshad/projects/ttp-arena/.venv-mace/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.\n  warnings.warn(\n/home/ehsanirshad/projects/ttp-arena/.venv-mace/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\n"
+    }
+  ],
+  "finished_utc": "2026-12-17T13:27:10Z"
+}
