@@ -1,0 +1,524 @@
+[
+  {
+    "candidate": "mp-1178433_Na:Co->Cr",
+    "independent": false,
+    "verdict": "REPRODUCED",
+    "by_model": {
+      "mace:medium-mpa-0": "REPRODUCED",
+      "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+      "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+      "chgnet:0.3.0": "REPRODUCED",
+      "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+    },
+    "details": {
+      "mace:medium-mpa-0": {
+        "candidate_id": "mp-1178433_Na:Co->Cr",
+        "model": "mace:medium-mpa-0",
+        "structures": "results/screen/inputs.json.gz (sha256 795f67489fe470bf3fd4775baabd50f307946cd687ca7125432688cfbd891543)",
+        "reproduced": {
+          "voltage_V": 3.47240149974823,
+          "capacity_mAh_g": 148.0082626624309,
+          "specific_energy_Wh_kg": 513.944113244155,
+          "delta_volume": 0.02121628334644443,
+          "e_dis_fu": -139.38980102539062,
+          "e_chg_fu": -129.83078002929688,
+          "mu_ion": -1.307108998298645
+        },
+        "claimed": {
+          "voltage_V": 3.472409129142761,
+          "capacity_mAh_g": 148.0082626624309,
+          "specific_energy_Wh_kg": 513.9452424575848,
+          "delta_volume": 0.0212104718474896,
+          "e_dis_fu": -139.38980102539062,
+          "e_chg_fu": -129.8307647705078,
+          "mu_ion": -1.307108998298645
+        },
+        "difference": {
+          "voltage_V": -7.629394530805911e-06,
+          "delta_volume": 5.811498954830241e-06
+        },
+        "tolerance": {
+          "voltage_V": 0.05,
+          "delta_volume": 0.01
+        },
+        "verdict": "REPRODUCED"
+      },
+      "orb:orb_v3_conservative_inf_mpa": {
+        "candidate_id": "mp-1178433_Na:Co->Cr",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "structures": "results/screen/inputs.json.gz (sha256 795f67489fe470bf3fd4775baabd50f307946cd687ca7125432688cfbd891543)",
+        "reproduced": {
+          "voltage_V": 3.579498291015625,
+          "capacity_mAh_g": 148.0082626624309,
+          "specific_energy_Wh_kg": 529.7953232563631,
+          "delta_volume": 0.011198552295476283,
+          "e_dis_fu": -139.4831085205078,
+          "e_chg_fu": -129.70880126953125,
+          "mu_ion": -1.3076553344726562
+        },
+        "claimed": {
+          "voltage_V": 3.5769424438476562,
+          "capacity_mAh_g": 148.0082626624309,
+          "specific_energy_Wh_kg": 529.4170367574013,
+          "delta_volume": 0.010487629962822265,
+          "e_dis_fu": -139.48243713378906,
+          "e_chg_fu": -129.71324157714844,
+          "mu_ion": -1.3076553344726562
+        },
+        "difference": {
+          "voltage_V": 0.00255584716796875,
+          "delta_volume": 0.0007109223326540182
+        },
+        "tolerance": {
+          "voltage_V": 0.05,
+          "delta_volume": 0.01
+        },
+        "verdict": "REPRODUCED"
+      },
+      "sevenn:7net-mf-ompa/mpa": {
+        "candidate_id": "mp-1178433_Na:Co->Cr",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "structures": "results/screen/inputs.json.gz (sha256 795f67489fe470bf3fd4775baabd50f307946cd687ca7125432688cfbd891543)",
+        "reproduced": {
+          "voltage_V": 3.6876238584518433,
+          "capacity_mAh_g": 148.0082626624309,
+          "specific_energy_Wh_kg": 545.7988006419873,
+          "delta_volume": 0.005040452240435478,
+          "e_dis_fu": -139.5234832763672,
+          "e_chg_fu": -129.53689575195312,
+          "mu_ion": -1.305669903755188
+        },
+        "claimed": {
+          "voltage_V": 3.6876161098480225,
+          "capacity_mAh_g": 148.0082626624309,
+          "specific_energy_Wh_kg": 545.7976537845977,
+          "delta_volume": 0.005040427419184201,
+          "e_dis_fu": -139.52346801757812,
+          "e_chg_fu": -129.53689575195312,
+          "mu_ion": -1.3056700229644775
+        },
+        "difference": {
+          "voltage_V": 7.748603820800781e-06,
+          "delta_volume": 2.4821251276563316e-08
+        },
+        "tolerance": {
+          "voltage_V": 0.05,
+          "delta_volume": 0.01
+        },
+        "verdict": "REPRODUCED"
+      },
+      "chgnet:0.3.0": {
+        "candidate_id": "mp-1178433_Na:Co->Cr",
+        "model": "chgnet:0.3.0",
+        "structures": "results/screen/inputs.json.gz (sha256 795f67489fe470bf3fd4775baabd50f307946cd687ca7125432688cfbd891543)",
+        "reproduced": {
+          "voltage_V": 3.598334550857544,
+          "capacity_mAh_g": 148.0082626624309,
+          "specific_energy_Wh_kg": 532.5832453506237,
+          "delta_volume": 0.0034003929745889394,
+          "e_dis_fu": -150.05690002441406,
+          "e_chg_fu": -140.28237915039062,
+          "mu_ion": -1.2889258861541748
+        },
+        "claimed": {
+          "voltage_V": 3.5984336137771606,
+          "capacity_mAh_g": 148.0082626624309,
+          "specific_energy_Wh_kg": 532.5979074812504,
+          "delta_volume": 0.0033892672294111303,
+          "e_dis_fu": -150.05691528320312,
+          "e_chg_fu": -140.28219604492188,
+          "mu_ion": -1.2889260053634644
+        },
+        "difference": {
+          "voltage_V": -9.906291961669922e-05,
+          "delta_volume": 1.1125745177809065e-05
+        },
+        "tolerance": {
+          "voltage_V": 0.05,
+          "delta_volume": 0.01
+        },
+        "verdict": "REPRODUCED"
+      },
+      "mattersim:MatterSim-v1.0.0-5M.pth": {
+        "candidate_id": "mp-1178433_Na:Co->Cr",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "structures": "results/screen/inputs.json.gz (sha256 795f67489fe470bf3fd4775baabd50f307946cd687ca7125432688cfbd891543)",
+        "reproduced": {
+          "voltage_V": 3.573847770690918,
+          "capacity_mAh_g": 148.0082626624309,
+          "specific_energy_Wh_kg": 528.9589995599645,
+          "delta_volume": 0.0012772272401668783,
+          "e_dis_fu": -139.5511016845703,
+          "e_chg_fu": -129.7897491455078,
+          "mu_ion": -1.306828498840332
+        },
+        "claimed": {
+          "voltage_V": 3.5738401412963867,
+          "capacity_mAh_g": 148.0082626624309,
+          "specific_energy_Wh_kg": 528.9578703465347,
+          "delta_volume": 0.0012771846892420946,
+          "e_dis_fu": -139.5511016845703,
+          "e_chg_fu": -129.78976440429688,
+          "mu_ion": -1.306828498840332
+        },
+        "difference": {
+          "voltage_V": 7.62939453125e-06,
+          "delta_volume": 4.255092478366862e-08
+        },
+        "tolerance": {
+          "voltage_V": 0.05,
+          "delta_volume": 0.01
+        },
+        "verdict": "REPRODUCED"
+      }
+    }
+  },
+  {
+    "candidate": "mp-1178433_Na:Co->V",
+    "independent": false,
+    "verdict": "REPRODUCED",
+    "by_model": {
+      "mace:medium-mpa-0": "REPRODUCED",
+      "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+      "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+      "chgnet:0.3.0": "REPRODUCED",
+      "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+    },
+    "details": {
+      "mace:medium-mpa-0": {
+        "candidate_id": "mp-1178433_Na:Co->V",
+        "model": "mace:medium-mpa-0",
+        "structures": "results/screen/inputs.json.gz (sha256 795f67489fe470bf3fd4775baabd50f307946cd687ca7125432688cfbd891543)",
+        "reproduced": {
+          "voltage_V": 3.152142643928528,
+          "capacity_mAh_g": 148.44051503863903,
+          "specific_energy_Wh_kg": 467.90567754000807,
+          "delta_volume": 0.005366807214683522,
+          "e_dis_fu": -139.96070861816406,
+          "e_chg_fu": -131.04220581054688,
+          "mu_ion": -1.307108759880066
+        },
+        "claimed": {
+          "voltage_V": 3.1521576642990112,
+          "capacity_mAh_g": 148.44051503863903,
+          "specific_energy_Wh_kg": 467.9079071715387,
+          "delta_volume": 0.0053655136221548,
+          "e_dis_fu": -139.96070861816406,
+          "e_chg_fu": -131.04217529296875,
+          "mu_ion": -1.307108998298645
+        },
+        "difference": {
+          "voltage_V": -1.5020370483398438e-05,
+          "delta_volume": 1.2935925287225689e-06
+        },
+        "tolerance": {
+          "voltage_V": 0.05,
+          "delta_volume": 0.01
+        },
+        "verdict": "REPRODUCED"
+      },
+      "orb:orb_v3_conservative_inf_mpa": {
+        "candidate_id": "mp-1178433_Na:Co->V",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "structures": "results/screen/inputs.json.gz (sha256 795f67489fe470bf3fd4775baabd50f307946cd687ca7125432688cfbd891543)",
+        "reproduced": {
+          "voltage_V": 3.186767578125,
+          "capacity_mAh_g": 148.44051503863903,
+          "specific_energy_Wh_kg": 473.04542060531134,
+          "delta_volume": 0.007398699674956433,
+          "e_dis_fu": -139.92955017089844,
+          "e_chg_fu": -130.94070434570312,
+          "mu_ion": -1.3076553344726562
+        },
+        "claimed": {
+          "voltage_V": 3.18792724609375,
+          "capacity_mAh_g": 148.44051503863903,
+          "specific_energy_Wh_kg": 473.2175623158664,
+          "delta_volume": 0.009174284742538896,
+          "e_dis_fu": -139.93280029296875,
+          "e_chg_fu": -130.94163513183594,
+          "mu_ion": -1.3076553344726562
+        },
+        "difference": {
+          "voltage_V": -0.00115966796875,
+          "delta_volume": -0.0017755850675824636
+        },
+        "tolerance": {
+          "voltage_V": 0.05,
+          "delta_volume": 0.01
+        },
+        "verdict": "REPRODUCED"
+      },
+      "sevenn:7net-mf-ompa/mpa": {
+        "candidate_id": "mp-1178433_Na:Co->V",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "structures": "results/screen/inputs.json.gz (sha256 795f67489fe470bf3fd4775baabd50f307946cd687ca7125432688cfbd891543)",
+        "reproduced": {
+          "voltage_V": 3.1427630186080933,
+          "capacity_mAh_g": 148.44051503863903,
+          "specific_energy_Wh_kg": 466.5133611265733,
+          "delta_volume": 0.0003029228327064981,
+          "e_dis_fu": -139.9273223876953,
+          "e_chg_fu": -131.03045654296875,
+          "mu_ion": -1.305669903755188
+        },
+        "claimed": {
+          "voltage_V": 3.1427628993988037,
+          "capacity_mAh_g": 148.44051503863903,
+          "specific_energy_Wh_kg": 466.51334343108493,
+          "delta_volume": 0.0003029053488610156,
+          "e_dis_fu": -139.9273223876953,
+          "e_chg_fu": -131.03045654296875,
+          "mu_ion": -1.3056700229644775
+        },
+        "difference": {
+          "voltage_V": 1.1920928955078125e-07,
+          "delta_volume": 1.7483845482502147e-08
+        },
+        "tolerance": {
+          "voltage_V": 0.05,
+          "delta_volume": 0.01
+        },
+        "verdict": "REPRODUCED"
+      },
+      "chgnet:0.3.0": {
+        "candidate_id": "mp-1178433_Na:Co->V",
+        "model": "chgnet:0.3.0",
+        "structures": "results/screen/inputs.json.gz (sha256 795f67489fe470bf3fd4775baabd50f307946cd687ca7125432688cfbd891543)",
+        "reproduced": {
+          "voltage_V": 3.3132927417755127,
+          "capacity_mAh_g": 148.44051503863903,
+          "specific_energy_Wh_kg": 491.82688106294154,
+          "delta_volume": 0.010870661050021546,
+          "e_dis_fu": -150.1654815673828,
+          "e_chg_fu": -140.96104431152344,
+          "mu_ion": -1.2889258861541748
+        },
+        "claimed": {
+          "voltage_V": 3.3133078813552856,
+          "capacity_mAh_g": 148.44051503863903,
+          "specific_energy_Wh_kg": 491.82912838996054,
+          "delta_volume": 0.010864928838761223,
+          "e_dis_fu": -150.1654815673828,
+          "e_chg_fu": -140.9610137939453,
+          "mu_ion": -1.2889260053634644
+        },
+        "difference": {
+          "voltage_V": -1.5139579772949219e-05,
+          "delta_volume": 5.7322112603230835e-06
+        },
+        "tolerance": {
+          "voltage_V": 0.05,
+          "delta_volume": 0.01
+        },
+        "verdict": "REPRODUCED"
+      },
+      "mattersim:MatterSim-v1.0.0-5M.pth": {
+        "candidate_id": "mp-1178433_Na:Co->V",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "structures": "results/screen/inputs.json.gz (sha256 795f67489fe470bf3fd4775baabd50f307946cd687ca7125432688cfbd891543)",
+        "reproduced": {
+          "voltage_V": 3.177943229675293,
+          "capacity_mAh_g": 148.44051503863903,
+          "specific_energy_Wh_kg": 471.7355297765564,
+          "delta_volume": 0.00039673935674966465,
+          "e_dis_fu": -139.9910888671875,
+          "e_chg_fu": -131.02154541015625,
+          "mu_ion": -1.306828498840332
+        },
+        "claimed": {
+          "voltage_V": 3.177943229675293,
+          "capacity_mAh_g": 148.44051503863903,
+          "specific_energy_Wh_kg": 471.7355297765564,
+          "delta_volume": 0.00039611785965831814,
+          "e_dis_fu": -139.99110412597656,
+          "e_chg_fu": -131.0215606689453,
+          "mu_ion": -1.306828498840332
+        },
+        "difference": {
+          "voltage_V": 0.0,
+          "delta_volume": 6.214970913465123e-07
+        },
+        "tolerance": {
+          "voltage_V": 0.05,
+          "delta_volume": 0.01
+        },
+        "verdict": "REPRODUCED"
+      }
+    }
+  },
+  {
+    "candidate": "mp-25246_Na:Fe->V",
+    "independent": false,
+    "verdict": "REPRODUCED",
+    "by_model": {
+      "mace:medium-mpa-0": "REPRODUCED",
+      "orb:orb_v3_conservative_inf_mpa": "REPRODUCED",
+      "sevenn:7net-mf-ompa/mpa": "REPRODUCED",
+      "chgnet:0.3.0": "REPRODUCED",
+      "mattersim:MatterSim-v1.0.0-5M.pth": "REPRODUCED"
+    },
+    "details": {
+      "mace:medium-mpa-0": {
+        "candidate_id": "mp-25246_Na:Fe->V",
+        "model": "mace:medium-mpa-0",
+        "structures": "results/screen/inputs.json.gz (sha256 795f67489fe470bf3fd4775baabd50f307946cd687ca7125432688cfbd891543)",
+        "reproduced": {
+          "voltage_V": 3.5015231370925903,
+          "capacity_mAh_g": 108.12516438168957,
+          "specific_energy_Wh_kg": 378.6027647844257,
+          "delta_volume": 0.04110852522330344,
+          "e_dis_fu": -79.10630798339844,
+          "e_chg_fu": -74.29767608642578,
+          "mu_ion": -1.307108759880066
+        },
+        "claimed": {
+          "voltage_V": 3.50151526927948,
+          "capacity_mAh_g": 108.12516438168956,
+          "specific_energy_Wh_kg": 378.6019140758398,
+          "delta_volume": 0.0411085375170139,
+          "e_dis_fu": -79.10630798339844,
+          "e_chg_fu": -74.29768371582031,
+          "mu_ion": -1.307108998298645
+        },
+        "difference": {
+          "voltage_V": 7.867813110351562e-06,
+          "delta_volume": -1.2293710459354568e-08
+        },
+        "tolerance": {
+          "voltage_V": 0.05,
+          "delta_volume": 0.01
+        },
+        "verdict": "REPRODUCED"
+      },
+      "orb:orb_v3_conservative_inf_mpa": {
+        "candidate_id": "mp-25246_Na:Fe->V",
+        "model": "orb:orb_v3_conservative_inf_mpa",
+        "structures": "results/screen/inputs.json.gz (sha256 795f67489fe470bf3fd4775baabd50f307946cd687ca7125432688cfbd891543)",
+        "reproduced": {
+          "voltage_V": 3.5890426635742188,
+          "capacity_mAh_g": 108.12516438168957,
+          "specific_energy_Wh_kg": 388.0658279718594,
+          "delta_volume": 0.05830263797904256,
+          "e_dis_fu": -79.13479614257812,
+          "e_chg_fu": -74.23809814453125,
+          "mu_ion": -1.3076553344726562
+        },
+        "claimed": {
+          "voltage_V": 3.5902862548828125,
+          "capacity_mAh_g": 108.12516438168957,
+          "specific_energy_Wh_kg": 388.20029148652475,
+          "delta_volume": 0.058284071450639185,
+          "e_dis_fu": -79.13511657714844,
+          "e_chg_fu": -74.23717498779297,
+          "mu_ion": -1.3076553344726562
+        },
+        "difference": {
+          "voltage_V": -0.00124359130859375,
+          "delta_volume": 1.856652840337425e-05
+        },
+        "tolerance": {
+          "voltage_V": 0.05,
+          "delta_volume": 0.01
+        },
+        "verdict": "REPRODUCED"
+      },
+      "sevenn:7net-mf-ompa/mpa": {
+        "candidate_id": "mp-25246_Na:Fe->V",
+        "model": "sevenn:7net-mf-ompa/mpa",
+        "structures": "results/screen/inputs.json.gz (sha256 795f67489fe470bf3fd4775baabd50f307946cd687ca7125432688cfbd891543)",
+        "reproduced": {
+          "voltage_V": 3.567094564437866,
+          "capacity_mAh_g": 108.12516438168957,
+          "specific_energy_Wh_kg": 385.69268614487567,
+          "delta_volume": 0.05715876821517685,
+          "e_dis_fu": -79.12357330322266,
+          "e_chg_fu": -74.25080871582031,
+          "mu_ion": -1.3056700229644775
+        },
+        "claimed": {
+          "voltage_V": 3.567086935043335,
+          "capacity_mAh_g": 108.12516438168957,
+          "specific_energy_Wh_kg": 385.69186121533784,
+          "delta_volume": 0.057158809317672254,
+          "e_dis_fu": -79.12356567382812,
+          "e_chg_fu": -74.25080871582031,
+          "mu_ion": -1.3056700229644775
+        },
+        "difference": {
+          "voltage_V": 7.62939453125e-06,
+          "delta_volume": -4.110249540723032e-08
+        },
+        "tolerance": {
+          "voltage_V": 0.05,
+          "delta_volume": 0.01
+        },
+        "verdict": "REPRODUCED"
+      },
+      "chgnet:0.3.0": {
+        "candidate_id": "mp-25246_Na:Fe->V",
+        "model": "chgnet:0.3.0",
+        "structures": "results/screen/inputs.json.gz (sha256 795f67489fe470bf3fd4775baabd50f307946cd687ca7125432688cfbd891543)",
+        "reproduced": {
+          "voltage_V": 3.488471269607544,
+          "capacity_mAh_g": 108.12516438168957,
+          "specific_energy_Wh_kg": 377.191529467117,
+          "delta_volume": 0.039122873950824255,
+          "e_dis_fu": -85.40170288085938,
+          "e_chg_fu": -80.62430572509766,
+          "mu_ion": -1.2889258861541748
+        },
+        "claimed": {
+          "voltage_V": 3.4884711503982544,
+          "capacity_mAh_g": 108.12516438168957,
+          "specific_energy_Wh_kg": 377.191516577593,
+          "delta_volume": 0.039122865634809045,
+          "e_dis_fu": -85.40170288085938,
+          "e_chg_fu": -80.62430572509766,
+          "mu_ion": -1.2889260053634644
+        },
+        "difference": {
+          "voltage_V": 1.1920928955078125e-07,
+          "delta_volume": 8.316015209786087e-09
+        },
+        "tolerance": {
+          "voltage_V": 0.05,
+          "delta_volume": 0.01
+        },
+        "verdict": "REPRODUCED"
+      },
+      "mattersim:MatterSim-v1.0.0-5M.pth": {
+        "candidate_id": "mp-25246_Na:Fe->V",
+        "model": "mattersim:MatterSim-v1.0.0-5M.pth",
+        "structures": "results/screen/inputs.json.gz (sha256 795f67489fe470bf3fd4775baabd50f307946cd687ca7125432688cfbd891543)",
+        "reproduced": {
+          "voltage_V": 3.5208311080932617,
+          "capacity_mAh_g": 108.12516438168957,
+          "specific_energy_Wh_kg": 380.6904423227502,
+          "delta_volume": 0.05426187115138803,
+          "e_dis_fu": -79.03888702392578,
+          "e_chg_fu": -74.21122741699219,
+          "mu_ion": -1.306828498840332
+        },
+        "claimed": {
+          "voltage_V": 3.5208311080932617,
+          "capacity_mAh_g": 108.12516438168957,
+          "specific_energy_Wh_kg": 380.6904423227502,
+          "delta_volume": 0.054261773738689456,
+          "e_dis_fu": -79.03888702392578,
+          "e_chg_fu": -74.21122741699219,
+          "mu_ion": -1.306828498840332
+        },
+        "difference": {
+          "voltage_V": 0.0,
+          "delta_volume": 9.741269857421742e-08
+        },
+        "tolerance": {
+          "voltage_V": 0.05,
+          "delta_volume": 0.01
+        },
+        "verdict": "REPRODUCED"
+      }
+    }
+  }
+]

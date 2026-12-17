@@ -1,0 +1,68 @@
+{
+  "model": "sevenn:7net-mf-ompa/mpa",
+  "n_templates": 60,
+  "n_candidates": 370,
+  "substituents": [
+    "Ti",
+    "V",
+    "Cr",
+    "Mn",
+    "Fe",
+    "Ni",
+    "Cu"
+  ],
+  "forbidden": [
+    "Co"
+  ],
+  "seed": 0,
+  "mu_Na_eV": -1.3056700229644775,
+  "inputs_sha256": "795f67489fe470bf3fd4775baabd50f307946cd687ca7125432688cfbd891543",
+  "checkpoints": {
+    "checkpoint_sevennet_mf_ompa.pth": {
+      "sha256": "7b7c97509f063cc49bcd4ce9205524a8ac937cbbbc453026eac14b8f4f1f91c8",
+      "bytes": 103285162
+    }
+  },
+  "software": {
+    "python": "3.11.14",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "packages": {
+      "ttp-arena": "0.4.0",
+      "torch": "2.15.0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "ase": "3.30.0",
+      "pymatgen": "2026.10.24",
+      "e3nn": "0.6.0",
+      "mace-torch": "0.3.17",
+      "sevenn": "0.13.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 4090, 595.112.07, 24564 MiB",
+    "git_commit": "7283958a189beded2ef5b79ed6be0527bc28c7c4"
+  },
+  "control_metrics": {
+    "vs_mp_dft": {
+      "n": 60,
+      "mae_V": 0.1163,
+      "mae_V_ci95": [
+        0.0687,
+        0.1767
+      ],
+      "rmse_V": 0.2417,
+      "bias_V": -0.0177,
+      "spearman": 0.9855,
+      "pearson_r": 0.9847,
+      "frac_within_0.2V": 0.85,
+      "frac_within_0.5V": 0.95
+    },
+    "frac_relax_converged": 0.9667
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 6487.6,
+    "gpu_kwh": 0.32688489668739673,
+    "method": "nvidia-smi-power-sampling",
+    "items": 430,
+    "items_per_kwh": 1315.4
+  }
+}

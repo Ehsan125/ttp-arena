@@ -1,0 +1,76 @@
+{
+ "claim": {
+  "candidate": "mp-761010_Na:Ti->V",
+  "commitment": "77da03bbe6a315743ab64e4a2ab3e42b4b039fa7a53c3a479e25e76deaec878f",
+  "ion": "Na",
+  "framework": [
+   [
+    "O",
+    7000000
+   ],
+   [
+    "P",
+    2000000
+   ],
+   [
+    "V",
+    1000000
+   ]
+  ],
+  "xDis": 1000000,
+  "xChg": 0,
+  "models": [
+   {
+    "family": 1,
+    "name": "mace:medium-mpa-0",
+    "eDis": -78928680,
+    "eChg": -74291656,
+    "muIon": -1307109,
+    "volDis": 139493,
+    "volChg": 135948,
+    "eHull": 16199
+   },
+   {
+    "family": 2,
+    "name": "orb:orb_v3_conservative_inf_mpa",
+    "eDis": -79041054,
+    "eChg": -74246437,
+    "muIon": -1307655,
+    "volDis": 139920,
+    "volChg": 135096,
+    "eHull": 8762
+   },
+   {
+    "family": 3,
+    "name": "sevenn:7net-mf-ompa/mpa",
+    "eDis": -79013474,
+    "eChg": -74266525,
+    "muIon": -1305670,
+    "volDis": 139609,
+    "volChg": 135612,
+    "eHull": 10079
+   },
+   {
+    "family": 6,
+    "name": "chgnet:0.3.0",
+    "eDis": -85367363,
+    "eChg": -80656036,
+    "muIon": -1288926,
+    "volDis": 139948,
+    "volChg": 133772,
+    "eHull": 3498
+   },
+   {
+    "family": 4,
+    "name": "mattersim:MatterSim-v1.0.0-5M.pth",
+    "eDis": -78927650,
+    "eChg": -74200386,
+    "muIon": -1306828,
+    "volDis": 139787,
+    "volChg": 134159,
+    "eHull": 10131
+   }
+  ]
+ },
+ "lab": null
+}

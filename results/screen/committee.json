@@ -1,0 +1,26 @@
+{
+  "target": "na-cathode-v1",
+  "committee_vs_mp_dft_on_controls": {
+    "n": 60,
+    "mae_V": 0.1536,
+    "mae_V_ci95": [
+      0.096,
+      0.2261
+    ],
+    "rmse_V": 0.2975,
+    "bias_V": -0.0415,
+    "spearman": 0.9733,
+    "pearson_r": 0.9777,
+    "frac_within_0.2V": 0.8,
+    "frac_within_0.5V": 0.9
+  },
+  "models": [
+    "chgnet:0.3.0",
+    "mace:medium-mpa-0",
+    "mattersim:MatterSim-v1.0.0-5M.pth",
+    "orb:orb_v3_conservative_inf_mpa",
+    "sevenn:7net-mf-ompa/mpa"
+  ],
+  "n_candidates": 370,
+  "n_passing": 6
+}
