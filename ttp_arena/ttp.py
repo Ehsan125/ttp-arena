@@ -73,7 +73,7 @@ def stage_costs(run: dict) -> dict:
     for s in run["steps"]:
         t[{"screen": "generate_and_screen", "bench": "calibrate", "reproduce": "reproduce"}.get(s["stage"], "verify")] += s["seconds"]
     e = run.get("energy_by_model_kwh") or {}
-    total = sum(v for v in e.values() if v is not None) if e else None
+    total = sum(e.values()) if e and all(v is not None for v in e.values()) else None  # unmeasured is not zero, and never a partial sum
     n_pass = run.get("n_passing") or 0
     screening = t["generate_and_screen"]
     return {"hours": {k: round(v / 3600, 4) for k, v in t.items()}, "screen_kwh": total,
@@ -117,6 +117,6 @@ def markdown(root: Path = Path(".")) -> str:
         c = stage_costs(run)
         hh, e = c["hours"], c["screen_kwh"]
         lines.append(f"| {run['domain']} | {len(run['models'])} | {run.get('n_candidates')} | {run.get('n_passing')} | {hh['generate_and_screen']:.3f} | {hh['calibrate']:.3f} | "
-                     f"{hh['verify']:.3f} | {hh['reproduce']:.3f} | {100 * (c['verification_overhead_fraction'] or 0):.1f} % | {'' if e is None else f'{e:.3f}'} | "
+                     f"{hh['verify']:.3f} | {hh['reproduce']:.3f} | {100 * (c['verification_overhead_fraction'] or 0):.1f} % | {'not measured' if e is None else f'{e:.3f}'} | "
                      f"{'' if c['kwh_per_surviving_candidate'] is None else format(c['kwh_per_surviving_candidate'], '.3f')} |")  # fmt: skip
     return "\n".join(lines) + "\n"

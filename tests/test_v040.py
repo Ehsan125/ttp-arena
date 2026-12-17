@@ -268,3 +268,12 @@ def test_energy_summary_inside_the_block_is_measured():
         time.sleep(0.15)
         s = m.summary(3)
     assert s["wall_seconds"] >= 0.1 and m.summary(3) == s
+
+
+def test_unmeasured_energy_is_not_zero():
+    from ttp_arena.ttp import stage_costs
+
+    run = {"steps": [{"stage": "screen", "seconds": 10.0}], "n_passing": 1}
+    assert stage_costs({**run, "energy_by_model_kwh": {"a": None, "b": None}})["screen_kwh"] is None
+    assert stage_costs({**run, "energy_by_model_kwh": {"a": 0.1, "b": None}})["screen_kwh"] is None
+    assert stage_costs({**run, "energy_by_model_kwh": {"a": 0.1, "b": 0.2}})["screen_kwh"] == pytest.approx(0.3)
