@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -94,7 +95,21 @@ def reproduction_targets(g, n: int) -> list[str]:
     return c.sort_values(["_f", "candidate_id"])["candidate_id"].head(n).tolist()
 
 
-def run_pipeline(
+def archive_run(result: dict, out: Path, domain: str) -> Path:
+    """Keep a complete record of EVERY run, including failed and abandoned ones: configuration, per-stage
+    return codes and log tails, and SHA-256 of every output that existed. Stored under
+    ``results/<domain>/runs/<finished_utc>[-FAILED]/run.json`` and never overwritten."""
+    from .ledger import sha256_file
+
+    folder = Path(out) / domain / "runs" / (result["finished_utc"].replace(":", "") + ("" if result.get("ok") else "-FAILED"))
+    folder.mkdir(parents=True, exist_ok=True)
+    outputs = [Path(x) for x in result.get("screens", [])] + ([Path(result["committee"])] if result.get("committee") else [])
+    rec = {**result, "output_sha256": {str(f): sha256_file(f) for f in outputs if f.exists()}}
+    (folder / "run.json").write_text(json.dumps(rec, indent=2, default=str) + "\n")
+    return folder
+
+
+def _run_pipeline(
     domain: str,
     models: list[str],
     target_name: str | None = None,
@@ -144,6 +159,13 @@ def run_pipeline(
         with _Stage(log, "commit"):
             attachments = write_attachments(cpath.parent, screens, target)
             info = commit([cpath, *screens, *attachments], Path("commitments") / domain)
+            if os.environ.get("TTP_PUBLISH_REPO"):  # public, server-timestamped registration as part of the run
+                from .commit import publish
+
+                info["commitment_url"] = publish(info["sha256"], os.environ["TTP_PUBLISH_REPO"], f"{domain} {target['name']}")
+                pub = Path(info["public_file"])
+                pub.write_text(json.dumps({**json.loads(pub.read_text()), "commitment_url": info["commitment_url"]}, indent=2))
+                result["commitment_url"] = info["commitment_url"]
         result.update(committee=str(cpath), commitment=info["sha256"], registered_utc=info["created_utc"], committed_files=info["files"],
                       n_passing=calib["n_passing"], n_candidates=calib["n_candidates"])
         hits = g[(g["passes_target"] == True) & (g["is_control"] == False)]["candidate_id"].tolist()  # noqa: E712
@@ -175,9 +197,21 @@ def run_pipeline(
     result["finished_utc"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     if screens:
         (screen_dir(out, domain) / "run.json").write_text(json.dumps(result, indent=2, default=str) + "\n")
+    archive_run(result, out, domain)  # every run, failed or not, is kept; the next run never overwrites it
     ledger.append("pipeline_run", domain, f"ttp-arena run: {len(models)} models, target {target['name']}",
                   contributor=contributor, payload={k: v for k, v in result.items() if k != "steps"})  # fmt: skip
     return result
+
+
+def run_pipeline(domain: str, models: list[str], target_name: str | None = None, venv: str = ".venv-{family}", out: Path = Path("results"), *args, **kw) -> dict:
+    """`_run_pipeline`, and a preserved record if the run is abandoned by an exception (OOM, kill, bug)."""
+    try:
+        return _run_pipeline(domain, models, target_name, venv, out, *args, **kw)
+    except BaseException as exc:
+        archive_run({"domain": domain, "models": models, "config": {k: str(v) for k, v in kw.items()}, "ok": False,
+                     "error": f"{type(exc).__name__}: {exc}"[:500],
+                     "finished_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}, out, domain)  # fmt: skip
+        raise
 
 
 def reproduce_all(domain: str, models: list[str], ids: list[str], screens: list[Path], folder: Path, venv: str, cache: Path, log: list[dict], contributor: str) -> list[dict]:

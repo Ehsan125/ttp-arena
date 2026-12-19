@@ -18,6 +18,7 @@ CLASSES = {
 }
 BENCHMARK_KIND = {"dft": "A", "literature": "A", "experimental": "C"}
 LEDGER_TIER = {-1: None, 0: "A", 1: "A", 2: "B", 3: "C", 4: "C"}
+PUBLICATION_CLASS = {"experimental": "C", "computational": "A"}  # a published calculation is not a measurement
 
 
 def of_benchmark(kind: str) -> str:
@@ -28,11 +29,18 @@ def label(letter: str) -> str:
     return f"{letter} ({CLASSES[letter][0]})"
 
 
+def class_of(record: dict) -> str | None:
+    """Evidence class of one ledger record. A publication counts as C only if it reports a MEASUREMENT."""
+    if record.get("kind") == "publication":
+        return PUBLICATION_CLASS.get((record.get("payload") or {}).get("evidence"))  # unlabelled: no class
+    return LEDGER_TIER.get(record["tier"])
+
+
 def candidate_status(records: list[dict]) -> dict:
     """Per class, how many ledger records a candidate has. A higher class never fills in a lower one, or vice versa."""
     out = {k: 0 for k in CLASSES}
     for r in records:
-        c = LEDGER_TIER.get(r["tier"])
+        c = class_of(r)
         if c:
             out[c] += 1
     return out

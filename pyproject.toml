@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ttp-arena"
-version = "0.4.0"
+version = "0.5.0"
 description = "An open, executable audit trail for AI materials prediction: multi-model screening in 15 material domains, hash-committed predictions, inputs and targets, Lean-checked claims, time-to-property metrics and an evidence ledger, on one GPU"
 readme = "README.md"
 requires-python = ">=3.11"  # mp-api/emmet need 3.11+; Ubuntu 24.04 ships 3.12

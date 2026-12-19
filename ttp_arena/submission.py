@@ -41,7 +41,7 @@ def _find(folder: Path, name: str) -> Path | None:
     return hits[0] if len(hits) == 1 else None
 
 
-def check_submission(folder: Path, lean_dir: Path) -> dict:
+def check_submission(folder: Path, lean_dir: Path, verify_timestamps: bool = False) -> dict:
     folder = Path(folder)
     out: dict = {"submission": folder.name, "errors": [], "candidates": []}
     try:
@@ -57,6 +57,15 @@ def check_submission(folder: Path, lean_dir: Path) -> dict:
     sha = public.get("sha256", "")
     if sub.get("commitment_sha256", "").lower() != sha.lower():
         out["errors"].append("submission.json and commitment.json name different hashes")
+    if verify_timestamps:  # the registration time comes from GitHub's server, never from the submitter's clock
+        from .commit import public_timestamp
+
+        ts = public_timestamp(sub.get("commitment_url", ""), sha)
+        out["registration"] = ts
+        if not ts.get("verified"):
+            out["errors"].append(f"public registration not verified: {ts.get('why')}")
+            out["state"] = "INVALID"
+            return out
 
     reveal_file = folder / "reveal.json"
     if not reveal_file.exists():

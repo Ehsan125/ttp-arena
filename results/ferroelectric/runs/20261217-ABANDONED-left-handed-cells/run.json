@@ -1,0 +1,21 @@
+{
+  "domain": "ferroelectric",
+  "ok": false,
+  "status": "ABANDONED",
+  "last_output_utc": "2026-12-17T00:13:24Z",
+  "what_survived": "MACE and ORB screens, MACE/ORB/SevenNet benchmark summaries and the inputs, copied unchanged from the run's cache",
+  "cause": "stored Smidt pairs had left-handed cells; CHGNet and MatterSim divide stress by the signed volume, so variable-cell relaxations collapsed and the GPU ran out of memory",
+  "fix": "ferroelectrics.load_pairs makes cells right-handed (v0.4.0); the recorded run results/ferroelectric/screen is the run after the fix",
+  "not_preserved": "the run's console logs and its run.json: the next run overwrote them (fixed in v0.5.0: every run is archived under results/<domain>/runs/)",
+  "never_committed": true,
+  "files_sha256": {
+    "bench/mace-medium-mpa-0.json": "a82d7bcd070c501fbb27ed44dd6f567c5cc23975d47620cc95573f57ad2c219c",
+    "bench/orb-orb_v3_conservative_inf_mpa.json": "b9ec1496f3f1f02422cb949fea20d526fc9cc459c6c92512400278fd224c1908",
+    "bench/sevenn-7net-mf-ompa-mpa.json": "73d3fe87cb8472f88bcf48cd0c2861ff69463b5f47a3c8c2ea210b6c66238d65",
+    "screen/inputs.json.gz": "fa775a13d236fe2fa08fa7afaef01c747cc837d65c04e6af083cd2c1152959bf",
+    "screen/mace-medium-mpa-0.csv": "24437d11bc5e646efd3139504553a0e101db8d148be04b27ea012077c22dac8f",
+    "screen/mace-medium-mpa-0.json": "20204e86ba7b168a442d6eb49172908ee41948374ab5d6311e8a875f5dabbbe4",
+    "screen/orb-orb_v3_conservative_inf_mpa.csv": "c7d1efbd7356712f1e3c0f2a005a9be94a9aa8f907820066fb691c6febcad817",
+    "screen/orb-orb_v3_conservative_inf_mpa.json": "19b52359fd95a7a3464f903b910af30a5dbc77e0583180995948803edbd36c83"
+  }
+}

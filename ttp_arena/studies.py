@@ -416,6 +416,9 @@ def tamper(run_dir: Path, commitment_file: Path, reveal_file: Path, lean_dir: Pa
         salt = json.loads(next((Path(tmp) / "again" / "private").glob("*.json")).read_text())["salt"]
         attacks.append({"attack": "edit the predictions, then make a NEW commitment", "layer": "commitment hash", "caught": not verify(files, salt, again["sha256"]), "expected": False,
                         "note": "self-consistent by design; only the public timestamp of the first hash exposes it"})  # fmt: skip
+        published = Path(commitment_file).read_text()  # what was pushed / posted at registration time
+        attacks.append({"attack": "edit the predictions, then make a NEW commitment", "layer": "public registration", "caught": again["sha256"] not in published, "expected": True,
+                        "note": "the new hash is not the registered one; citing a new registration instead moves the server-side time (`ttp-arena verify-registration`) past the original"})  # fmt: skip
         attacks.append({"attack": "fabricate a model output BEFORE committing", "layer": "commitment hash", "caught": False, "expected": False,
                         "note": "a hash proves when, not whether a number is true; `ttp-arena reproduce` from inputs.json.gz exposes it"})  # fmt: skip
 
@@ -469,11 +472,114 @@ def tamper(run_dir: Path, commitment_file: Path, reveal_file: Path, lean_dir: Pa
                 lf = Path(tmp) / "ledger.jsonl"
                 lf.write_text("\n".join([json.dumps(r), *lines[1:]]) + "\n")
                 attacks.append({"attack": "rewrite an old ledger record", "layer": "ledger hash chain", "caught": not verify_chain(lf)[0], "expected": True})
+                from .ledger import head_path, verify_extends, write_head
+
+                lf.write_text("\n".join(lines) + "\n")
+                write_head(lf)  # the head anchor written by every append
                 lf.write_text("\n".join(lines[:-1]) + "\n")
-                attacks.append({"attack": "drop the newest ledger record", "layer": "ledger hash chain", "caught": not verify_chain(lf)[0], "expected": False,
-                                "note": "a truncated chain is still a valid chain; only a published head hash or the git history exposes it"})  # fmt: skip
+                attacks.append({"attack": "drop the newest ledger record", "layer": "ledger head anchor", "caught": not verify_chain(lf)[0], "expected": True})
+                write_head(lf)
+                attacks.append({"attack": "drop the newest ledger record AND rewrite the head anchor", "layer": "ledger head anchor", "caught": not verify_chain(lf)[0], "expected": False,
+                                "note": "self-consistent once both files are rewritten"})  # fmt: skip
+                original = [json.loads(x) for x in lines if x.strip()]
+                attacks.append({"attack": "drop the newest ledger record AND rewrite the head anchor", "layer": "public-history prefix check (CI)",
+                                "caught": not verify_extends(original, [json.loads(x) for x in lines[:-1] if x.strip()])[0], "expected": True,
+                                "note": "CI runs `ttp-arena ledger verify --against <base>` on every push and pull request"})  # fmt: skip
+                head_path(lf).unlink(missing_ok=True)
     return {"run": str(run_dir), "domain": run["domain"], "commitment": public["sha256"], "control": control, "attacks": attacks,
             "n_attacks": len(attacks), "n_caught": sum(a["caught"] for a in attacks), "as_expected": all(a["caught"] == a["expected"] for a in attacks)}  # fmt: skip
+
+
+# ----------------------------------------------------------------------------- P2: candidate-level uncertainty
+def conformal_q(abs_err, alpha: float = 0.1) -> float:
+    """Split-conformal quantile. Infinite when n is too small for the requested coverage (n < 1/alpha - 1)."""
+    e = np.sort(np.asarray(abs_err, dtype=float))
+    k = int(np.ceil((len(e) + 1) * (1 - alpha)))
+    return float("inf") if k > len(e) else float(e[k - 1])
+
+
+def calibration(root: Path = Path("."), alpha: float = 0.1) -> dict:
+    """90 % split-conformal interval on the committee-mean voltage of every candidate that passed the battery target,
+    calibrated once on Materials Project voltages and once on measured voltages, and whether the MP-calibrated interval
+    covers the measurements (calibration transfer)."""
+    root = Path(root)
+    out: dict = {"alpha": alpha, "calibration_sets": {}, "candidates": []}
+    for name in (BATTERY, "na-voltage-exp-v1"):
+        ref, p = prediction_table(root, name)
+        mean = p.mean(axis=1)
+        err = (mean - ref.reindex(mean.index)).abs().dropna()
+        out["calibration_sets"][name] = {"n": int(len(err)), "q": conformal_q(err, alpha), "kind": kind_of(name)}
+    q_mp = out["calibration_sets"][BATTERY]["q"]
+    ref_x, p_x = prediction_table(root, "na-voltage-exp-v1")
+    m_x = p_x.mean(axis=1)
+    covered = ((m_x - ref_x.reindex(m_x.index)).abs() <= q_mp).dropna()
+    out["mp_interval_covers_measured"] = {"n": int(len(covered)), "covered": int(covered.sum())}
+    run = json.loads((root / "results/screen/run.json").read_text())
+    preds = pd.concat([pd.read_csv(root / s, usecols=["candidate_id", "voltage_V"]).set_index("candidate_id")["voltage_V"].rename(Path(s).stem) for s in run["screens"]], axis=1)
+    for c in (x["candidate"] for x in run.get("certificates", [])):
+        v = preds.loc[c].astype(float)
+        out["candidates"].append({"candidate": c, "committee_mean_V": float(v.mean()), "spread_V": float(v.max() - v.min()),
+                                  **{f"half_width_{n}": out["calibration_sets"][n]["q"] for n in out["calibration_sets"]}})  # fmt: skip
+    return out
+
+
+def calibration_markdown(c: dict) -> str:
+    sets = c["calibration_sets"]
+    hw = lambda q: "unbounded" if q == float("inf") else f"± {q:.2f} V"  # noqa: E731
+    L = ["# Candidate-level uncertainty", "", "Generated by `ttp-arena study calibration`.", "",
+         f"Split-conformal {100 * (1 - c['alpha']):.0f} % intervals on the committee-mean voltage. The residuals of the committee mean on a benchmark calibrate the interval; "
+         "the guarantee holds only if candidates are exchangeable with that benchmark, which substituted candidates are not guaranteed to be.", "",
+         "| calibration set | reference | n | half-width |", "|---|---|---|---|"]  # fmt: skip
+    L += [f"| {n} | {v['kind']} | {v['n']} | {hw(v['q'])} |" for n, v in sets.items()]
+    cv = c["mp_interval_covers_measured"]
+    L += ["", f"The interval calibrated on Materials Project voltages covers **{cv['covered']} of {cv['n']}** measured voltages. "
+          "With so few measurements, an interval calibrated on measurements alone is unbounded at this coverage: more measured references are needed, not a narrower formula.", "",
+          "| candidate | committee mean (V) | model spread (V) | " + " | ".join(f"interval, {n}" for n in sets) + " |", "|---|---|---|" + "---|" * len(sets)]  # fmt: skip
+    for r in c["candidates"]:
+        m = r["committee_mean_V"]
+        cells = ["unbounded" if r[f"half_width_{n}"] == float("inf") else f"{m - r[f'half_width_{n}']:.2f} – {m + r[f'half_width_{n}']:.2f}" for n in sets]
+        L.append(f"| `{r['candidate']}` | {m:.2f} | {r['spread_V']:.2f} | " + " | ".join(cells) + " |")
+    return "\n".join(L) + "\n"
+
+
+# ----------------------------------------------------------------------------- staged novelty of the candidates that passed
+NOVELTY_TERMS = {"battery": (["voltage", "cathode", "electrode", "sodium-ion", "na-ion", "capacity"], "sodium")}
+
+
+def novelty(root: Path = Path(".")) -> dict:
+    import gzip
+
+    from pymatgen.core import Structure
+
+    from .prior_art import novelty as one
+
+    out = {}
+    for f in sorted(Path(root).glob("results/**/screen/run.json")):
+        run = json.loads(f.read_text())
+        certs = [c["candidate"] for c in run.get("certificates", []) if c.get("clears")]
+        if not certs:
+            continue
+        with gzip.open(f.parent / "inputs.json.gz", "rt") as fh:
+            inputs = json.load(fh)
+        terms, ctx = NOVELTY_TERMS.get(run["domain"], ([run["target"]], ""))
+        out[run["domain"]] = [one(c, Structure.from_dict(inputs[c]["discharged"] if "discharged" in inputs[c] else next(iter(inputs[c].values()))), terms, ctx) for c in certs]
+    return out
+
+
+def novelty_markdown(n: dict) -> str:
+    L = ["# Staged prior-art check of the candidates that passed", "", "Generated by `ttp-arena study novelty`. Stages: composition, Materials Project structure match, "
+         "OpenAlex literature with DOIs, property-specific mentions, classification. **No class means novel**: every row waits for a human verdict.", "",
+         "| domain | candidate | reduced formula | MP entries of the composition | same structure as | works found | works naming the property | class | human verdict |",
+         "|---|---|---|---|---|---|---|---|---|"]  # fmt: skip
+    for d, rows in n.items():
+        for r in rows:
+            st = r["structure"]
+            L.append(f"| {d} | `{r['candidate']}` | {r['composition']['reduced']} | {', '.join(st['mp_ids'] or []) or ('error' if st['mp_ids'] is None else 'none')} | "
+                     f"{', '.join(st['same_structure'] or []) or '–'} | {r['n_works']}{'' if r['literature_search_complete'] else ' (incomplete)'} | {len(r['property_works'])} | "
+                     f"{r['class']} | pending |")  # fmt: skip
+    L += ["", "Works that name the property (DOI):", ""]
+    L += [f"* `{r['candidate']}`: " + "; ".join(f"{w['doi'] or w['title']} ({w['year']})" for w in r["property_works"][:8]) for rows in n.values() for r in rows if r["property_works"]]
+    return "\n".join(L) + "\n"
 
 
 # ----------------------------------------------------------------------------- reports
@@ -556,4 +662,4 @@ def overlap_markdown(o: dict) -> str:
     return "\n".join(L) + "\n"
 
 
-DOCS = {"correlation": "INDEPENDENCE.md", "committee": "COMMITTEE.md", "tamper": "TAMPER.md", "sensitivity": "SENSITIVITY.md", "overlap": "OVERLAP.md"}
+DOCS = {"calibration": "CALIBRATION.md", "novelty": "PRIOR_ART.md", "correlation": "INDEPENDENCE.md", "committee": "COMMITTEE.md", "tamper": "TAMPER.md", "sensitivity": "SENSITIVITY.md", "overlap": "OVERLAP.md"}

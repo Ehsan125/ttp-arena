@@ -135,7 +135,8 @@ pip install ttp-arena
 git clone https://github.com/Ehsan125/ttp-arena && cd ttp-arena
 S=submissions/2026-12-20_someone_name
 
-# 1. Was the hash posted BEFORE the validation they cite?  Open commitment_url and compare dates.
+# 1. Was the hash posted BEFORE the validation they cite? GitHub's server time, refused if the hash is missing or the post was edited:
+ttp-arena verify-registration <commitment_url> --sha256 <hash>   # CI: check-submission --verify-timestamps
 # 2+3. Do the files match the hash, and do the numbers clear the target?
 ttp-arena check-submission $S --lean-dir /tmp/lean      # hash, numbers, gates (Python)
 ttp-arena check /tmp/lean/Claims/C*.lean                 # re-read each certificate (Python)
@@ -220,4 +221,4 @@ Reproductions, DFT checks, publications and lab records are appended to `evidenc
 (`ttp-arena ledger add`). Each record is hash-chained to the previous one and carries an evidence tier,
 so a prediction is not mistaken for a discovery. The tiers fall into three classes that are never merged:
 **A** computational agreement, **B** independent computational validation (DFT), **C** experimental validation
-([RESEARCH_QUESTIONS.md](RESEARCH_QUESTIONS.md#evidence-classes-are-never-merged)). `ttp-arena ledger verify` checks the chain.
+([RESEARCH_QUESTIONS.md](RESEARCH_QUESTIONS.md#evidence-classes-are-never-merged)). `ttp-arena ledger verify` checks the chain and its head anchor (`evidence/ledger.head.json`, rewritten by every append); `--against <git ref>` also requires the ledger to extend its published version, which CI enforces on every push and pull request. A `publication` must state `payload.evidence`: only `experimental` counts as class C, a `computational` paper is class A.

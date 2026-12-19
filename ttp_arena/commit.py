@@ -14,6 +14,11 @@ Since v0.4.0 a commitment also binds ATTACHMENTS (input structures, the target, 
 hashes): a file given next to the CSVs that is not a CSV enters the commitment as its SHA-256.
 Changing an input structure or a threshold after registration therefore breaks the hash too.
 Commitments made from CSVs only are byte-identical to those of earlier versions.
+
+``created_utc`` comes from the committer's own clock and proves nothing by itself. Since v0.5.0 the
+public registration time is read from GitHub's server, not taken on trust: ``publish`` opens the
+pre-registration issue itself, and ``public_timestamp`` fetches an issue (or issue comment), checks that it
+contains the hash and was never edited afterwards, and returns GitHub's own ``createdAt``.
 """
 
 from __future__ import annotations
@@ -22,7 +27,10 @@ import datetime as dt
 import hashlib
 import json
 import math
+import os
+import re
 import secrets
+import subprocess
 from pathlib import Path
 
 import pandas as pd
@@ -84,3 +92,60 @@ def commit(paths: list[str | Path], out_dir: str | Path = "commitments") -> dict
 
 def verify(paths: list[str | Path], salt: str, expected_sha256: str) -> bool:
     return digest(canonical_bytes(paths), salt) == expected_sha256.strip().lower()
+
+
+ISSUE_URL = re.compile(r"https://github\.com/([^/]+)/([^/]+)/issues/(\d+)(?:#issuecomment-(\d+))?$")
+
+
+def publish(sha256: str, repo: str, title_hint: str = "") -> str:
+    """Open the public pre-registration issue (needs an authenticated `gh`). Returns its URL."""
+    body = f"Pre-registration by hash commitment (ttp-arena).\n\nsha256: `{sha256}`\n\nDo not edit this issue: an edit moves its proven time."
+    r = subprocess.run(["gh", "issue", "create", "-R", repo, "-t", f"Pre-registration {sha256[:12]} {title_hint}".strip(), "-b", body],
+                       capture_output=True, text=True, check=True)  # fmt: skip
+    return r.stdout.strip().splitlines()[-1]
+
+
+def _token() -> str | None:
+    tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if tok:
+        return tok
+    try:
+        return subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, check=True).stdout.strip() or None
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return None
+
+
+def public_timestamp(url: str, sha256: str, timeout: float = 20.0) -> dict:
+    """GitHub's server time for a pre-registration. ``verified`` only if the issue/comment holds the hash and
+    was never edited (an edit could have inserted the hash later; then the edit time is all that is proven)."""
+    import requests
+
+    m = ISSUE_URL.match(url.strip())
+    if not m:
+        return {"verified": False, "why": "only GitHub issue and issue-comment URLs carry a server-side timestamp"}
+    owner, repo, num, comment = m.groups()
+    tok = _token()
+    if not tok:
+        return {"verified": False, "why": "no GitHub token (GITHUB_TOKEN, GH_TOKEN or `gh auth login`)"}
+    q = ("query($o:String!,$r:String!,$n:Int!) { repository(owner:$o,name:$r) { issue(number:$n) { title body createdAt lastEditedAt "
+         "comments(first:100) { nodes { url body createdAt lastEditedAt } } } } }")  # fmt: skip
+    try:
+        r = requests.post("https://api.github.com/graphql", json={"query": q, "variables": {"o": owner, "r": repo, "n": int(num)}},
+                          headers={"Authorization": f"bearer {tok}"}, timeout=timeout)  # fmt: skip
+        r.raise_for_status()
+        issue = r.json()["data"]["repository"]["issue"]
+    except Exception as exc:
+        return {"verified": False, "why": f"GitHub query failed: {type(exc).__name__}"}
+    if comment:
+        item = next((c for c in issue["comments"]["nodes"] if c["url"].endswith(f"issuecomment-{comment}")), None)
+        if item is None:
+            return {"verified": False, "why": "comment not found"}
+        text = item["body"]
+    else:
+        item, text = issue, issue["title"] + "\n" + issue["body"]
+    sha = sha256.strip().lower()
+    if sha not in text.lower():
+        return {"verified": False, "why": "the public record does not contain this hash"}
+    if item.get("lastEditedAt"):
+        return {"verified": False, "registered_utc": item["lastEditedAt"], "why": "edited after posting: only the edit time is proven"}
+    return {"verified": True, "registered_utc": item["createdAt"], "url": url}

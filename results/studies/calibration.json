@@ -1,0 +1,63 @@
+{
+ "alpha": 0.1,
+ "calibration_sets": {
+  "na-voltage-mp (battery bench)": {
+   "n": 396,
+   "q": 0.3198668268648346,
+   "kind": "dft"
+  },
+  "na-voltage-exp-v1": {
+   "n": 6,
+   "q": Infinity,
+   "kind": "experimental"
+  }
+ },
+ "candidates": [
+  {
+   "candidate": "mp-1178433_Na:Co->Cr",
+   "committee_mean_V": 3.5818482875823974,
+   "spread_V": 0.21520698070526256,
+   "half_width_na-voltage-mp (battery bench)": 0.3198668268648346,
+   "half_width_na-voltage-exp-v1": Infinity
+  },
+  {
+   "candidate": "mp-1178433_Na:Co->V",
+   "committee_mean_V": 3.194819784164429,
+   "spread_V": 0.1705449819564815,
+   "half_width_na-voltage-mp (battery bench)": 0.3198668268648346,
+   "half_width_na-voltage-exp-v1": Infinity
+  },
+  {
+   "candidate": "mp-26458_Na:Cr->V",
+   "committee_mean_V": 3.540675497055054,
+   "spread_V": 0.10630881786346391,
+   "half_width_na-voltage-mp (battery bench)": 0.3198668268648346,
+   "half_width_na-voltage-exp-v1": Infinity
+  },
+  {
+   "candidate": "mp-25246_Na:Fe->V",
+   "committee_mean_V": 3.5336381435394286,
+   "spread_V": 0.1018151044845581,
+   "half_width_na-voltage-mp (battery bench)": 0.3198668268648346,
+   "half_width_na-voltage-exp-v1": Infinity
+  },
+  {
+   "candidate": "mp-863078_Na:Ni->Mn",
+   "committee_mean_V": 3.49265456199646,
+   "spread_V": 0.0732667446136479,
+   "half_width_na-voltage-mp (battery bench)": 0.3198668268648346,
+   "half_width_na-voltage-exp-v1": Infinity
+  },
+  {
+   "candidate": "mp-761010_Na:Ti->V",
+   "committee_mean_V": 3.4201982021331787,
+   "spread_V": 0.15704643726348877,
+   "half_width_na-voltage-mp (battery bench)": 0.3198668268648346,
+   "half_width_na-voltage-exp-v1": Infinity
+  }
+ ],
+ "mp_interval_covers_measured": {
+  "n": 6,
+  "covered": 3
+ }
+}

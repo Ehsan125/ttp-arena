@@ -70,6 +70,11 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("commit", help="pre-register: hash-commit prediction files before anyone validates them")
     p.add_argument("csvs", nargs="+", type=Path, help="committee.csv AND every per-model screen CSV")
     p.add_argument("--dir", type=Path, default=Path("commitments"))
+    p.add_argument("--publish", metavar="OWNER/REPO", default=None, help="open the public pre-registration issue now (needs `gh`)")
+
+    p = sub.add_parser("verify-registration", help="read a pre-registration's time from GitHub's server and check it holds the hash, unedited")
+    p.add_argument("url")
+    p.add_argument("--sha256", required=True)
 
     p = sub.add_parser("verify", help="check revealed files against a published commitment hash")
     p.add_argument("csvs", nargs="+", type=Path)
@@ -95,6 +100,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--lean-dir", type=Path, default=Path("build/lean"))
     p.add_argument("--build", action="store_true", help="also run `lake build` (needs Lean)")
     p.add_argument("--strict", action="store_true", help="fail if any claimed candidate does not clear its target")
+    p.add_argument("--verify-timestamps", action="store_true", help="fetch the commitment_url from GitHub and require a server-timestamped, unedited record of the hash")
 
     p = sub.add_parser("reproduce", help="re-evaluate a claimed candidate from its saved inputs and compare with the committed numbers")
     _common(p)
@@ -149,7 +155,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--reproduce", type=int, default=3, help="self re-run this many candidates from the saved inputs (0 = none)")
 
     p = sub.add_parser("study", help="evidence studies: error correlation, committee value, tamper campaign, gate sensitivity, training overlap")
-    p.add_argument("name", choices=["correlation", "committee", "tamper", "sensitivity", "overlap"])
+    p.add_argument("name", choices=["correlation", "committee", "tamper", "sensitivity", "overlap", "calibration", "novelty"])
     p.add_argument("--root", type=Path, default=Path("."))
     p.add_argument("--cache", type=Path, default=Path(".cache"))
     p.add_argument("--run", type=Path, default=Path("results/screen"), help="tamper: folder of the registered run")
@@ -189,6 +195,7 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("--payload", default="{}", help="JSON object, e.g. '{\"confirms\": true}'")
     q.add_argument("--file", type=Path, action="append", default=[], help="attach file hashes")
     q = lsub.add_parser("verify")
+    q.add_argument("--against", default=None, metavar="GIT_REF", help="also require the ledger to extend its published version at this git ref")
     q = lsub.add_parser("list")
     q.add_argument("--domain", default=None)
     q.add_argument("--kind", default=None)
@@ -372,6 +379,12 @@ def main(argv: list[str] | None = None) -> int:
         from .commit import commit
 
         info = commit(a.csvs, a.dir)
+        if a.publish:
+            from .commit import publish
+
+            info["commitment_url"] = publish(info["sha256"], a.publish)
+            pub = Path(info["public_file"])
+            pub.write_text(json.dumps({**json.loads(pub.read_text()), "commitment_url": info["commitment_url"]}, indent=2))
         print(json.dumps(info, indent=2))
         print(
             "\nNext: post ONLY the sha256 above in a public place with a timestamp "
@@ -379,6 +392,13 @@ def main(argv: list[str] | None = None) -> int:
             f"Keep {a.dir / 'private'} secret until you reveal."
         )
         return 0
+
+    if a.cmd == "verify-registration":
+        from .commit import public_timestamp
+
+        r = public_timestamp(a.url, a.sha256)
+        print(json.dumps(r, indent=2))
+        return 0 if r.get("verified") else 1
 
     if a.cmd == "verify":
         from .commit import verify
@@ -422,7 +442,7 @@ def main(argv: list[str] | None = None) -> int:
         from .certify import run_lake
         from .submission import check_submission, markdown_summary, write_github_summary
 
-        results = [check_submission(f, a.lean_dir) for f in a.folders if f.is_dir()]
+        results = [check_submission(f, a.lean_dir, a.verify_timestamps) for f in a.folders if f.is_dir()]
         print(markdown_summary(results))
         write_github_summary(results)
         bad = any(r["state"] == "INVALID" for r in results)
@@ -545,7 +565,8 @@ def _stack_commands(a) -> int:
         elif a.name == "overlap":
             res = studies.overlap(a.root, a.cache)
         else:
-            res = {"correlation": studies.correlation, "committee": studies.committee_value, "sensitivity": studies.sensitivity}[a.name](a.root)
+            res = {"correlation": studies.correlation, "committee": studies.committee_value, "sensitivity": studies.sensitivity,
+                   "calibration": studies.calibration, "novelty": studies.novelty}[a.name](a.root)  # fmt: skip
         text = getattr(studies, f"{a.name}_markdown")(res)
         print(text)
         if a.write:
@@ -596,6 +617,9 @@ def _stack_commands(a) -> int:
             return 0
         if a.ledger_cmd == "verify":
             ok, msg = ledger.verify_chain()
+            if ok and a.against:
+                ok, m2 = ledger.verify_against_git(a.against)
+                msg += "; " + m2
             print(("OK: " if ok else "BROKEN: ") + msg)
             return 0 if ok else 1
         for r in ledger.query(domain=a.domain, kind=a.kind, candidate=a.candidate):
