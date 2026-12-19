@@ -150,28 +150,39 @@ The script resumes after a crash, because every relaxation is cached. For a fast
 
 ```mermaid
 flowchart LR
-    A["Known Na electrodes<br/>(Materials Project)"] --> B["Substitute<br/>earth-abundant metals"]
-    B --> M1["MACE"] & M2["Orb"] & M3["SevenNet"]
-    M1 & M2 & M3 --> C{"Agreement +<br/>worst-case gates"}
-    C --> D["SHA-256 commitment<br/>posted publicly"]
-    D --> E["Reveal PR"]
-    E --> F["CI: hash check +<br/>Lean kernel proof"]
-    F --> G["Reproduce → DFT → Lab"]
+    A["Known materials of a domain<br/>(Materials Project, JARVIS, …)"] --> B["Generate candidates<br/>(substitution, pools)"]
+    B --> M1["MACE"] & M2["Orb"] & M3["SevenNet"] & M4["CHGNet"] & M5["MatterSim"]
+    M1 & M2 & M3 & M4 & M5 --> C{"Committee: every gate<br/>on the WORST model"}
+    K["Benchmarks vs DFT and<br/>measured data; error<br/>correlation (N_eff)"] -.-> C
+    C --> N["Prior-art check: MP structure<br/>match + literature (human verdict)"]
+    C --> D["SHA-256 commitment<br/>(predictions, inputs, target,<br/>checkpoints)"]
+    D --> R["Public GitHub issue:<br/>server-verified timestamp"]
+    R --> F["CI: hash + Lean kernel +<br/>independent Python re-check"]
+    F --> L[("Evidence ledger: hash chain,<br/>anchored head, every run kept")]
+    L --> G["Class A: reproduce<br/>→ Class B: DFT certificate<br/>→ Class C: lab certificate"]
+    G --> T["Time to property<br/>per evidence class"]
 ```
+
+Five architecturally distinct families vote, but they are trained on similar data: their errors are
+correlated (about 1.1–1.2 effective models out of 5 on sodium voltages, [INDEPENDENCE](docs/INDEPENDENCE.md)).
+Agreement is therefore class A evidence only; classes B and C need a different method or a measurement.
 
 | Step | Command | Needs | Output |
 |---|---|---|---|
 | First result | `ttp-arena demo` | nothing | layered-oxide voltages, timing, GPU energy |
 | Calibrate | `ttp-arena bench` | free MP key | MAE, Spearman and bootstrap CI against **every** Materials Project Na electrode |
 | Discover | `ttp-arena screen` | free MP key | candidates with voltage, capacity, volume change, model hull, prior-art count |
+| Prior art | `ttp-arena study novelty` | free MP key | structure match against MP, literature with DOIs, a class that awaits a human verdict |
 | Agree | `ttp-arena committee` | 2+ screens | candidates that clear every gate for *every* model |
-| Pre-register | `ttp-arena commit` | none | a public hash that proves the predictions came before validation |
+| Pre-register | `ttp-arena commit --publish OWNER/REPO` | `gh` | a hash over predictions, inputs, target and checkpoints, posted as a GitHub issue |
+| Date it | `ttp-arena verify-registration URL --sha256 H` | none | GitHub's server time of the registration; refused if the post lacks the hash or was edited |
 | Prove | `ttp-arena certify` | Lean (optional) | a Lean theorem per candidate, checked by `lake build` |
 | Check | `ttp-arena check` / `check-submission` | none | the same verdict from an independent Python implementation |
 | Reproduce | `ttp-arena reproduce` | GPU or CPU | a fresh re-run of one candidate compared with the committed numbers |
 | Bundle | `ttp-arena pack` | none | a zip anyone can audit |
 | Act | `ttp-arena actuate` | none | DFT inputs, lab protocol and lab-report template per passing candidate |
-| Record | `ttp-arena ledger add` | a source | append-only, hash-chained evidence: DFT, experiment, publication, lab |
+| Record | `ttp-arena ledger add` / `ledger verify --against main` | a source | append-only, hash-chained evidence with an anchored head; DFT and lab records count only with a certificate |
+| Calibrate a candidate | `ttp-arena study calibration` | none | conformal voltage intervals per candidate, and whether they cover measurements |
 | Attack | `ttp-arena redteam` | GPU or CPU | invariance, extensivity, force-consistency and tamper probes |
 
 Every command takes `--domain`; other domains' claims are checked by the generic Lean checker
@@ -190,11 +201,11 @@ Every claim moves up the same ladder. Each rung is something **you** can check.
 
 | Level | Meaning | How to check it |
 |---|---|---|
-| 0 · Sealed | A hash was posted publicly, with a timestamp | The *Pre-registration* issue |
+| 0 · Sealed | A hash was posted publicly, with a timestamp | `ttp-arena verify-registration` (GitHub server time, unedited post) |
 | 1 · Revealed | The files match the hash exactly | `ttp-arena verify files... --reveal reveal.json` |
 | 2 · Certified | The numbers clear every gate, proved by the Lean kernel | `lake build` (CI does this on every PR) |
 | 3 · Reproduced | Someone outside the project gets the same numbers ([guide](docs/REPRODUCE.md)) | `ttp-arena reproduce --candidate ID --against *.csv` |
-| 4 · DFT-validated | Independent DFT agrees | inputs and outputs attached to the issue |
+| 4 · DFT-validated | Independent DFT agrees | a Lean certificate from the DFT numbers, linked from a `dft` ledger record |
 | 5 · Lab-confirmed | Synthesized and cycled, inside the committed error band | a `lab_confirms` theorem in Lean |
 
 A certificate is plain Lean, and anyone can read it:
@@ -354,8 +365,13 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md). Maintainers review PRs as describ
 
 * Every number is a **model prediction**. Even DFT is off by a few tenths of a volt against experiment,
   and ML potentials add their own error on top.
-* The default generator substitutes a single redox metal. It mostly finds **known chemistry**, which
-  is why the prior-art column is there.
+* The default generator substitutes a single redox metal. It mostly finds **known chemistry**: of the six
+  battery candidates that passed, three match a known Materials Project structure and one is another polymorph
+  of a known composition ([PRIOR_ART](docs/PRIOR_ART.md)).
+* Calibrated on 396 Materials Project voltages, a 90 % interval (±0.32 V) covers only 3 of 6 **measured**
+  voltages ([CALIBRATION](docs/CALIBRATION.md)). Six measurements are too few to calibrate against experiment.
+* So far there are no independent DFT records, no reproductions by outsiders and no lab results in the
+  evidence ledger. The lab protocol has not been reviewed by an electrochemist.
 * The model-consistent hull is only a screening signal. Molecular references such as O₂ are a weak point.
 * MACE runs in float32 on GeForce cards for speed. Re-check final candidates with `TTP_MACE_DTYPE=float64`.
 * Magnetism, temperature, kinetics, conductivity and cost are not modelled yet. Each is an open issue.
@@ -378,9 +394,9 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md). Maintainers review PRs as describ
 
 ## 🗺️ Roadmap
 
-* **Now (v0.3.0):** seven domains on one core and five independent model families. An open
-  benchmark registry with Lean-certified scores. Every domain's maturity level is computed, not
-  claimed.
+* **Now (v0.6.0):** fifteen domains on one core and five model families whose error correlation is measured.
+  Pre-registrations dated by GitHub's server, an anchored evidence ledger, certificate-linked time to property,
+  a staged prior-art check, and every run kept, failed ones included. Every domain's maturity level is computed, not claimed.
 * **Next:** surface-trained model families (OC20-type) for catalysis and fuel cells; phonons with
   the non-analytic correction for polar dielectrics; experimental benchmarks for permittivity,
   breakdown strength and ORR activity, contributed through `ttp-arena benchmark new`.

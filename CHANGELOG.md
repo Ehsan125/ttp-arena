@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0
+
+Documentation only; no code or results changed.
+
+* README: the "How it works" diagram shows all five model families (MACE, Orb, SevenNet, CHGNet, MatterSim), the
+  measured error correlation, the prior-art check, server-verified registration, the anchored evidence ledger and the
+  A/B/C evidence classes that feed time to property.
+* README: command table, verification ladder, limitations and roadmap updated to v0.5.0 behaviour and results.
+
 ## 0.5.0
 
 Answers the audit of v0.4.0. No new domains, benchmarks or models: every change closes a gap the audit found.
