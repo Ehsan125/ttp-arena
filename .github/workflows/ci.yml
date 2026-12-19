@@ -30,6 +30,8 @@ jobs:
     needs: tests
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # the public history is the anchor of the evidence ledger
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -43,6 +45,18 @@ jobs:
         run: ttp-arena check build/lean/Claims/*.lean ttp_arena/lean/Claims/*.lean
       - name: Governance (immutable targets, append-only evidence ledger)
         run: ttp-arena governance
+      - name: The evidence ledger extends its published version (nothing removed or rewritten)
+        run: |
+          BASE="${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}"
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE=HEAD~1; fi
+          ttp-arena ledger verify --against "$BASE"
+      - name: Every submitted pre-registration has a server-timestamped, unedited public record
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          shopt -s nullglob
+          subs=(submissions/*/)
+          if [ ${#subs[@]} -gt 0 ]; then ttp-arena check-submission "${subs[@]}" --verify-timestamps --lean-dir build/lean-ts; fi
       - name: Industrial Intelligence Stack and L0-L5 maturity report
         run: |
           ttp-arena stack >> "$GITHUB_STEP_SUMMARY"

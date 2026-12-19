@@ -17,8 +17,8 @@ empirical question: it needs finished validations, inside and outside the arena,
 | Metric | Verified when | Evidence class |
 |---|---|---|
 | **TtP-Computational** | someone who is **not a maintainer** re-runs the candidate and `ttp-arena reproduce` says `REPRODUCED` | A: computational agreement |
-| **TtP-DFT** | an independently configured DFT calculation agrees; ledger record of kind `dft` with a source and `confirms: true` | B: independent computational validation |
-| **TtP-Laboratory** | a measurement passes the target's lab policy; ledger record with a source and `confirms: true` | C: experimental validation |
+| **TtP-DFT** | an independently configured DFT calculation agrees; ledger record of kind `dft` with a source whose `payload.certificate` is a Lean certificate built from the DFT numbers for THIS candidate and commitment; it must re-check, clear the target and match the SHA-256 the record stored. A `confirms` flag alone is ignored (v0.5.0) | B: independent computational validation |
+| **TtP-Laboratory** | a measurement passes the target's lab policy; ledger record of kind `experimental` / `lab_record` with a source whose `payload.certificate` is a Lean certificate with the lab report inside, for THIS candidate and commitment; Python re-checks it against the target's lab policy and the SHA-256 the record stored. A `confirms` flag alone is ignored (v0.5.0) | C: experimental validation |
 
 Rules that `ttp_arena/ttp.py` enforces, with tests:
 

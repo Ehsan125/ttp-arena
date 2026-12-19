@@ -1,0 +1,70 @@
+{
+  "domain": "ferroelectric",
+  "model": "mace:medium-mpa-0",
+  "n_candidates": 60,
+  "n_controls": 16,
+  "seed": 0,
+  "inputs_sha256": "49a216a1a07817ce1577bc24a3ebfa60c4130aacf1d1435baabff0828697667a",
+  "checkpoints": {
+    "macempa0mediummodel": {
+      "sha256": "75428afe3a1d7d8062e19bcaabd5c433623cabf308242ec9fb493e38604fb638",
+      "bytes": 79462305
+    },
+    "constants.pt": {
+      "sha256": "279fb1f7844b2b85df092550bf7854a70fe3b427b312672f6a1e1fef0a786876",
+      "bytes": 4716580
+    },
+    "mace-medium-mpa-0__band_gap.pt": {
+      "sha256": "5a5b8be2ab1281f6c4a0b3e383470f2b34dc00d1f69303a18d5ec9f3e0545947",
+      "bytes": 797989
+    }
+  },
+  "heads": {
+    "band_gap": {
+      "model": "mace:medium-mpa-0",
+      "property": "band_gap_eV (PBE, Materials Project)",
+      "dataset": "matbench_mp_gap",
+      "protocol": "Matbench 5-fold KFold(shuffle=True, random_state=18012019); trained on a seeded subset of the other folds, tested on fold 0",
+      "n_train": 30000,
+      "n_test": 21223,
+      "val_mae_eV": 0.1972,
+      "test_metrics": {
+        "n": 21223,
+        "mae_eV": 0.2005,
+        "mae_eV_ci95": [
+          0.1959,
+          0.2051
+        ],
+        "rmse_eV": 0.4047,
+        "bias_eV": 0.013,
+        "spearman": 0.9197,
+        "pearson_r": 0.9673,
+        "frac_within_0.3eV": 0.776,
+        "frac_within_0.5eV": 0.8764
+      }
+    }
+  },
+  "software": {
+    "python": "3.11.14",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "packages": {
+      "ttp-arena": "0.4.0",
+      "torch": "2.15.0",
+      "numpy": "2.2.6",
+      "scipy": "1.16.3",
+      "ase": "3.30.0",
+      "pymatgen": "2026.10.24",
+      "e3nn": "0.4.4",
+      "mace-torch": "0.3.17"
+    },
+    "gpu": "NVIDIA GeForce RTX 4090, 595.112.07, 24564 MiB",
+    "git_commit": "29355b80c06ef1e3e9e2b717e4bb02377a3afe3c"
+  },
+  "energy": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "wall_seconds": 0.0,
+    "gpu_kwh": null,
+    "method": "nvml-energy-counter",
+    "items": 76
+  }
+}

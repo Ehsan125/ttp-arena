@@ -16,6 +16,17 @@ Every piece of evidence about a candidate, from any domain, is one JSON line in
 Computational and experimental evidence are kept apart by tier: a prediction is never
 presented as a discovery. Each record carries the SHA-256 of the previous one, so editing or
 deleting history breaks the chain and `ttp-arena ledger verify` (and CI) fails.
+
+A truncated chain is still a valid chain, so since v0.5.0 the head is anchored automatically, in two places:
+
+* every ``append`` rewrites ``ledger.head.json`` (seq and hash of the newest record); ``verify_chain`` fails
+  when the ledger ends before, or differs from, the head it records;
+* CI checks that the ledger of every push and pull request EXTENDS the ledger of the public base commit
+  (``ttp-arena ledger verify --against <git ref>``), so dropping or rewriting a published record cannot be
+  merged even if the head file is rewritten too. GitHub's server-side history is the anchor.
+
+A ``publication`` must say whether it reports a measurement: ``payload.evidence`` is
+``"experimental"`` or ``"computational"``; only the first is experimental evidence (class C).
 """
 
 from __future__ import annotations
@@ -23,6 +34,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 DEFAULT_LEDGER = Path("evidence/ledger.jsonl")
@@ -84,6 +96,8 @@ def append(
         raise ValueError(f"kind must be one of {sorted(KINDS)}")
     if KINDS[kind] >= 2 and not source:
         raise ValueError(f"{kind} evidence needs a source (DOI, URL or lab-notebook link)")
+    if kind == "publication" and (payload or {}).get("evidence") not in ("experimental", "computational"):
+        raise ValueError('a publication needs payload.evidence = "experimental" or "computational"')
     records = read(ledger)
     rec = {
         "seq": len(records),
@@ -104,7 +118,39 @@ def append(
     ledger.parent.mkdir(parents=True, exist_ok=True)
     with ledger.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(rec, sort_keys=True) + "\n")
+    write_head(ledger)
     return rec
+
+
+def head_path(ledger: Path = DEFAULT_LEDGER) -> Path:
+    return Path(ledger).with_name(Path(ledger).stem + ".head.json")
+
+
+def write_head(ledger: Path = DEFAULT_LEDGER) -> dict:
+    recs = read(ledger)
+    head = {"n_records": len(recs), "head_hash": recs[-1]["hash"] if recs else GENESIS}
+    head_path(ledger).write_text(json.dumps(head, indent=1) + "\n")
+    return head
+
+
+def verify_extends(old: list[dict], new: list[dict]) -> tuple[bool, str]:
+    """``new`` must keep every record of ``old`` unchanged, in order, and may only add records after them."""
+    if len(new) < len(old):
+        return False, f"{len(old) - len(new)} published record(s) were removed"
+    for i, r in enumerate(old):
+        if new[i].get("hash") != r.get("hash"):
+            return False, f"published record {i} was changed"
+    return True, f"extends the published ledger ({len(old)} -> {len(new)} records)"
+
+
+def verify_against_git(ref: str, ledger: Path = DEFAULT_LEDGER) -> tuple[bool, str]:
+    """Compare the ledger with its version at a git ref (the public base branch or the previous push)."""
+    try:
+        text = subprocess.run(["git", "show", f"{ref}:{Path(ledger).as_posix()}"], capture_output=True, text=True, check=True).stdout
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return True, f"no ledger at {ref}: nothing published to compare with"
+    old = [json.loads(x) for x in text.splitlines() if x.strip()]
+    return verify_extends(old, read(ledger))
 
 
 def verify_chain(ledger: Path = DEFAULT_LEDGER) -> tuple[bool, str]:
@@ -119,7 +165,14 @@ def verify_chain(ledger: Path = DEFAULT_LEDGER) -> tuple[bool, str]:
         if r.get("kind") not in KINDS or r.get("tier") != KINDS[r["kind"]]:
             return False, f"record {i}: unknown kind or wrong tier"
         prev = r["hash"]
-    return True, f"{i + 1 if 'i' in locals() else 0} records, chain intact"
+    n = len(read(ledger))
+    hp = head_path(ledger)
+    if hp.exists():
+        head = json.loads(hp.read_text())
+        if head.get("n_records") != n or head.get("head_hash") != prev:
+            return False, f"ledger ends at record {n - 1}, but its anchored head is record {head.get('n_records', 0) - 1} (truncated or rewritten)"
+        return True, f"{n} records, chain intact, head anchored"
+    return True, f"{n} records, chain intact (no head anchor file)"
 
 
 def query(ledger: Path = DEFAULT_LEDGER, domain: str | None = None, kind: str | None = None, candidate: str | None = None) -> list[dict]:

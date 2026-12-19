@@ -65,6 +65,13 @@
    "note": "self-consistent by design; only the public timestamp of the first hash exposes it"
   },
   {
+   "attack": "edit the predictions, then make a NEW commitment",
+   "layer": "public registration",
+   "caught": true,
+   "expected": true,
+   "note": "the new hash is not the registered one; citing a new registration instead moves the server-side time (`ttp-arena verify-registration`) past the original"
+  },
+  {
    "attack": "fabricate a model output BEFORE committing",
    "layer": "commitment hash",
    "caught": false,
@@ -97,13 +104,26 @@
   },
   {
    "attack": "drop the newest ledger record",
-   "layer": "ledger hash chain",
+   "layer": "ledger head anchor",
+   "caught": true,
+   "expected": true
+  },
+  {
+   "attack": "drop the newest ledger record AND rewrite the head anchor",
+   "layer": "ledger head anchor",
    "caught": false,
    "expected": false,
-   "note": "a truncated chain is still a valid chain; only a published head hash or the git history exposes it"
+   "note": "self-consistent once both files are rewritten"
+  },
+  {
+   "attack": "drop the newest ledger record AND rewrite the head anchor",
+   "layer": "public-history prefix check (CI)",
+   "caught": true,
+   "expected": true,
+   "note": "CI runs `ttp-arena ledger verify --against <base>` on every push and pull request"
   }
  ],
- "n_attacks": 15,
- "n_caught": 12,
+ "n_attacks": 18,
+ "n_caught": 15,
  "as_expected": true
 }

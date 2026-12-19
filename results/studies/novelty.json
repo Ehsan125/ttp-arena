@@ -1,0 +1,747 @@
+{
+ "battery": [
+  {
+   "candidate": "mp-1178433_Na:Co->Cr",
+   "composition": {
+    "reduced": "Na2CrH8(SO6)2",
+    "spellings": [
+     "Cr1H8Na2O12S2",
+     "CrH8Na2O12S2",
+     "Na2CrH8(SO6)2"
+    ]
+   },
+   "structure": {
+    "mp_ids": [],
+    "same_structure": []
+   },
+   "n_works": 0,
+   "literature_search_complete": true,
+   "property_terms": [
+    "voltage",
+    "cathode",
+    "electrode",
+    "sodium-ion",
+    "na-ion",
+    "capacity"
+   ],
+   "property_works": [],
+   "works": [],
+   "class": "NO_PRIOR_ART_FOUND",
+   "needs_human_review": true,
+   "human_verdict": null
+  },
+  {
+   "candidate": "mp-1178433_Na:Co->V",
+   "composition": {
+    "reduced": "Na2VH8(SO6)2",
+    "spellings": [
+     "H8Na2O12S2V",
+     "H8Na2O12S2V1",
+     "Na2VH8(SO6)2"
+    ]
+   },
+   "structure": {
+    "mp_ids": [],
+    "same_structure": []
+   },
+   "n_works": 0,
+   "literature_search_complete": true,
+   "property_terms": [
+    "voltage",
+    "cathode",
+    "electrode",
+    "sodium-ion",
+    "na-ion",
+    "capacity"
+   ],
+   "property_works": [],
+   "works": [],
+   "class": "NO_PRIOR_ART_FOUND",
+   "needs_human_review": true,
+   "human_verdict": null
+  },
+  {
+   "candidate": "mp-26458_Na:Cr->V",
+   "composition": {
+    "reduced": "NaVP2O7",
+    "spellings": [
+     "Na1O7P2V1",
+     "NaO7P2V",
+     "NaVP2O7"
+    ]
+   },
+   "structure": {
+    "mp_ids": [
+     "mp-17479",
+     "mp-752810"
+    ],
+    "same_structure": [
+     "mp-17479"
+    ]
+   },
+   "n_works": 19,
+   "literature_search_complete": true,
+   "property_terms": [
+    "voltage",
+    "cathode",
+    "electrode",
+    "sodium-ion",
+    "na-ion",
+    "capacity"
+   ],
+   "property_works": [
+    {
+     "doi": "https://doi.org/10.1021/acs.chemmater.9b02124",
+     "title": "\u03b2-NaVP 2 O 7 as a Superior Electrode Material for Na-Ion Batteries",
+     "year": 2019
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.ceramint.2018.04.125",
+     "title": "Off-stoichiometric Na3V2-x(PO4)3/C cathode composites with stable lifetime for sodium ion batteries",
+     "year": 2018
+    },
+    {
+     "doi": "https://doi.org/10.3390/cleantechnol5030044",
+     "title": "Toward Efficient Recycling of Vanadium Phosphate-Based Sodium-Ion Batteries: A Review",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.1002/cey2.70030",
+     "title": "Regulation on Morphology and Electronic Structure Design of Vanadium\u2010Based Sodium Phosphate Cathodes for High\u2010Performance Sodium\u2010Ion Batteries",
+     "year": 2025
+    },
+    {
+     "doi": "https://doi.org/10.1002/zaac.202000066",
+     "title": "Exploring Route for Pyrophosphate\u2010based Electrode Materials: Interplay between Synthesis and Structure",
+     "year": 2020
+    },
+    {
+     "doi": "https://doi.org/10.3390/en17163970",
+     "title": "On the Thermal Stability of Selected Electrode Materials and Electrolytes for Na-Ion Batteries",
+     "year": 2024
+    },
+    {
+     "doi": "https://doi.org/10.3390/batteries9010056",
+     "title": "Advances in Vanadium-Redoxed Polyanions for High-Voltage Sodium-Ion Batteries",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.1021/acs.jpcc.8b09451",
+     "title": "Exploration of AVP2O7/C (A = Li, Li0.5Na0.5, and Na) for High-Rate Sodium-Ion Battery Applications",
+     "year": 2018
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.jpowsour.2021.230098",
+     "title": "Sodium and lithium incorporated cathode materials for energy storage applications - A focused review",
+     "year": 2021
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.nxmate.2026.102100",
+     "title": "Electrodeposition and characterization of flower-like Na(VO)2(PO4)2.4H2O: structure, electronic and optical properties",
+     "year": 2026
+    },
+    {
+     "doi": "https://doi.org/10.5204/thesis.eprints.228445",
+     "title": "Design and characterisation of layered transition metal oxide cathode materials for Na-ion batteries",
+     "year": 2022
+    },
+    {
+     "doi": "https://doi.org/10.1021/acsami.5c21272",
+     "title": "Densely Carboxylated Graphene for Synthesis of High-Performing NASICON Cathodes for Na-Ion Batteries",
+     "year": 2026
+    },
+    {
+     "doi": null,
+     "title": "High voltage cathodes for Na-ion batteries: Na3V2O2x(PO4)2F3-2x system",
+     "year": 2014
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.ceramint.2026.02.289",
+     "title": "Impact of yttrium doped on 15Na2O\u2022xY2O3\u2022(17-x)P2O5\u202259.5V2O5\u20228.5Fe2O3 glass and glass-ceramics as cathode for Na-ion batteries",
+     "year": 2026
+    },
+    {
+     "doi": "https://doi.org/10.3390/ma17030587",
+     "title": "Low-Dimensional Vanadium-Based High-Voltage Cathode Materials for Promising Rechargeable Alkali-Ion Batteries",
+     "year": 2024
+    },
+    {
+     "doi": "https://doi.org/10.1002/slct.202302577",
+     "title": "A Comparative Study of Mixed Phosphate\u2010Pyrophosphate Materials for Aqueous and Non\u2010Aqueous Na\u2010ion Batteries",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.70675/bc809489zad03z4e17za714z8c438fac2d9a",
+     "title": "Combined NMR/DFT study of paramagnetic vanadium (fluoro, oxy)-phosphates for Li or Na ion batteries",
+     "year": 2017
+    }
+   ],
+   "works": [
+    {
+     "doi": "https://doi.org/10.1021/acs.chemmater.9b02124",
+     "title": "\u03b2-NaVP 2 O 7 as a Superior Electrode Material for Na-Ion Batteries",
+     "year": 2019
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.est.2024.112358",
+     "title": "Partial cationic exchange boosting sodium storage of NaVP2O7",
+     "year": 2024
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.ceramint.2018.04.125",
+     "title": "Off-stoichiometric Na3V2-x(PO4)3/C cathode composites with stable lifetime for sodium ion batteries",
+     "year": 2018
+    },
+    {
+     "doi": "https://doi.org/10.3390/cleantechnol5030044",
+     "title": "Toward Efficient Recycling of Vanadium Phosphate-Based Sodium-Ion Batteries: A Review",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.1002/cey2.70030",
+     "title": "Regulation on Morphology and Electronic Structure Design of Vanadium\u2010Based Sodium Phosphate Cathodes for High\u2010Performance Sodium\u2010Ion Batteries",
+     "year": 2025
+    },
+    {
+     "doi": "https://doi.org/10.1002/zaac.202000066",
+     "title": "Exploring Route for Pyrophosphate\u2010based Electrode Materials: Interplay between Synthesis and Structure",
+     "year": 2020
+    },
+    {
+     "doi": "https://doi.org/10.3390/en17163970",
+     "title": "On the Thermal Stability of Selected Electrode Materials and Electrolytes for Na-Ion Batteries",
+     "year": 2024
+    },
+    {
+     "doi": "https://doi.org/10.3390/batteries9010056",
+     "title": "Advances in Vanadium-Redoxed Polyanions for High-Voltage Sodium-Ion Batteries",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.1021/acs.jpcc.8b09451",
+     "title": "Exploration of AVP2O7/C (A = Li, Li0.5Na0.5, and Na) for High-Rate Sodium-Ion Battery Applications",
+     "year": 2018
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.jpowsour.2021.230098",
+     "title": "Sodium and lithium incorporated cathode materials for energy storage applications - A focused review",
+     "year": 2021
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.nxmate.2026.102100",
+     "title": "Electrodeposition and characterization of flower-like Na(VO)2(PO4)2.4H2O: structure, electronic and optical properties",
+     "year": 2026
+    },
+    {
+     "doi": "https://doi.org/10.5204/thesis.eprints.228445",
+     "title": "Design and characterisation of layered transition metal oxide cathode materials for Na-ion batteries",
+     "year": 2022
+    },
+    {
+     "doi": "https://doi.org/10.1021/acsami.5c21272",
+     "title": "Densely Carboxylated Graphene for Synthesis of High-Performing NASICON Cathodes for Na-Ion Batteries",
+     "year": 2026
+    },
+    {
+     "doi": null,
+     "title": "High voltage cathodes for Na-ion batteries: Na3V2O2x(PO4)2F3-2x system",
+     "year": 2014
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.electacta.2023.143468",
+     "title": "Manipulating the microstructure of Na2TiV(PO4)3 for aqueous Na ion storage",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.ceramint.2026.02.289",
+     "title": "Impact of yttrium doped on 15Na2O\u2022xY2O3\u2022(17-x)P2O5\u202259.5V2O5\u20228.5Fe2O3 glass and glass-ceramics as cathode for Na-ion batteries",
+     "year": 2026
+    },
+    {
+     "doi": "https://doi.org/10.3390/ma17030587",
+     "title": "Low-Dimensional Vanadium-Based High-Voltage Cathode Materials for Promising Rechargeable Alkali-Ion Batteries",
+     "year": 2024
+    },
+    {
+     "doi": "https://doi.org/10.1002/slct.202302577",
+     "title": "A Comparative Study of Mixed Phosphate\u2010Pyrophosphate Materials for Aqueous and Non\u2010Aqueous Na\u2010ion Batteries",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.70675/bc809489zad03z4e17za714z8c438fac2d9a",
+     "title": "Combined NMR/DFT study of paramagnetic vanadium (fluoro, oxy)-phosphates for Li or Na ion batteries",
+     "year": 2017
+    }
+   ],
+   "class": "KNOWN_STRUCTURE",
+   "needs_human_review": true,
+   "human_verdict": null
+  },
+  {
+   "candidate": "mp-25246_Na:Fe->V",
+   "composition": {
+    "reduced": "NaVP2O7",
+    "spellings": [
+     "Na1O7P2V1",
+     "NaO7P2V",
+     "NaVP2O7"
+    ]
+   },
+   "structure": {
+    "mp_ids": [
+     "mp-17479",
+     "mp-752810"
+    ],
+    "same_structure": [
+     "mp-752810"
+    ]
+   },
+   "n_works": 19,
+   "literature_search_complete": true,
+   "property_terms": [
+    "voltage",
+    "cathode",
+    "electrode",
+    "sodium-ion",
+    "na-ion",
+    "capacity"
+   ],
+   "property_works": [
+    {
+     "doi": "https://doi.org/10.1021/acs.chemmater.9b02124",
+     "title": "\u03b2-NaVP 2 O 7 as a Superior Electrode Material for Na-Ion Batteries",
+     "year": 2019
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.ceramint.2018.04.125",
+     "title": "Off-stoichiometric Na3V2-x(PO4)3/C cathode composites with stable lifetime for sodium ion batteries",
+     "year": 2018
+    },
+    {
+     "doi": "https://doi.org/10.3390/cleantechnol5030044",
+     "title": "Toward Efficient Recycling of Vanadium Phosphate-Based Sodium-Ion Batteries: A Review",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.1002/cey2.70030",
+     "title": "Regulation on Morphology and Electronic Structure Design of Vanadium\u2010Based Sodium Phosphate Cathodes for High\u2010Performance Sodium\u2010Ion Batteries",
+     "year": 2025
+    },
+    {
+     "doi": "https://doi.org/10.1002/zaac.202000066",
+     "title": "Exploring Route for Pyrophosphate\u2010based Electrode Materials: Interplay between Synthesis and Structure",
+     "year": 2020
+    },
+    {
+     "doi": "https://doi.org/10.3390/en17163970",
+     "title": "On the Thermal Stability of Selected Electrode Materials and Electrolytes for Na-Ion Batteries",
+     "year": 2024
+    },
+    {
+     "doi": "https://doi.org/10.3390/batteries9010056",
+     "title": "Advances in Vanadium-Redoxed Polyanions for High-Voltage Sodium-Ion Batteries",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.1021/acs.jpcc.8b09451",
+     "title": "Exploration of AVP2O7/C (A = Li, Li0.5Na0.5, and Na) for High-Rate Sodium-Ion Battery Applications",
+     "year": 2018
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.jpowsour.2021.230098",
+     "title": "Sodium and lithium incorporated cathode materials for energy storage applications - A focused review",
+     "year": 2021
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.nxmate.2026.102100",
+     "title": "Electrodeposition and characterization of flower-like Na(VO)2(PO4)2.4H2O: structure, electronic and optical properties",
+     "year": 2026
+    },
+    {
+     "doi": "https://doi.org/10.5204/thesis.eprints.228445",
+     "title": "Design and characterisation of layered transition metal oxide cathode materials for Na-ion batteries",
+     "year": 2022
+    },
+    {
+     "doi": "https://doi.org/10.1021/acsami.5c21272",
+     "title": "Densely Carboxylated Graphene for Synthesis of High-Performing NASICON Cathodes for Na-Ion Batteries",
+     "year": 2026
+    },
+    {
+     "doi": null,
+     "title": "High voltage cathodes for Na-ion batteries: Na3V2O2x(PO4)2F3-2x system",
+     "year": 2014
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.ceramint.2026.02.289",
+     "title": "Impact of yttrium doped on 15Na2O\u2022xY2O3\u2022(17-x)P2O5\u202259.5V2O5\u20228.5Fe2O3 glass and glass-ceramics as cathode for Na-ion batteries",
+     "year": 2026
+    },
+    {
+     "doi": "https://doi.org/10.3390/ma17030587",
+     "title": "Low-Dimensional Vanadium-Based High-Voltage Cathode Materials for Promising Rechargeable Alkali-Ion Batteries",
+     "year": 2024
+    },
+    {
+     "doi": "https://doi.org/10.1002/slct.202302577",
+     "title": "A Comparative Study of Mixed Phosphate\u2010Pyrophosphate Materials for Aqueous and Non\u2010Aqueous Na\u2010ion Batteries",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.70675/bc809489zad03z4e17za714z8c438fac2d9a",
+     "title": "Combined NMR/DFT study of paramagnetic vanadium (fluoro, oxy)-phosphates for Li or Na ion batteries",
+     "year": 2017
+    }
+   ],
+   "works": [
+    {
+     "doi": "https://doi.org/10.1021/acs.chemmater.9b02124",
+     "title": "\u03b2-NaVP 2 O 7 as a Superior Electrode Material for Na-Ion Batteries",
+     "year": 2019
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.est.2024.112358",
+     "title": "Partial cationic exchange boosting sodium storage of NaVP2O7",
+     "year": 2024
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.ceramint.2018.04.125",
+     "title": "Off-stoichiometric Na3V2-x(PO4)3/C cathode composites with stable lifetime for sodium ion batteries",
+     "year": 2018
+    },
+    {
+     "doi": "https://doi.org/10.3390/cleantechnol5030044",
+     "title": "Toward Efficient Recycling of Vanadium Phosphate-Based Sodium-Ion Batteries: A Review",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.1002/cey2.70030",
+     "title": "Regulation on Morphology and Electronic Structure Design of Vanadium\u2010Based Sodium Phosphate Cathodes for High\u2010Performance Sodium\u2010Ion Batteries",
+     "year": 2025
+    },
+    {
+     "doi": "https://doi.org/10.1002/zaac.202000066",
+     "title": "Exploring Route for Pyrophosphate\u2010based Electrode Materials: Interplay between Synthesis and Structure",
+     "year": 2020
+    },
+    {
+     "doi": "https://doi.org/10.3390/en17163970",
+     "title": "On the Thermal Stability of Selected Electrode Materials and Electrolytes for Na-Ion Batteries",
+     "year": 2024
+    },
+    {
+     "doi": "https://doi.org/10.3390/batteries9010056",
+     "title": "Advances in Vanadium-Redoxed Polyanions for High-Voltage Sodium-Ion Batteries",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.1021/acs.jpcc.8b09451",
+     "title": "Exploration of AVP2O7/C (A = Li, Li0.5Na0.5, and Na) for High-Rate Sodium-Ion Battery Applications",
+     "year": 2018
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.jpowsour.2021.230098",
+     "title": "Sodium and lithium incorporated cathode materials for energy storage applications - A focused review",
+     "year": 2021
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.nxmate.2026.102100",
+     "title": "Electrodeposition and characterization of flower-like Na(VO)2(PO4)2.4H2O: structure, electronic and optical properties",
+     "year": 2026
+    },
+    {
+     "doi": "https://doi.org/10.5204/thesis.eprints.228445",
+     "title": "Design and characterisation of layered transition metal oxide cathode materials for Na-ion batteries",
+     "year": 2022
+    },
+    {
+     "doi": "https://doi.org/10.1021/acsami.5c21272",
+     "title": "Densely Carboxylated Graphene for Synthesis of High-Performing NASICON Cathodes for Na-Ion Batteries",
+     "year": 2026
+    },
+    {
+     "doi": null,
+     "title": "High voltage cathodes for Na-ion batteries: Na3V2O2x(PO4)2F3-2x system",
+     "year": 2014
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.electacta.2023.143468",
+     "title": "Manipulating the microstructure of Na2TiV(PO4)3 for aqueous Na ion storage",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.ceramint.2026.02.289",
+     "title": "Impact of yttrium doped on 15Na2O\u2022xY2O3\u2022(17-x)P2O5\u202259.5V2O5\u20228.5Fe2O3 glass and glass-ceramics as cathode for Na-ion batteries",
+     "year": 2026
+    },
+    {
+     "doi": "https://doi.org/10.3390/ma17030587",
+     "title": "Low-Dimensional Vanadium-Based High-Voltage Cathode Materials for Promising Rechargeable Alkali-Ion Batteries",
+     "year": 2024
+    },
+    {
+     "doi": "https://doi.org/10.1002/slct.202302577",
+     "title": "A Comparative Study of Mixed Phosphate\u2010Pyrophosphate Materials for Aqueous and Non\u2010Aqueous Na\u2010ion Batteries",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.70675/bc809489zad03z4e17za714z8c438fac2d9a",
+     "title": "Combined NMR/DFT study of paramagnetic vanadium (fluoro, oxy)-phosphates for Li or Na ion batteries",
+     "year": 2017
+    }
+   ],
+   "class": "KNOWN_STRUCTURE",
+   "needs_human_review": true,
+   "human_verdict": null
+  },
+  {
+   "candidate": "mp-863078_Na:Ni->Mn",
+   "composition": {
+    "reduced": "Na2MnCSO7",
+    "spellings": [
+     "C1Mn1Na2O7S1",
+     "CMnNa2O7S",
+     "Na2MnCSO7"
+    ]
+   },
+   "structure": {
+    "mp_ids": [
+     "mp-771824"
+    ],
+    "same_structure": [
+     "mp-771824"
+    ]
+   },
+   "n_works": 0,
+   "literature_search_complete": true,
+   "property_terms": [
+    "voltage",
+    "cathode",
+    "electrode",
+    "sodium-ion",
+    "na-ion",
+    "capacity"
+   ],
+   "property_works": [],
+   "works": [],
+   "class": "KNOWN_STRUCTURE",
+   "needs_human_review": true,
+   "human_verdict": null
+  },
+  {
+   "candidate": "mp-761010_Na:Ti->V",
+   "composition": {
+    "reduced": "NaVP2O7",
+    "spellings": [
+     "Na1O7P2V1",
+     "NaO7P2V",
+     "NaVP2O7"
+    ]
+   },
+   "structure": {
+    "mp_ids": [
+     "mp-17479",
+     "mp-752810"
+    ],
+    "same_structure": []
+   },
+   "n_works": 19,
+   "literature_search_complete": true,
+   "property_terms": [
+    "voltage",
+    "cathode",
+    "electrode",
+    "sodium-ion",
+    "na-ion",
+    "capacity"
+   ],
+   "property_works": [
+    {
+     "doi": "https://doi.org/10.1021/acs.chemmater.9b02124",
+     "title": "\u03b2-NaVP 2 O 7 as a Superior Electrode Material for Na-Ion Batteries",
+     "year": 2019
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.ceramint.2018.04.125",
+     "title": "Off-stoichiometric Na3V2-x(PO4)3/C cathode composites with stable lifetime for sodium ion batteries",
+     "year": 2018
+    },
+    {
+     "doi": "https://doi.org/10.3390/cleantechnol5030044",
+     "title": "Toward Efficient Recycling of Vanadium Phosphate-Based Sodium-Ion Batteries: A Review",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.1002/cey2.70030",
+     "title": "Regulation on Morphology and Electronic Structure Design of Vanadium\u2010Based Sodium Phosphate Cathodes for High\u2010Performance Sodium\u2010Ion Batteries",
+     "year": 2025
+    },
+    {
+     "doi": "https://doi.org/10.1002/zaac.202000066",
+     "title": "Exploring Route for Pyrophosphate\u2010based Electrode Materials: Interplay between Synthesis and Structure",
+     "year": 2020
+    },
+    {
+     "doi": "https://doi.org/10.3390/en17163970",
+     "title": "On the Thermal Stability of Selected Electrode Materials and Electrolytes for Na-Ion Batteries",
+     "year": 2024
+    },
+    {
+     "doi": "https://doi.org/10.3390/batteries9010056",
+     "title": "Advances in Vanadium-Redoxed Polyanions for High-Voltage Sodium-Ion Batteries",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.1021/acs.jpcc.8b09451",
+     "title": "Exploration of AVP2O7/C (A = Li, Li0.5Na0.5, and Na) for High-Rate Sodium-Ion Battery Applications",
+     "year": 2018
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.jpowsour.2021.230098",
+     "title": "Sodium and lithium incorporated cathode materials for energy storage applications - A focused review",
+     "year": 2021
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.nxmate.2026.102100",
+     "title": "Electrodeposition and characterization of flower-like Na(VO)2(PO4)2.4H2O: structure, electronic and optical properties",
+     "year": 2026
+    },
+    {
+     "doi": "https://doi.org/10.5204/thesis.eprints.228445",
+     "title": "Design and characterisation of layered transition metal oxide cathode materials for Na-ion batteries",
+     "year": 2022
+    },
+    {
+     "doi": "https://doi.org/10.1021/acsami.5c21272",
+     "title": "Densely Carboxylated Graphene for Synthesis of High-Performing NASICON Cathodes for Na-Ion Batteries",
+     "year": 2026
+    },
+    {
+     "doi": null,
+     "title": "High voltage cathodes for Na-ion batteries: Na3V2O2x(PO4)2F3-2x system",
+     "year": 2014
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.ceramint.2026.02.289",
+     "title": "Impact of yttrium doped on 15Na2O\u2022xY2O3\u2022(17-x)P2O5\u202259.5V2O5\u20228.5Fe2O3 glass and glass-ceramics as cathode for Na-ion batteries",
+     "year": 2026
+    },
+    {
+     "doi": "https://doi.org/10.3390/ma17030587",
+     "title": "Low-Dimensional Vanadium-Based High-Voltage Cathode Materials for Promising Rechargeable Alkali-Ion Batteries",
+     "year": 2024
+    },
+    {
+     "doi": "https://doi.org/10.1002/slct.202302577",
+     "title": "A Comparative Study of Mixed Phosphate\u2010Pyrophosphate Materials for Aqueous and Non\u2010Aqueous Na\u2010ion Batteries",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.70675/bc809489zad03z4e17za714z8c438fac2d9a",
+     "title": "Combined NMR/DFT study of paramagnetic vanadium (fluoro, oxy)-phosphates for Li or Na ion batteries",
+     "year": 2017
+    }
+   ],
+   "works": [
+    {
+     "doi": "https://doi.org/10.1021/acs.chemmater.9b02124",
+     "title": "\u03b2-NaVP 2 O 7 as a Superior Electrode Material for Na-Ion Batteries",
+     "year": 2019
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.est.2024.112358",
+     "title": "Partial cationic exchange boosting sodium storage of NaVP2O7",
+     "year": 2024
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.ceramint.2018.04.125",
+     "title": "Off-stoichiometric Na3V2-x(PO4)3/C cathode composites with stable lifetime for sodium ion batteries",
+     "year": 2018
+    },
+    {
+     "doi": "https://doi.org/10.3390/cleantechnol5030044",
+     "title": "Toward Efficient Recycling of Vanadium Phosphate-Based Sodium-Ion Batteries: A Review",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.1002/cey2.70030",
+     "title": "Regulation on Morphology and Electronic Structure Design of Vanadium\u2010Based Sodium Phosphate Cathodes for High\u2010Performance Sodium\u2010Ion Batteries",
+     "year": 2025
+    },
+    {
+     "doi": "https://doi.org/10.1002/zaac.202000066",
+     "title": "Exploring Route for Pyrophosphate\u2010based Electrode Materials: Interplay between Synthesis and Structure",
+     "year": 2020
+    },
+    {
+     "doi": "https://doi.org/10.3390/en17163970",
+     "title": "On the Thermal Stability of Selected Electrode Materials and Electrolytes for Na-Ion Batteries",
+     "year": 2024
+    },
+    {
+     "doi": "https://doi.org/10.3390/batteries9010056",
+     "title": "Advances in Vanadium-Redoxed Polyanions for High-Voltage Sodium-Ion Batteries",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.1021/acs.jpcc.8b09451",
+     "title": "Exploration of AVP2O7/C (A = Li, Li0.5Na0.5, and Na) for High-Rate Sodium-Ion Battery Applications",
+     "year": 2018
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.jpowsour.2021.230098",
+     "title": "Sodium and lithium incorporated cathode materials for energy storage applications - A focused review",
+     "year": 2021
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.nxmate.2026.102100",
+     "title": "Electrodeposition and characterization of flower-like Na(VO)2(PO4)2.4H2O: structure, electronic and optical properties",
+     "year": 2026
+    },
+    {
+     "doi": "https://doi.org/10.5204/thesis.eprints.228445",
+     "title": "Design and characterisation of layered transition metal oxide cathode materials for Na-ion batteries",
+     "year": 2022
+    },
+    {
+     "doi": "https://doi.org/10.1021/acsami.5c21272",
+     "title": "Densely Carboxylated Graphene for Synthesis of High-Performing NASICON Cathodes for Na-Ion Batteries",
+     "year": 2026
+    },
+    {
+     "doi": null,
+     "title": "High voltage cathodes for Na-ion batteries: Na3V2O2x(PO4)2F3-2x system",
+     "year": 2014
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.electacta.2023.143468",
+     "title": "Manipulating the microstructure of Na2TiV(PO4)3 for aqueous Na ion storage",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.1016/j.ceramint.2026.02.289",
+     "title": "Impact of yttrium doped on 15Na2O\u2022xY2O3\u2022(17-x)P2O5\u202259.5V2O5\u20228.5Fe2O3 glass and glass-ceramics as cathode for Na-ion batteries",
+     "year": 2026
+    },
+    {
+     "doi": "https://doi.org/10.3390/ma17030587",
+     "title": "Low-Dimensional Vanadium-Based High-Voltage Cathode Materials for Promising Rechargeable Alkali-Ion Batteries",
+     "year": 2024
+    },
+    {
+     "doi": "https://doi.org/10.1002/slct.202302577",
+     "title": "A Comparative Study of Mixed Phosphate\u2010Pyrophosphate Materials for Aqueous and Non\u2010Aqueous Na\u2010ion Batteries",
+     "year": 2023
+    },
+    {
+     "doi": "https://doi.org/10.70675/bc809489zad03z4e17za714z8c438fac2d9a",
+     "title": "Combined NMR/DFT study of paramagnetic vanadium (fluoro, oxy)-phosphates for Li or Na ion batteries",
+     "year": 2017
+    }
+   ],
+   "class": "KNOWN_COMPOSITION_OTHER_POLYMORPH",
+   "needs_human_review": true,
+   "human_verdict": null
+  }
+ ]
+}

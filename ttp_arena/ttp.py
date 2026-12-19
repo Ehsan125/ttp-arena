@@ -8,8 +8,12 @@ For one candidate and one property,
   public (a push, an issue) for others to rely on that time; the commitment file in the git history is the proof.
 * verification (X):
     computational   a `reproduction` record with verdict REPRODUCED by someone who is NOT a maintainer
-    dft             a `dft` record with ``payload.confirms = true`` (class B)
-    laboratory      an `experimental` / `lab_record` with ``payload.confirms = true`` and a source (class C)
+    dft             a `dft` record (class B) whose ``payload.certificate`` is a Lean certificate, built from the
+                    DFT numbers, that names THIS candidate and commitment and clears the registered target
+    laboratory      an `experimental` / `lab_record` (class C) whose ``payload.certificate`` is a Lean certificate
+                    with the lab report inside, for THIS candidate and commitment, that passes the target's lab policy
+  Since v0.5.0 a ``confirms`` flag is never taken on trust: the certificate is re-checked with the independent
+  Python rules, its SHA-256 must match the one the ledger record stored, and a record without one does not count.
 * a maintainer's own re-run is reported separately as ``self_rerun``. It never counts as TtP.
 * evidence dated before the registration is refused: it cannot verify a prediction that did not exist.
 * no evidence → ``None`` (open), never zero and never an estimate.
@@ -36,24 +40,48 @@ def parse_time(s: str) -> dt.datetime:
     return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
-def stage_of(record: dict, maintainers: set[str]) -> str | None:
+def certificate_check(record: dict, root: Path = Path("."), commitment: str | None = None) -> dict:
+    """Re-check the certificate a dft / lab record points to. ``ok`` only if every link holds."""
+    from .certify import check_lean_file
+    from .ledger import sha256_file
+
+    rel = (record.get("payload") or {}).get("certificate")
+    if not rel:
+        return {"ok": False, "why": "no certificate"}
+    f = Path(root) / rel
+    if not f.exists():
+        return {"ok": False, "why": f"certificate {rel} not found"}
+    if (record.get("files") or {}).get(f.name) != sha256_file(f):
+        return {"ok": False, "why": "certificate differs from the file the ledger record hashed"}
+    if commitment and commitment not in f.read_text(encoding="utf-8"):
+        return {"ok": False, "why": "certificate does not name the registered commitment"}
+    try:
+        c = check_lean_file(f)
+    except Exception as exc:
+        return {"ok": False, "why": f"certificate unreadable: {exc}"[:200]}
+    if c.get("candidate") != record.get("candidate") or not c.get("agrees"):
+        return {"ok": False, "why": "certificate is for another candidate or its verdict does not re-check"}
+    if record["kind"] == "dft":
+        return {"ok": bool(c.get("clears")), "why": "" if c.get("clears") else "DFT numbers do not clear the target"}
+    return {"ok": c.get("lab_confirms") is True, "why": "" if c.get("lab_confirms") else "lab report does not pass the lab policy"}
+
+
+def stage_of(record: dict, maintainers: set[str], root: Path = Path("."), commitment: str | None = None) -> str | None:
     p = record.get("payload", {})
     who = (record.get("contributor") or "").lower()
     if record["kind"] == "reproduction" and p.get("verdict") == "REPRODUCED":
         return "self_rerun" if (not who or who in maintainers) else "computational"
-    if p.get("confirms") is True and record.get("source"):
-        if record["kind"] == "dft":
-            return "dft"
-        if record["kind"] in ("experimental", "lab_record"):
-            return "laboratory"
+    stage = {"dft": "dft", "experimental": "laboratory", "lab_record": "laboratory"}.get(record["kind"])
+    if stage and record.get("source") and certificate_check(record, root, commitment)["ok"]:
+        return stage
     return None
 
 
-def candidate_ttp(candidate: str, registered_utc: str, records: list[dict], maintainers: set[str]) -> dict:
+def candidate_ttp(candidate: str, registered_utc: str, records: list[dict], maintainers: set[str], root: Path = Path("."), commitment: str | None = None) -> dict:
     t0 = parse_time(registered_utc)
     out: dict = {"candidate": candidate, "registered_utc": registered_utc, "self_rerun_hours": None, **{f"ttp_{s}_hours": None for s in STAGES}}
     for r in sorted((r for r in records if r["candidate"] == candidate), key=lambda r: r["time_utc"]):
-        stage = stage_of(r, maintainers)
+        stage = stage_of(r, maintainers, root, commitment)
         hours = (parse_time(r["time_utc"]) - t0).total_seconds() / 3600
         if stage is None or hours < 0:
             continue
@@ -92,7 +120,7 @@ def report(root: Path = Path(".")) -> list[dict]:
     for f in sorted((root / "results").glob("**/screen/run.json")):
         run = json.loads(f.read_text())
         for c in run.get("certificates", []):
-            out.append({"domain": run["domain"], "target": run["target"], **candidate_ttp(c["candidate"], run["registered_utc"], recs, m)})
+            out.append({"domain": run["domain"], "target": run["target"], **candidate_ttp(c["candidate"], run["registered_utc"], recs, m, root, run.get("commitment"))})
     return out
 
 

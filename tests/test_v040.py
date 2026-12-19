@@ -7,9 +7,10 @@ import math
 import numpy as np
 import pandas as pd
 import pytest
+from pathlib import Path
 from pymatgen.core import Lattice, Structure
 
-from ttp_arena import evidence_levels, studies, ttp
+from ttp_arena import evidence_levels, ledger, studies, ttp
 from ttp_arena.commit import canonical_bytes, commit, digest, verify
 from ttp_arena.domains import get_domain
 from ttp_arena.generic import build_claim, evaluate_generic, gate_report, target_to_ints
@@ -166,7 +167,7 @@ def test_ttp_never_counts_a_self_rerun_or_backdated_evidence():
     assert r["self_rerun_hours"] == 1 and r["ttp_computational_hours"] is None and r["ttp_dft_hours"] is None and r["ttp_laboratory_hours"] is None
     recs += [_rec("reproduction", "stranger", "2026-01-01T06:00:00Z", verdict="REPRODUCED"), _rec("experimental", "lab", "2026-01-11T00:00:00Z", source="doi:x", confirms=True)]
     r = ttp.candidate_ttp("x", "20260101T000000Z", recs, {"owner"})
-    assert r["ttp_computational_hours"] == 6 and r["ttp_laboratory_hours"] == 240
+    assert r["ttp_computational_hours"] == 6 and r["ttp_laboratory_hours"] is None  # `confirms` without a certificate is not evidence
     assert ttp.acceleration_factor(None, 5) is None and ttp.acceleration_factor(100, 5) == 20
 
 
@@ -296,3 +297,80 @@ def test_unmeasured_energy_is_not_zero():
     assert stage_costs({**run, "energy_by_model_kwh": {"a": None, "b": None}})["screen_kwh"] is None
     assert stage_costs({**run, "energy_by_model_kwh": {"a": 0.1, "b": None}})["screen_kwh"] is None
     assert stage_costs({**run, "energy_by_model_kwh": {"a": 0.1, "b": 0.2}})["screen_kwh"] == pytest.approx(0.3)
+
+
+# ---------------------------------------------------------------- v0.5.0: certificates, publications, anchors, novelty, calibration
+def _lab_certificate(tmp_path):
+    from ttp_arena.submission import check_submission
+
+    r = check_submission(Path(__file__).parents[1] / "examples/submission_example", tmp_path / "lean")
+    cid = r["candidates"][0]["candidate"]
+    cert = next(f for f in (tmp_path / "lean/Claims").glob("*.lean") if cid in f.read_text())
+    return cid, cert
+
+
+def test_laboratory_ttp_needs_a_rechecked_candidate_certificate(tmp_path):
+    from ttp_arena.ledger import sha256_file
+
+    cid, cert = _lab_certificate(tmp_path)
+    rel = str(cert.relative_to(tmp_path))
+    rec = {"kind": "experimental", "contributor": "lab", "time_utc": "2026-01-11T00:00:00Z", "candidate": cid, "source": "doi:x", "tier": 3,
+           "payload": {"certificate": rel}, "files": {cert.name: sha256_file(cert)}}  # fmt: skip
+    assert ttp.stage_of(rec, set(), tmp_path) == "laboratory"
+    assert ttp.stage_of({**rec, "candidate": "someone-else"}, set(), tmp_path) is None  # not this candidate
+    assert ttp.stage_of({**rec, "files": {cert.name: "0" * 64}}, set(), tmp_path) is None  # not the file the ledger hashed
+    assert ttp.stage_of({**rec, "payload": {"confirms": True}}, set(), tmp_path) is None  # no certificate
+    assert ttp.stage_of(rec, set(), tmp_path, commitment="f" * 64) is None  # another registration
+    cert.write_text(cert.read_text().replace("labPolicyV1 = true", "labPolicyV1 = false"))
+    assert ttp.stage_of({**rec, "files": {cert.name: sha256_file(cert)}}, set(), tmp_path) is None  # verdict does not re-check
+
+
+def test_publications_count_as_experimental_only_if_they_report_a_measurement(tmp_path):
+    lf = tmp_path / "l.jsonl"
+    with pytest.raises(ValueError):
+        ledger.append("publication", "battery", "a paper", "c", "doi:1", ledger=lf)
+    comp = ledger.append("publication", "battery", "DFT paper", "c", "doi:1", payload={"evidence": "computational"}, ledger=lf)
+    exp = ledger.append("publication", "battery", "cycling paper", "c", "doi:2", payload={"evidence": "experimental"}, ledger=lf)
+    assert evidence_levels.candidate_status([comp, exp]) == {"A": 1, "B": 0, "C": 1}
+
+
+def test_ledger_head_anchor_and_public_prefix_catch_truncation(tmp_path):
+    lf = tmp_path / "l.jsonl"
+    for i in range(3):
+        ledger.append("computational", "battery", f"r{i}", ledger=lf)
+    full = ledger.read(lf)
+    assert ledger.verify_chain(lf)[0]
+    lf.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in full[:-1]))
+    assert not ledger.verify_chain(lf)[0]  # the head anchor remembers the dropped record
+    ledger.write_head(lf)
+    assert ledger.verify_chain(lf)[0] and not ledger.verify_extends(full, ledger.read(lf))[0]
+    assert ledger.verify_extends(full[:-1], full)[0]
+
+
+def test_public_timestamp_refuses_urls_without_a_server_time():
+    from ttp_arena.commit import public_timestamp
+
+    assert public_timestamp("https://example.org/x", "ab")["verified"] is False
+
+
+def test_conformal_quantile_is_unbounded_for_tiny_sets():
+    from ttp_arena.studies import conformal_q
+
+    assert conformal_q([0.1] * 6, 0.1) == float("inf") and conformal_q(list(range(1, 100)), 0.1) == 90
+
+
+def test_novelty_classes_never_say_novel():
+    from ttp_arena.prior_art import classify, formula_spellings
+
+    assert classify({"same_structure": ["mp-1"], "mp_ids": ["mp-1"]}, [], []) == "KNOWN_STRUCTURE"
+    assert classify({"same_structure": [], "mp_ids": ["mp-1"]}, [], []) == "KNOWN_COMPOSITION_OTHER_POLYMORPH"
+    assert classify({"same_structure": [], "mp_ids": []}, [{}], [{}]) == "PROPERTY_REPORTED"
+    assert classify({"same_structure": [], "mp_ids": []}, [], []) == "NO_PRIOR_ART_FOUND"
+    assert formula_spellings("Na2V2P4O14")["reduced"] == "NaVP2O7"
+
+
+def test_failed_runs_are_archived(tmp_path):
+    from ttp_arena.pipeline import archive_run
+
+    f = archive_run({"domain": "d", "ok": False, "finished_utc": "2026-01-01T00:00:00Z"}, tmp_path, "d")
+    assert f.name.endswith("-FAILED") and json.loads((f / "run.json").read_text())["ok"] is False

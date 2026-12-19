@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.5.0
+
+Answers the audit of v0.4.0. No new domains, benchmarks or models: every change closes a gap the audit found.
+
+* **TtP is tied to certificates.** TtP-DFT and TtP-Laboratory count a ledger record only if its `payload.certificate`
+  is a Lean certificate for that candidate and commitment, its SHA-256 matches the one the record stored, and the
+  independent Python re-check reaches the verdict (DFT numbers clear the target; the lab report passes the target's
+  lab policy). `confirms: true` and a source string are no longer enough.
+* **Publications are split.** A `publication` must state `payload.evidence`: `experimental` (class C) or
+  `computational` (class A). A computational paper no longer counts as experimental evidence.
+* **Public timestamps are verified, not assumed.** `ttp-arena verify-registration <url> --sha256 <hash>` reads GitHub's
+  server-side `createdAt` of the pre-registration issue or comment, requires the hash in it and refuses edited posts.
+  `check-submission --verify-timestamps` (run by CI on `submissions/`) makes it mandatory. `commit --publish OWNER/REPO`
+  and `TTP_PUBLISH_REPO` for `ttp-arena run` open the issue automatically.
+* **The ledger head is anchored automatically.** Every append rewrites `evidence/ledger.head.json`; `ledger verify`
+  fails if the ledger ends before it. CI requires the ledger of every push and pull request to extend its published
+  version (`ledger verify --against <base>`), so a record cannot be dropped even if the anchor is rewritten too.
+* **Tamper campaign: 15 of 18** ([TAMPER.md](docs/TAMPER.md)). Dropping the newest ledger record and re-committing edited
+  predictions are now caught (head anchor, CI prefix check, public registration). Still not caught, by design: a
+  self-consistent re-commitment seen by the hash alone, rewriting both ledger files without the CI check, and a model
+  output fabricated before committing (only an independent re-run exposes it).
+* **Staged prior-art check** ([PRIOR_ART.md](docs/PRIOR_ART.md), `ttp-arena study novelty`): formula normalization,
+  Materials Project structure matching, OpenAlex works with DOIs, property-specific mentions and a class that is never
+  "novel" and always awaits a human verdict. Of the six battery candidates, three match a known MP structure
+  (two NaVP2O7 entries and Na2MnCSO7), one is another polymorph of known NaVP2O7, two have no prior art found.
+* **Candidate-level uncertainty** ([CALIBRATION.md](docs/CALIBRATION.md), `ttp-arena study calibration`): split-conformal
+  90 % intervals on the committee-mean voltage. Calibrated on 396 Materials Project voltages the half-width is 0.32 V, yet
+  that interval covers only 3 of the 6 measured voltages; on the six measurements alone it is unbounded.
+* **Every run is preserved.** `ttp-arena run` archives each run, failed or abandoned ones included, under
+  `results/<domain>/runs/` (configuration, stage return codes, log tails, output hashes), also when it dies on an exception.
+  The v0.4.0 ferroelectric run that was discarded is now kept with its surviving outputs and a ledger record; its console
+  logs had already been overwritten and are lost.
+
+**Not done, because software cannot do it:** independent DFT of the six battery candidates (no DFT code was run;
+the ledger still has 0 `dft` records), reproduction by outside researchers (all reproductions are still the
+maintainer's), electrochemist review and execution of the lab protocol, more measured sodium voltages (the six rows
+are quote-anchored to their sources; new rows need the same), a paired baseline for an acceleration factor, and scored
+benchmarks for the domains without them. These remain the open L4/L5 items.
+
 ## 0.4.0
 
 An evidence framework that answers an external audit, and eight new material domains on the same pipeline.
