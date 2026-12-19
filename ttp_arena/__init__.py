@@ -6,4 +6,4 @@ superconductor, semiconductor, catalyst, capacitor, fuel-cell and insulator mate
 as the Industrial Intelligence Stack with an L0-L5 maturity curve; see docs/ARCHITECTURE.md.
 """
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"
